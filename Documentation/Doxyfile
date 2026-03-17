@@ -1,0 +1,26 @@
+# Doxyfile 1.9.8
+
+# Project details
+PROJECT_NAME           = "DA2026_PRJ1_T10_G-GN-"
+PROJECT_NUMBER         = 1.0.0
+OUTPUT_DIRECTORY       = Documentation
+OUTPUT_LANGUAGE        = English
+
+# Input files
+INPUT                  = src/ include/
+RECURSIVE              = YES
+
+# Configurations
+# Allowing to document all /** */
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+# Improve the support of STL library
+BUILTIN_STL_SUPPORT    = YES
+
+# Organization and Style
+GENERATE_TREEVIEW      = YES
+STRIP_FROM_PATH        = $(PWD)
+
+# Output format
+GENERATE_HTML          = YES
