@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <unistd.h>
 
 void runBatch(string inputFile, string outputFile) {
     readInputFile(inputFile);
@@ -11,6 +12,7 @@ void runBatch(string inputFile, string outputFile) {
 void runInterface() {
     int option = -1;
     while (option != 0) {
+        sleep(1); //using sleep because the assignment tool menu was showing before the error (when error happened)
         cout << "\n### ASSIGNMENT TOOL MENU ###" << endl;
         cout << "1. Execute program" << endl;
         cout << "0. Exit" << endl;
