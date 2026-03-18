@@ -1,8 +1,10 @@
 #include "Parser.h"
+
 #include <iostream>
-#include <string>
-#include <map>
+#include <filesystem>
+#include <fstream>
 #include <vector>
+#include <map>
 
 using namespace std;
 
@@ -20,7 +22,7 @@ bool checkCSV_Format(const string &fname) {
     return fpath.extension() == ".csv";
 }
 
-void readInputFile(string inputFile, vector<Submission>& submissions, vector<Reviewer>& reviewers, map<string, string>& parameters, map<string, string>& controlVars) {
+void readInputFile(string inputFile) {
     if (!checkCSV_Format(inputFile)) {
         cerr << "\nInvalid format" << endl;
         return;
@@ -32,10 +34,14 @@ void readInputFile(string inputFile, vector<Submission>& submissions, vector<Rev
         return;
     }
 
+    vector<Submission> submissions;
+    vector<Reviewer> reviewers;
+    map<string, string> parameters;
+    map<string, string> controlVars;
     ParseState state = ParseState::NONE;
     string line;
     while (getline(fs, line)) {
-    string trimmedLine = trim(line);
+        string trimmedLine = trim(line);
         if (trimmedLine.empty()) continue;
 
         if (trimmedLine == "#Submissions") { state = ParseState::SUBMISSIONS; continue; }
@@ -83,6 +89,10 @@ void readInputFile(string inputFile, vector<Submission>& submissions, vector<Rev
             cerr << "Warning: Could not parse integers in line: " << trimmedLine << endl;
         }
     }
+
+    // Test input data
+    for (int i = 0; i < submissions.size(); i++)
+        cout << submissions[i].authors << endl;
 
 	fs.close();
 }

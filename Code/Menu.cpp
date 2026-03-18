@@ -1,6 +1,7 @@
 #include "Menu.h"
+#include "Parser.h"
+
 #include <iostream>
-#include <string>
 #include <vector>
 #include <unistd.h>
 
@@ -23,6 +24,7 @@ void runInterface() {
             string inputFile;
             cout << "\n### SELECT INPUT FILE PATH (FORMAT: .csv) ###" << endl;
             cin >> inputFile;
+            inputFile = "../../" + inputFile;
             readInputFile(inputFile);
         }
     }
@@ -42,7 +44,7 @@ int main(int argc, char* argv[]) {
             return 1;
         }
     }
-    catch (const std::exception& e) {
+    catch (const exception& e) {
         cerr << "\nError: " << e.what() << endl;
         return 1;
     }

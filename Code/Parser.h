@@ -5,13 +5,7 @@
 #ifndef DA2026_PRJ1_T10_G_GN_PARSER_H
 #define DA2026_PRJ1_T10_G_GN_PARSER_H
 
-#include <iostream>
 #include <string>
-#include <fstream>
-#include <sstream>
-#include <filesystem>
-#include <map>
-#include <vector>
 
 using namespace std;
 
@@ -32,6 +26,6 @@ struct Reviewer {
     int secondary;
 };
 
-void readInputFile(string inputFile, vector<Submission>& submissions, vector<Reviewer>& reviewers, map<string, string>& parameters, map<string, string>& controlVars);
+void readInputFile(string inputFile);
 
 #endif //DA2026_PRJ1_T10_G_GN_PARSER_H
