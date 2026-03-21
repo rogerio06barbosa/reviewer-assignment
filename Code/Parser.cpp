@@ -90,9 +90,7 @@ void readInputFile(string inputFile) {
         }
     }
 
-    // Test input data
-    for (int i = 0; i < submissions.size(); i++)
-        cout << submissions[i].authors << endl;
+    //runInfo(submissions, reviewers, parameters);
 
 	fs.close();
 }
