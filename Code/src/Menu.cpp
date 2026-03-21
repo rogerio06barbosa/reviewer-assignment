@@ -1,10 +1,11 @@
-#include "Menu.h"
+#include "../include/Menu.h"
 
 #include <unistd.h>
 
 void runBatch(string inputFile, string outputFile) {
-    readInputFile(inputFile);
-    string outputf = outputFile;
+    AssignmentNetwork an;
+    readInputFile(inputFile, an);
+    an.buildNetwork(an.getAssignmentMode());
 }
 
 void runInterface() {
@@ -22,7 +23,8 @@ void runInterface() {
             cout << "\n### SELECT INPUT FILE PATH (FORMAT: .csv) ###" << endl;
             cin >> inputFile;
             inputFile = "../../" + inputFile;
-            readInputFile(inputFile);
+            AssignmentNetwork an;
+            readInputFile(inputFile, an);
         }
     }
 }

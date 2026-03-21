@@ -1,4 +1,5 @@
-#include "Parser.h"
+#include "../include/Parser.h"
+#include "../include/AssignmentNetwork.h"
 
 #include <iostream>
 #include <filesystem>
@@ -22,7 +23,7 @@ bool checkCSV_Format(const string &fname) {
     return fpath.extension() == ".csv";
 }
 
-void readInputFile(string inputFile) {
+void readInputFile(string &inputFile, AssignmentNetwork &an) {
     if (!checkCSV_Format(inputFile)) {
         cerr << "\nInvalid format" << endl;
         return;
@@ -91,6 +92,7 @@ void readInputFile(string inputFile) {
     }
 
     //runInfo(submissions, reviewers, parameters);
+    an.loadData(submissions, reviewers, stoi(parameters["MinReviewsPerSubmission"]), stoi(parameters["MaxReviewsPerReviewer"]), stoi(controlVars["GenerateAssignments"]));
 
 	fs.close();
 }

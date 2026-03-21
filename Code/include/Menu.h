@@ -1,6 +1,7 @@
-#ifndef DA2026_PRJ1_T10_G_GN_MENU_H
-#define DA2026_PRJ1_T10_G_GN_MENU_H
+#ifndef DA2026_PRJ1_T07_G01_MENU_H
+#define DA2026_PRJ1_T07_G01_MENU_H
 
+#include "AssignmentNetwork.h"
 #include "Parser.h"
 
 #include <string>
@@ -16,4 +17,4 @@ void runBatch(string inputFile, string outputFile);
 
 void runInfo(vector<Submission> &submissions, vector<Reviewer> &reviewers, map<string, string> &parameters);
 
-#endif //DA2026_PRJ1_T10_G_GN_MENU_H
+#endif //DA2026_PRJ1_T07_G01_MENU_H
