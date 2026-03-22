@@ -25,7 +25,7 @@ void AssignmentNetwork::buildNetwork(int assignmentMode) {
 }
 
 int AssignmentNetwork::solveMaxFlow() {
-
+    return 0;
 }
 
 /*

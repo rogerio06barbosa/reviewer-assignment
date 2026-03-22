@@ -15,6 +15,6 @@ void runInterface();
 
 void runBatch(string inputFile, string outputFile);
 
-void runInfo(vector<Submission> &submissions, vector<Reviewer> &reviewers, map<string, string> &parameters);
+void getData(AssignmentNetwork &an);
 
 #endif //DA2026_PRJ1_T07_G01_MENU_H
