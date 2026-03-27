@@ -10,4 +10,5 @@ add_executable(Program
         src/AssignmentNetwork.cpp
         include/AssignmentNetwork.h
         include/DataTypes.h
+        include/EdmondsKarp.h
 )

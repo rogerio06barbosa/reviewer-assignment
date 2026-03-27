@@ -2,6 +2,7 @@
 #define DA2026_PRJ1_T07_G01_ASSIGNMENTNETWORK_H
 
 #include "../data_structures/Graph.h"
+#include "../include/EdmondsKarp.h"
 #include "DataTypes.h"
 
 using namespace std;
@@ -22,7 +23,7 @@ public:
     void buildNetwork(int assignmentMode);
 
     // Solve MaxFlow to optimize Assignment Network Flow
-    int solveMaxFlow();
+    double solveMaxFlow();
 
     // Execute Risk Analysis for Assignment Network
     void runRiskAnalysis(int k);
