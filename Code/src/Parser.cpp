@@ -1,11 +1,10 @@
 #include "../include/Parser.h"
 #include "../include/AssignmentNetwork.h"
 
+#include <sstream>
 #include <iostream>
 #include <filesystem>
 #include <fstream>
-#include <vector>
-#include <map>
 
 using namespace std;
 
@@ -19,8 +18,10 @@ string trim(const string& str) {
 }
 
 bool checkCSV_Format(const string &fname) {
-    filesystem::path fpath(fname);
-    return fpath.extension() == ".csv";
+    if (fname.length() >= 4) {
+        return (fname.substr(fname.length() - 4) == ".csv");
+    }
+    return false;
 }
 
 void readInputFile(string &inputFile, AssignmentNetwork &an) {
