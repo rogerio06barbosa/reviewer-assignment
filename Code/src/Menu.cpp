@@ -18,6 +18,7 @@ void getData(AssignmentNetwork &an, string inputFile) {
         cout << "2. List Submissions (Articles)" << endl;
         cout << "3. List Reviewers" << endl;
         cout << "4. View Parameters" << endl;
+        cout << "5. Run Risk Analysis (Find Critical Reviewers)" << endl;
         cout << "0. Return to Previous Menu" << endl;
         cout << "Choose the option number: ";
         cin >> option;
@@ -58,6 +59,14 @@ void getData(AssignmentNetwork &an, string inputFile) {
                 cout << "Min Reviews per Submission: " << an.getMinReviewsPerSubmission() << endl;
                 cout << "Max Reviews per Reviewer:   " << an.getMaxReviewsPerReviewer() << endl;
                 cout << "Assignment Mode (0 to 3):   " << an.getAssignmentMode() << endl;
+                break;
+            }
+            case (5): {
+                int k;
+                cout << "Enter the number of top critical reviewers to find (k): ";
+                cin >> k;
+                cout << "Running Risk Analysis... please wait (this may take a moment)." << endl;
+                an.runRiskAnalysis(k);
                 break;
             }
             default: {
