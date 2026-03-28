@@ -25,7 +25,7 @@ bool checkCSV_Format(const string &fname) {
     return false;
 }
 
-void readInputFile(string &inputFile, AssignmentNetwork &an) {
+void readInputFile(const string &inputFile, AssignmentNetwork &an, const string &outputFile) {
     if (!checkCSV_Format(inputFile)) {
         cerr << "\nInvalid format" << endl;
         return;
@@ -93,8 +93,24 @@ void readInputFile(string &inputFile, AssignmentNetwork &an) {
         }
     }
 
+    string outName = "../Results/" + outputFile;
+    if (controlVars.count("OutputFileName") && !controlVars["OutputFileName"].empty()) {
+        outName = "../Results/" + controlVars["OutputFileName"];
+    }
+
     //runInfo(submissions, reviewers, parameters);
-    an.loadData(submissions, reviewers, stoi(parameters["MinReviewsPerSubmission"]), stoi(parameters["MaxReviewsPerReviewer"]), stoi(controlVars["GenerateAssignments"]));
+    an.loadData(submissions,
+                reviewers,
+                stoi(parameters["MinReviewsPerSubmission"]),
+                stoi(parameters["MaxReviewsPerReviewer"]),
+                stoi(parameters["PrimaryReviewerExpertise"]),
+                stoi(parameters["SecondaryReviewerExpertise"]),
+                stoi(parameters["PrimarySubmissionDomain"]),
+                stoi(parameters["SecondarySubmissionDomain"]),
+                stoi(controlVars["GenerateAssignments"]),
+                stoi(controlVars["RiskAnalysis"]),
+                outName
+                );
 
 	fs.close();
 }

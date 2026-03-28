@@ -14,6 +14,6 @@ string trim(const string& str);
 
 bool checkCSV_Format(const string &fname);
 
-void readInputFile(string &inputFile, AssignmentNetwork &an);
+void readInputFile(const string &inputFile, AssignmentNetwork &an, const string &outputFile);
 
 #endif //DA2026_PRJ1_T07_G01_PARSER_H

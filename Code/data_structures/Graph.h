@@ -80,10 +80,12 @@ public:
     Vertex<T> * getOrig() const;
     Edge<T> *getReverse() const;
     double getFlow() const;
+    int getMatchDomain() const;
 
     void setSelected(bool selected);
     void setReverse(Edge<T> *reverse);
     void setFlow(double flow);
+    void setMatchDomain(int matchDomain);
 protected:
     Vertex<T> * dest; // destination vertex
     double weight; // edge weight, can also be used for capacity
@@ -96,6 +98,8 @@ protected:
     Edge<T> *reverse = nullptr;
 
     double flow; // for flow-related problems
+
+    int matchDomain; // domain of match (Submission -> Reviewer)
 };
 
 /********************** Graph  ****************************/
@@ -121,6 +125,7 @@ public:
      * Returns true if successful, and false if the source or destination vertex does not exist.
      */
     bool addEdge(const T &sourc, const T &dest, double w);
+    bool addEdge(const T &sourc, const T &dest, double w, int matchDomain);
     bool removeEdge(const T &source, const T &dest);
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
 
@@ -363,6 +368,12 @@ void Edge<T>::setFlow(double flow) {
     this->flow = flow;
 }
 
+// ADD THIS METHOD
+template <class T>
+void Edge<T>::setMatchDomain(int matchDomain) {
+    this->matchDomain = matchDomain;
+}
+
 /********************** Graph  ****************************/
 
 template <class T>
@@ -445,6 +456,17 @@ bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
     return true;
 }
 
+template <class T>
+bool Graph<T>::addEdge(const T &sourc, const T &dest, double w, int matchDomain) {
+    auto v1 = findVertex(sourc);
+    auto v2 = findVertex(dest);
+    if (v1 == nullptr || v2 == nullptr)
+        return false;
+    auto e = v1->addEdge(v2, w);
+    e->setMatchDomain(matchDomain);
+    return true;
+}
+
 /*
  * Removes an edge from a graph (this).
  * The edge is identified by the source (sourc) and destination (dest) contents.
@@ -488,6 +510,11 @@ inline void deleteMatrix(double **m, int n) {
                 delete [] m[i];
         delete [] m;
     }
+}
+
+template <class T>
+int Edge<T>::getMatchDomain() const {
+    return this->matchDomain;
 }
 
 template <class T>

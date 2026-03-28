@@ -22,5 +22,4 @@ struct Reviewer {
     int secondary;
 };
 
-
 #endif //DA2026_PRJ1_T07_G01_DATATYPES_H

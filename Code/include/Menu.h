@@ -13,7 +13,7 @@ using namespace std;
 
 void runInterface();
 
-void runBatch(string inputFile, string outputFile);
+void runBatch(string inputFile);
 
 void getData(AssignmentNetwork &an);
 

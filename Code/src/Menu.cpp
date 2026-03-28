@@ -3,55 +3,74 @@
 #include <unistd.h>
 #include <iomanip>
 
-void runBatch(string inputFile, string outputFile) {
-    AssignmentNetwork an;
-    readInputFile(inputFile, an);
-    an.buildNetwork(an.getAssignmentMode());
+void runAssignmentNetwork(AssignmentNetwork &an) {
+    an.buildNetwork();
+    int totalFlow = an.solveMaxFlow();
+    an.createResults<int>(totalFlow);
 }
 
-void getData(AssignmentNetwork &an) {
+void getData(AssignmentNetwork &an, string inputFile) {
     int option = -1;
     while (option != 0) {
         sleep(1); //using sleep because the assignment tool menu was showing before the error (when error happened)
-        cout << "\n### INFO MENU (DATA LOADED) ###" << endl;
-        cout << "1. List Submissions (Articles)" << endl;
-        cout << "2. List Reviewers" << endl;
-        cout << "3. View Parameters" << endl;
+        cout << "\n### DATA MENU ( " << inputFile << " )" << endl;
+        cout << "1. Generate results" << endl;
+        cout << "2. List Submissions (Articles)" << endl;
+        cout << "3. List Reviewers" << endl;
+        cout << "4. View Parameters" << endl;
         cout << "0. Return to Previous Menu" << endl;
         cout << "Choose the option number: ";
         cin >> option;
 
-        if (option == 1) {
-            cout << "\n--- SUBMISSIONS ---" << endl;
-            cout << left << setw(5) << "ID" << setw(35) << "Title" << setw(10) << "P-Dom" << "S-Dom" << endl;
-            for (const auto& s : an.getSubmissions()) {
-                string displayTitle = s.title.length() > 30 ? s.title.substr(0, 30) + "..." : s.title;
-                cout << left << setw(5) << s.id
-                     << setw(35) << displayTitle
-                     << setw(10) << s.primary
-                     << (s.secondary != 0 ? to_string(s.secondary) : "-") << endl;
+        switch (option) {
+            case (0):
+                runInterface();
+                break;
+            case (1): {
+                runAssignmentNetwork(an);
+                break;
             }
-        }
-        else if (option == 2) {
-            cout << "\n--- REVIEWERS ---" << endl;
-            cout << left << setw(5) << "ID" << setw(25) << "Name" << setw(10) << "P-Exp" << "S-Exp" << endl;
-            for (const auto& r : an.getReviewers()) {
-                cout << left << setw(5) << r.id
-                     << setw(25) << r.name
-                     << setw(10) << r.primary
-                     << (r.secondary != 0 ? to_string(r.secondary) : "-") << endl;
+            case (2): {
+                cout << "\n--- SUBMISSIONS ---" << endl;
+                cout << left << setw(5) << "ID" << setw(35) << "Title" << setw(10) << "P-Dom" << "S-Dom" << endl;
+                for (const auto& s : an.getSubmissions()) {
+                    string displayTitle = s.title.length() > 30 ? s.title.substr(0, 30) + "..." : s.title;
+                    cout << left << setw(5) << s.id
+                         << setw(35) << displayTitle
+                         << setw(10) << s.primary
+                         << (s.secondary != 0 ? to_string(s.secondary) : "-") << endl;
+                }
+                break;
             }
-        }
-        else if (option == 3) {
-            cout << "\n--- CURRENT PARAMETERS ---" << endl;
-            cout << "Min Reviews per Submission: " << an.getMinReviewsPerSubmission() << endl;
-            cout << "Max Reviews per Reviewer:   " << an.getMaxReviewsPerReviwer() << endl;
-            cout << "Assignment Mode (0 to 3):   " << an.getAssignmentMode() << endl;
-        }
-        else if (option != 0) {
-            cout << "Invalid Option!" << endl;
+            case (3): {
+                cout << "\n--- REVIEWERS ---" << endl;
+                cout << left << setw(5) << "ID" << setw(25) << "Name" << setw(10) << "P-Exp" << "S-Exp" << endl;
+                for (const auto& r : an.getReviewers()) {
+                    cout << left << setw(5) << r.id
+                         << setw(25) << r.name
+                         << setw(10) << r.primary
+                         << (r.secondary != 0 ? to_string(r.secondary) : "-") << endl;
+                }
+                break;
+            }
+            case (4): {
+                cout << "\n--- CURRENT PARAMETERS ---" << endl;
+                cout << "Min Reviews per Submission: " << an.getMinReviewsPerSubmission() << endl;
+                cout << "Max Reviews per Reviewer:   " << an.getMaxReviewsPerReviewer() << endl;
+                cout << "Assignment Mode (0 to 3):   " << an.getAssignmentMode() << endl;
+                break;
+            }
+            default: {
+                cerr << "Invalid Option!" << endl;
+            }
         }
     }
+}
+
+void runBatch(string inputFile, string outputFile) {
+    AssignmentNetwork an;
+    readInputFile(inputFile, an, outputFile);
+    runAssignmentNetwork(an);
 }
 
 void runInterface() {
@@ -67,47 +86,18 @@ void runInterface() {
             string inputFile;
             cout << "\n### SELECT INPUT FILE PATH (FORMAT: .csv) ###" << endl;
             cin >> inputFile;
+            string originalInputFile = inputFile;
             inputFile = "../../" + inputFile;
             AssignmentNetwork an;
 
-            readInputFile(inputFile, an);
+            readInputFile(inputFile, an, "output.csv");
 
             if (!an.getSubmissions().empty() && !an.getReviewers().empty()) {
-                getData(an);
+                getData(an, originalInputFile);
             }
         }
     }
 }
-
-/*
-void runInfo(vector<Submission> &submissions, vector<Reviewer> &reviewers, map<string, string> &parameters) {
-    int option = -1;
-    while (option != 0) {
-        sleep(1); //using sleep because the assignment tool menu was showing before the error (when error happened)
-        cout << "\n### INFO MENU ###" << endl;
-        cout << "1. Submissions" << endl;
-        cout << "2. Reviewers" << endl;
-        cout << "3. Parameters" << endl;
-        cout << "0. Exit" << endl;
-        cout << "Choose the option number: ";
-        cin >> option;
-
-        if (option == 1) {
-            for (auto s : submissions) {
-                cout << "\nSubmissions: " << endl;
-                cout << "id:";
-                string title;
-                string authors;
-                string email;
-                int primary;
-                int secondary;
-            }
-        }
-
-    }
-
-}
-*/
 
 int main(int argc, char* argv[]) {
     try {
