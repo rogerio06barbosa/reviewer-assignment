@@ -24,7 +24,6 @@ void getData(AssignmentNetwork &an, string inputFile) {
 
         switch (option) {
             case (0):
-                runInterface();
                 break;
             case (1): {
                 runAssignmentNetwork(an);
@@ -54,10 +53,13 @@ void getData(AssignmentNetwork &an, string inputFile) {
                 break;
             }
             case (4): {
-                cout << "\n--- CURRENT PARAMETERS ---" << endl;
-                cout << "Min Reviews per Submission: " << an.getMinReviewsPerSubmission() << endl;
-                cout << "Max Reviews per Reviewer:   " << an.getMaxReviewsPerReviewer() << endl;
-                cout << "Assignment Mode (0 to 3):   " << an.getAssignmentMode() << endl;
+                cout << "\n--- PARAMETERS ---" << endl;
+                cout << "Min Reviews per Submission:   " << an.getMinReviewsPerSubmission() << endl;
+                cout << "Max Reviews per Reviewer:     " << an.getMaxReviewsPerReviewer() << endl;
+                cout << "Primary Reviewer Expertise:   " << an.getPrimaryReviewerExpertise() << endl;
+                cout << "Secondary Reviewer Expertise: " << an.getSecondaryReviewerExpertise() << endl;
+                cout << "Primary Submission Domain:    " << an.getPrimarySubmissionDomain() << endl;
+                cout << "Secondary Submission Domain:  " << an.getSecondarySubmissionDomain() << endl;
                 break;
             }
             default: {
@@ -96,6 +98,7 @@ void runInterface() {
                 getData(an, originalInputFile);
             }
         }
+        else break;
     }
 }
 

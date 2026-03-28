@@ -1,5 +1,6 @@
 #include "../include/AssignmentNetwork.h"
-#include <queue>
+#include <map>
+#include <vector>
 #include <fstream>
 
 void AssignmentNetwork::loadData(const vector<Submission>& sub, const vector<Reviewer>& rev, int minRev, int maxRev, int primRevExp, int secRevExp,int primSubDom, int secSubDom,int assignmentMode,int risk,string outputFile) {
@@ -23,14 +24,20 @@ void AssignmentNetwork::buildNetwork() {
     network.addVertex(source);
     network.addVertex(sink);
 
+    int currentIdx = 1;
+
     for (const auto& sub : submissions) {
-        network.addVertex(sub.id);
-        network.addEdge(source, sub.id, minReviewsPerSubmission);
+        idxToSub[currentIdx] = sub.id;
+        subToIdx[sub.id] = currentIdx++;
+        network.addVertex(subToIdx[sub.id]);
+        network.addEdge(source, subToIdx[sub.id], minReviewsPerSubmission);
     }
 
     for (const auto& rev : reviewers) {
-        network.addVertex(rev.id);
-        network.addEdge(rev.id, sink, maxReviewsPerReviwer);
+        idxToRev[currentIdx] = rev.id;
+        revToIdx[rev.id] = currentIdx++;
+        network.addVertex(revToIdx[rev.id]);
+        network.addEdge(revToIdx[rev.id], sink, maxReviewsPerReviwer);
     }
 
     for (const auto& rev : reviewers) {
@@ -91,9 +98,9 @@ void AssignmentNetwork::buildNetwork() {
 
             if (canMatch) {
                 if (matchDomain != -1)
-                    network.addEdge(sub.id, rev.id, 1, matchDomain);
+                    network.addEdge(subToIdx[sub.id], revToIdx[rev.id], 1, matchDomain);
                 else
-                    network.addEdge(sub.id, rev.id, 1);
+                    network.addEdge(subToIdx[sub.id], revToIdx[rev.id], 1);
             }
         }
     }
@@ -139,45 +146,54 @@ void AssignmentNetwork::createResults(int totalFlow) {
         return;
     }
 
+    vector<int> numberOfReviewsPerSub(submissions.size(), 0);
+    int idx = 0;
+
     fs << "#SubmissionId,ReviewerId,Match" << endl;
     for (const auto& sub : submissions) {
-        Vertex<T> *v = network.findVertex(sub.id);
+        Vertex<T> *v = network.findVertex(subToIdx[sub.id]);
+        int numberOfReviews = 0;
 
         for (auto e : v->getAdj()) {
             Vertex<T> *u = e->getDest();
 
-            if (e->getFlow() > 0 && u->getInfo() != -1)
-                fs << sub.id << ", " << u->getInfo() << ", " << e->getMatchDomain() << endl;
+            if (e->getFlow() > 0 && u->getInfo() != -1 && u->getInfo() != 0) {
+                fs << sub.id << ", " << idxToRev[u->getInfo()] << ", " << e->getMatchDomain() << endl;
+                numberOfReviews++;
+            }
         }
+
+        numberOfReviewsPerSub[idx] = numberOfReviews;
+        idx++;
     }
 
     fs << "#ReviewerId,SubmissionId,Match" << endl;
     for (const auto& rev : reviewers) {
-        Vertex<T> *v = network.findVertex(rev.id);
+        Vertex<T> *v = network.findVertex(revToIdx[rev.id]);
 
         for (auto e : v->getIncoming()) {
             Vertex<T> *u = e->getOrig();
 
-            if (e->getFlow() > 0 && u->getInfo() != 0)
-                fs << rev.id << ", " << u->getInfo() << ", " << e->getMatchDomain() << endl;
+            if (e->getFlow() > 0 && u->getInfo() != 0 && u->getInfo() != -1)
+                fs << rev.id << ", " << idxToSub[u->getInfo()] << ", " << e->getMatchDomain() << endl;
         }
     }
 
     fs << "#Total: " << totalFlow << endl;
 
-    fs << "#SubmissionId,Domain,MissingReviews" << endl;
+    bool missRev = true;
+    idx = 0;
     for (const auto& sub : submissions) {
-        Vertex<T> *v = network.findVertex(sub.id);
+        if ((minReviewsPerSubmission - numberOfReviewsPerSub[idx]) != 0) {
+            if (missRev) {
+                fs << "#SubmissionId,Domain,MissingReviews" << endl;
+                missRev = false;
+            }
 
-        int numberOfReviews = 0;
-        for (auto e : v->getAdj()) {
-            Vertex<T> *u = e->getDest();
-
-            if (e->getFlow() > 0 && u->getInfo() != -1)
-                numberOfReviews++;
+            fs << sub.id << ", " << sub.primary << ", " << minReviewsPerSubmission - numberOfReviewsPerSub[idx] << endl;
         }
 
-        fs << sub.id << ", " << sub.primary << ", " << minReviewsPerSubmission - numberOfReviews << endl;
+        idx++;
     }
 
     fs.close();

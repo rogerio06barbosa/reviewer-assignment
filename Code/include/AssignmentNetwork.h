@@ -4,12 +4,19 @@
 #include "../data_structures/Graph.h"
 #include "../include/EdmondsKarp.h"
 #include "DataTypes.h"
+#include "map"
 
 using namespace std;
 
 class AssignmentNetwork {
 private:
     Graph<int> network;
+
+    map<int, int> subToIdx;
+    map<int, int> revToIdx;
+    map<int, int> idxToSub;
+    map<int, int> idxToRev;
+
     vector<Submission> submissions;
     vector<Reviewer> reviewers;
     int minReviewsPerSubmission, maxReviewsPerReviwer;
