@@ -32,6 +32,8 @@ public:
     Edge<T> *getPath() const;
     std::vector<Edge<T> *> getIncoming() const;
 
+    void setAdj(std::vector<Edge<T> *> adj);
+
     void setInfo(T info);
     void setVisited(bool visited);
     void setProcessing(bool processing);
@@ -372,6 +374,11 @@ void Edge<T>::setFlow(double flow) {
 template <class T>
 void Edge<T>::setMatchDomain(int matchDomain) {
     this->matchDomain = matchDomain;
+}
+
+template <class T>
+void Vertex<T>::setAdj(std::vector<Edge<T> *> adj) {
+    this->adj = adj;
 }
 
 /********************** Graph  ****************************/

@@ -7,7 +7,7 @@ void AssignmentNetwork::loadData(const vector<Submission>& sub, const vector<Rev
     this->submissions = sub;
     this->reviewers = rev;
     this->minReviewsPerSubmission = minRev;
-    this->maxReviewsPerReviwer = maxRev;
+    this->maxReviewsPerReviewer = maxRev;
     this->primaryReviewerExpertise = primRevExp;
     this->secondaryReviewerExpertise = secRevExp;
     this->primarySubmissionDomain = primSubDom;
@@ -37,7 +37,7 @@ void AssignmentNetwork::buildNetwork() {
         idxToRev[currentIdx] = rev.id;
         revToIdx[rev.id] = currentIdx++;
         network.addVertex(revToIdx[rev.id]);
-        network.addEdge(revToIdx[rev.id], sink, maxReviewsPerReviwer);
+        network.addEdge(revToIdx[rev.id], sink, maxReviewsPerReviewer);
     }
 
     for (const auto& rev : reviewers) {
@@ -104,6 +104,17 @@ void AssignmentNetwork::buildNetwork() {
             }
         }
     }
+
+    for (auto v : network.getVertexSet()) {
+        std::vector<Edge<int>*> edges = v->getAdj();
+
+        std::sort(edges.begin(), edges.end(), [](Edge<int>* a, Edge<int>* b) {
+            // Ordena pelo ID do destino para a BFS escolher sempre o menor ID primeiro
+            return a->getDest()->getInfo() < b->getDest()->getInfo();
+        });
+
+        v->setAdj(edges); // Usa o novo setter aqui
+    }
 }
 
 int AssignmentNetwork::solveMaxFlow() {
@@ -131,6 +142,7 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
     buildNetwork();
     int baselineFlow = solveMaxFlow();
 
+
     cout << "--- Initial Status ---" << endl;
     cout << "Total Reviews Required: " << totalRequiredFlow << endl;
     cout << "Current Reviews Assigned (Baseline): " << baselineFlow << endl;
@@ -155,6 +167,7 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
                 cout << "            (Flow would drop to: " << flowWithOneMissing << ")" << endl;
                 allSafe = false;
             }
+
         }
         if (allSafe) cout << "[SUCCESS] The assignment remains reliable even if one reviewer fails." << endl;
     }
@@ -268,6 +281,12 @@ void AssignmentNetwork::createResults(int totalFlow) {
         idx++;
     }
 
+    if (riskAnalysis > 0)
+        fs << "#Risk Analysis: " << riskAnalysis << endl;
+
+
+
+
     fs.close();
 }
 
@@ -288,7 +307,7 @@ int AssignmentNetwork::getMinReviewsPerSubmission() {
 }
 
 int AssignmentNetwork::getMaxReviewsPerReviewer() {
-    return maxReviewsPerReviwer;
+    return maxReviewsPerReviewer;
 }
 
 int AssignmentNetwork::getPrimaryReviewerExpertise() {

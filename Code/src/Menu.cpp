@@ -64,11 +64,8 @@ void getData(AssignmentNetwork &an, string inputFile) {
                 break;
             }
             case (5): {
-                int k;
-                cout << "Enter the number of top critical reviewers to find (k): ";
-                cin >> k;
                 cout << "Running Risk Analysis... please wait (this may take a moment)." << endl;
-                an.runRiskAnalysis(k);
+                an.runRiskAnalysis(an.getRiskAnalysis());
                 break;
             }
             default: {
