@@ -132,6 +132,7 @@ public:
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
 
     int getNumVertex() const;
+    void clear();
 
     std::vector<Vertex<T> *> getVertexSet() const;
 
@@ -525,7 +526,19 @@ int Edge<T>::getMatchDomain() const {
 }
 
 template <class T>
+void Graph<T>::clear() {
+    for (auto v : vertexSet) {
+        v->removeOutgoingEdges();
+    }
+    for (auto v : vertexSet) {
+        delete v;
+    }
+    vertexSet.clear();
+}
+
+template <class T>
 Graph<T>::~Graph() {
+    clear();
     deleteMatrix(distMatrix, vertexSet.size());
     deleteMatrix(pathMatrix, vertexSet.size());
 }

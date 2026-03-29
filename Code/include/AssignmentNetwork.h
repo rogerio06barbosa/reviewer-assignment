@@ -19,6 +19,7 @@ private:
 
     vector<Submission> submissions;
     vector<Reviewer> reviewers;
+    vector<int> failedIds;
     int minReviewsPerSubmission, maxReviewsPerReviewer;
     int primaryReviewerExpertise, secondaryReviewerExpertise;
     int primarySubmissionDomain, secondarySubmissionDomain;
