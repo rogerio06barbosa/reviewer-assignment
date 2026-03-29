@@ -219,6 +219,7 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
 
 template<typename T>
 void AssignmentNetwork::createResults(int totalFlow) {
+    failedIds.clear(); //for when we call menu5
     if (assignmentMode == 0)
         return;
 
@@ -281,16 +282,19 @@ void AssignmentNetwork::createResults(int totalFlow) {
         idx++;
     }
 
-    if (runRiskAnalysis(riskAnalysis)) {
-        if (!failedIds.empty()) {
-            fs << failedIds[0];
-        }
-        for (int i = 1; i < failedIds.size(); i++){
-            fs << ", " << failedIds[i];
-        }
-        fs << endl;
-    }
+    if (riskAnalysis != 0) {
+        failedIds.clear();
+        runRiskAnalysis(riskAnalysis);
 
+        fs << "#Risk Analysis: " << riskAnalysis << endl;
+        if (!failedIds.empty()) {
+            for (size_t i = 0; i < failedIds.size(); ++i) {
+                if (i > 0) fs << ", ";
+                fs << failedIds[i];
+            }
+            fs << endl;
+        }
+    }
 
     fs.close();
 }
