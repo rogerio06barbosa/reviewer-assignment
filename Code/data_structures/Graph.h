@@ -32,6 +32,8 @@ public:
     Edge<T> *getPath() const;
     std::vector<Edge<T> *> getIncoming() const;
 
+    void setAdj(std::vector<Edge<T> *> adj);
+
     void setInfo(T info);
     void setVisited(bool visited);
     void setProcessing(bool processing);
@@ -130,6 +132,7 @@ public:
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
 
     int getNumVertex() const;
+    void clear();
 
     std::vector<Vertex<T> *> getVertexSet() const;
 
@@ -374,6 +377,11 @@ void Edge<T>::setMatchDomain(int matchDomain) {
     this->matchDomain = matchDomain;
 }
 
+template <class T>
+void Vertex<T>::setAdj(std::vector<Edge<T> *> adj) {
+    this->adj = adj;
+}
+
 /********************** Graph  ****************************/
 
 template <class T>
@@ -518,7 +526,19 @@ int Edge<T>::getMatchDomain() const {
 }
 
 template <class T>
+void Graph<T>::clear() {
+    for (auto v : vertexSet) {
+        v->removeOutgoingEdges();
+    }
+    for (auto v : vertexSet) {
+        delete v;
+    }
+    vertexSet.clear();
+}
+
+template <class T>
 Graph<T>::~Graph() {
+    clear();
     deleteMatrix(distMatrix, vertexSet.size());
     deleteMatrix(pathMatrix, vertexSet.size());
 }

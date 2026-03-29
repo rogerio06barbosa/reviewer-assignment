@@ -7,7 +7,7 @@ void AssignmentNetwork::loadData(const vector<Submission>& sub, const vector<Rev
     this->submissions = sub;
     this->reviewers = rev;
     this->minReviewsPerSubmission = minRev;
-    this->maxReviewsPerReviwer = maxRev;
+    this->maxReviewsPerReviewer = maxRev;
     this->primaryReviewerExpertise = primRevExp;
     this->secondaryReviewerExpertise = secRevExp;
     this->primarySubmissionDomain = primSubDom;
@@ -18,6 +18,11 @@ void AssignmentNetwork::loadData(const vector<Submission>& sub, const vector<Rev
 }
 
 void AssignmentNetwork::buildNetwork() {
+    network.clear();
+    idxToSub.clear();
+    subToIdx.clear();
+    idxToRev.clear();
+    revToIdx.clear();
     int source = 0;
     int sink = -1;
 
@@ -42,7 +47,7 @@ void AssignmentNetwork::buildNetwork() {
         revToIdx[rev.id] = currentIdx++;
         network.addVertex(revToIdx[rev.id]);
         // Edge from Reviewer to Sink: Capacity is the maximum reviews this reviewer can do
-        network.addEdge(revToIdx[rev.id], sink, maxReviewsPerReviwer);
+        network.addEdge(revToIdx[rev.id], sink, maxReviewsPerReviewer);
     }
 
     // Match Submissions to Reviewers based on the selected Assignment Mode
@@ -115,6 +120,17 @@ void AssignmentNetwork::buildNetwork() {
             }
         }
     }
+
+    for (auto v : network.getVertexSet()) {
+        std::vector<Edge<int>*> edges = v->getAdj();
+
+        std::sort(edges.begin(), edges.end(), [](Edge<int>* a, Edge<int>* b) {
+            // Ordena pelo ID do destino para a BFS escolher sempre o menor ID primeiro
+            return a->getDest()->getInfo() < b->getDest()->getInfo();
+        });
+
+        v->setAdj(edges); // Usa o novo setter aqui
+    }
 }
 
 int AssignmentNetwork::solveMaxFlow() {
@@ -135,92 +151,75 @@ int AssignmentNetwork::solveMaxFlow() {
 }
 
 bool AssignmentNetwork::runRiskAnalysis(int k) {
-    if (k <= 0) return true;
+    if (k == 0) return true;
 
     int totalRequiredFlow = (int)submissions.size() * minReviewsPerSubmission;
-
-    buildNetwork();
-    int baselineFlow = solveMaxFlow();
-
-    cout << "--- Initial Status ---" << endl;
-    cout << "Total Reviews Required: " << totalRequiredFlow << endl;
-    cout << "Current Reviews Assigned (Baseline): " << baselineFlow << endl;
-
     vector<Reviewer> fullReviewerList = reviewers;
 
     if (k == 1) {
-        cout << "\n--- RISK ANALYSIS (K=1): Testing Single Reviewer Failures ---" << endl;
-        bool allSafe = true;
+        bool overallPossible = true;
 
         for (size_t i = 0; i < fullReviewerList.size(); ++i) {
-            int currentId = fullReviewerList[i].id;
-
             this->reviewers = fullReviewerList;
+            int failedId = reviewers[i].id;
             reviewers.erase(reviewers.begin() + i);
-
             buildNetwork();
-            int flowWithOneMissing = solveMaxFlow();
-
-            if (flowWithOneMissing < totalRequiredFlow) {
-                cout << "[FAILURE] Assignment impossible if Reviewer ID " << currentId << " drops out." << endl;
-                cout << "            (Flow would drop to: " << flowWithOneMissing << ")" << endl;
-                allSafe = false;
+            if (solveMaxFlow() < totalRequiredFlow) {
+                failedIds.push_back(failedId);
+                overallPossible = false;
             }
         }
-        if (allSafe) cout << "[SUCCESS] The assignment remains reliable even if one reviewer fails." << endl;
+
+        this->reviewers = fullReviewerList;
+        buildNetwork();
+        return overallPossible;
     }
 
     else if (k > 1) {
-        cout << "\n--- RISK ANALYSIS (K=" << k << "): Testing Group Failure ---" << endl;
+        cout << "\n--- Risk Analysis (K=" << k << ") ---" << endl;
 
-        vector<pair<int, int>> impacts;
+        vector<pair<int, int>> impact;
+        buildNetwork();
+        int baseline = solveMaxFlow();
+
         for (size_t i = 0; i < fullReviewerList.size(); ++i) {
             this->reviewers = fullReviewerList;
             reviewers.erase(reviewers.begin() + i);
             buildNetwork();
-            impacts.emplace_back(baselineFlow - solveMaxFlow(), (int)i);
+            impact.push_back({baseline - solveMaxFlow(), (int)i});
         }
-
-        sort(impacts.rbegin(), impacts.rend());
+        sort(impact.rbegin(), impact.rend());
 
         this->reviewers = fullReviewerList;
-        vector<int> removedIds;
-        vector<int> indicesToRemove;
-
-        for (int i = 0; i < k && i < (int)impacts.size(); ++i) {
-            indicesToRemove.push_back(impacts[i].second);
-            removedIds.push_back(fullReviewerList[impacts[i].second].id);
+        vector<int> criticalGroup;
+        vector<int> toRemove;
+        for(int i=0; i < k && i < impact.size(); ++i) {
+            toRemove.push_back(impact[i].second);
+            criticalGroup.push_back(fullReviewerList[impact[i].second].id);
         }
-
-        sort(indicesToRemove.rbegin(), indicesToRemove.rend());
-        for (int idx : indicesToRemove) {
-            reviewers.erase(reviewers.begin() + idx);
-        }
+        sort(toRemove.rbegin(), toRemove.rend());
+        for(int idx : toRemove) reviewers.erase(reviewers.begin() + idx);
 
         buildNetwork();
-        int groupFlow = solveMaxFlow();
+        bool possible = solveMaxFlow() >= totalRequiredFlow;
 
-        if (groupFlow < totalRequiredFlow) {
-            cout << "[FAILURE] Assignment IMPOSSIBLE if these " << k << " reviewers drop out:" << endl;
-            cout << "Reviewer IDs: ";
-            for (int id : removedIds) cout << id << " ";
-            cout << "\nResulting Flow: " << groupFlow << " (Required: " << totalRequiredFlow << ")" << endl;
+        if (!possible) {
+            cout << "[REPORT] Assignment NOT POSSIBLE if these " << k << " reviewers fail: ";
+            for(int id : criticalGroup) cout << id << " ";
+            cout << endl;
         } else {
-            cout << "[SUCCESS] The assignment is still possible even without the " << k << " most critical reviewers." << endl;
+            cout << "[REPORT] Assignment remains possible even without the " << k << " most critical reviewers." << endl;
         }
-    }
 
-    this->reviewers = fullReviewerList;
-    buildNetwork();
+        this->reviewers = fullReviewerList;
+        return possible;
+    }
     return true;
 }
 
 template<typename T>
 void AssignmentNetwork::createResults(int totalFlow) {
     if (assignmentMode == 0)
-        return;
-
-    if (!runRiskAnalysis(riskAnalysis))
         return;
 
     ofstream fs(outputFile);
@@ -282,6 +281,17 @@ void AssignmentNetwork::createResults(int totalFlow) {
         idx++;
     }
 
+    if (runRiskAnalysis(riskAnalysis)) {
+        if (!failedIds.empty()) {
+            fs << failedIds[0];
+        }
+        for (int i = 1; i < failedIds.size(); i++){
+            fs << ", " << failedIds[i];
+        }
+        fs << endl;
+    }
+
+
     fs.close();
 }
 
@@ -302,7 +312,7 @@ int AssignmentNetwork::getMinReviewsPerSubmission() {
 }
 
 int AssignmentNetwork::getMaxReviewsPerReviewer() {
-    return maxReviewsPerReviwer;
+    return maxReviewsPerReviewer;
 }
 
 int AssignmentNetwork::getPrimaryReviewerExpertise() {
