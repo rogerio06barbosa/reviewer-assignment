@@ -27,19 +27,25 @@ void AssignmentNetwork::buildNetwork() {
     int currentIdx = 1;
 
     for (const auto& sub : submissions) {
+        // Map the real submission ID to a unique contiguous graph node ID
+        // This prevents graph size explosion if real IDs are very large numbers
         idxToSub[currentIdx] = sub.id;
         subToIdx[sub.id] = currentIdx++;
         network.addVertex(subToIdx[sub.id]);
+        // Edge from Source to Submission: Capacity is the minimum reviews required
         network.addEdge(source, subToIdx[sub.id], minReviewsPerSubmission);
     }
 
+    // Map real Reviewer IDs to contiguous Graph Node IDs
     for (const auto& rev : reviewers) {
         idxToRev[currentIdx] = rev.id;
         revToIdx[rev.id] = currentIdx++;
         network.addVertex(revToIdx[rev.id]);
+        // Edge from Reviewer to Sink: Capacity is the maximum reviews this reviewer can do
         network.addEdge(revToIdx[rev.id], sink, maxReviewsPerReviwer);
     }
 
+    // Match Submissions to Reviewers based on the selected Assignment Mode
     for (const auto& rev : reviewers) {
         for (const auto& sub : submissions) {
             bool canMatch = false;
@@ -47,9 +53,11 @@ void AssignmentNetwork::buildNetwork() {
 
             switch (assignmentMode) {
                 case 0:
+                    // Mode 0: Everyone can review everything (No domain restrictions)
                     canMatch = true;
                     break;
                 case 1:
+                    // Mode 1: Strict Primary Domain Match Only
                     if ((rev.primary == sub.primary)
                         && (primaryReviewerExpertise != 0)
                         && (primarySubmissionDomain != 0))
@@ -59,6 +67,7 @@ void AssignmentNetwork::buildNetwork() {
                     }
                     break;
                 case 2:
+                    // Mode 2: Reviewer Primary must match Submission Primary OR Secondary
                     if (primaryReviewerExpertise != 0) {
                         if ((primarySubmissionDomain != 0) && (rev.primary == sub.primary)) {
                             canMatch = true;
@@ -71,6 +80,7 @@ void AssignmentNetwork::buildNetwork() {
                     }
                     break;
                 case 3:
+                    // Mode 3: Any overlap between Primary/Secondary domains is acceptable
                     if (primaryReviewerExpertise != 0) {
                         if ((primarySubmissionDomain != 0) && (rev.primary == sub.primary)) {
                             canMatch = true;
@@ -97,6 +107,7 @@ void AssignmentNetwork::buildNetwork() {
             }
 
             if (canMatch) {
+                // Create an edge with capacity 1 because a reviewer can only review a specific paper ONCE
                 if (matchDomain != -1)
                     network.addEdge(subToIdx[sub.id], revToIdx[rev.id], 1, matchDomain);
                 else
@@ -224,11 +235,13 @@ void AssignmentNetwork::createResults(int totalFlow) {
     fs << "#SubmissionId,ReviewerId,Match" << endl;
     for (const auto& sub : submissions) {
         Vertex<T> *v = network.findVertex(subToIdx[sub.id]);
+        // Track how many reviews this specific submission actually received
         int numberOfReviews = 0;
 
+        // Iterate through all outgoing edges from the Submission node
         for (auto e : v->getAdj()) {
             Vertex<T> *u = e->getDest();
-
+            // If the flow is > 0 and the destination is not the sink, it's a valid match to a Reviewer
             if (e->getFlow() > 0 && u->getInfo() != -1 && u->getInfo() != 0) {
                 fs << sub.id << ", " << idxToRev[u->getInfo()] << ", " << e->getMatchDomain() << endl;
                 numberOfReviews++;
@@ -256,6 +269,7 @@ void AssignmentNetwork::createResults(int totalFlow) {
     bool missRev = true;
     idx = 0;
     for (const auto& sub : submissions) {
+        // If the number of assigned reviews is less than the minimum required, report the shortage
         if ((minReviewsPerSubmission - numberOfReviewsPerSub[idx]) != 0) {
             if (missRev) {
                 fs << "#SubmissionId,Domain,MissingReviews" << endl;

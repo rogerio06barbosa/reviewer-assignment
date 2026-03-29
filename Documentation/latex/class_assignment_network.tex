@@ -1,0 +1,451 @@
+\doxysection{Assignment\+Network Class Reference}
+\hypertarget{class_assignment_network}{}\label{class_assignment_network}\index{AssignmentNetwork@{AssignmentNetwork}}
+
+
+Represents the main network for assigning submissions to reviewers.  
+
+
+
+
+{\ttfamily \+\#include $<$Assignment\+Network.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_assignment_network_a2b33ee10e86e797d69a3fd0ffe3df584}{load\+Data}} (const vector$<$ \doxymbox{\hyperlink{struct_submission}{Submission}} $>$ \&sub, const vector$<$ \doxymbox{\hyperlink{struct_reviewer}{Reviewer}} $>$ \&rev, int min\+Rev, int max\+Rev, int prim\+Rev\+Exp, int sec\+Rev\+Exp, int prim\+Sub\+Dom, int sec\+Sub\+Dom, int \doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignment\+Mode}}, int risk, string \doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{output\+File}})
+\begin{DoxyCompactList}\small\item\em Loads all parsed data into the Assignment Network. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{build\+Network}} ()
+\begin{DoxyCompactList}\small\item\em Builds the flow network graph based on loaded data. Also populates the internal ID mappings (sub\+To\+Idx, rev\+To\+Idx, etc.). \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solve\+Max\+Flow}} ()
+\begin{DoxyCompactList}\small\item\em Solves the Maximum Flow problem to optimize the Assignment Network Flow. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_assignment_network_a0502430a62336e6bd1f1b148b8dcfbb2}{run\+Risk\+Analysis}} (int k)
+\begin{DoxyCompactList}\small\item\em Executes the Risk Analysis for the Assignment Network. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\void \doxymbox{\hyperlink{class_assignment_network_a196421702c937944713d59205c9d2c94}{create\+Results}} (int total\+Flow)
+\begin{DoxyCompactList}\small\item\em Generates all the results to the output file. \end{DoxyCompactList}\item 
+vector$<$ \doxymbox{\hyperlink{struct_submission}{Submission}} $>$ \doxymbox{\hyperlink{class_assignment_network_aee459b6a6b9320f720f2712c397e830d}{get\+Submissions}} ()
+\begin{DoxyCompactList}\small\item\em Gets the list of submissions. \end{DoxyCompactList}\item 
+vector$<$ \doxymbox{\hyperlink{struct_reviewer}{Reviewer}} $>$ \doxymbox{\hyperlink{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8}{get\+Reviewers}} ()
+\begin{DoxyCompactList}\small\item\em Gets the list of reviewers. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_a6436486083242a9aec97f1ff31f47c12}{get\+Min\+Reviews\+Per\+Submission}} ()
+\begin{DoxyCompactList}\small\item\em Gets minimum reviews per submission. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_a6fc1f5cc915891ab9a2702cf659d0db9}{get\+Max\+Reviews\+Per\+Reviewer}} ()
+\begin{DoxyCompactList}\small\item\em Gets maximum reviews per reviewer. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_a0eae69ad42707e5ed0a63caa918d45a8}{get\+Primary\+Reviewer\+Expertise}} ()
+\begin{DoxyCompactList}\small\item\em Gets primary reviewer expertise. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_adbf5dfd1668b4843c6e502083cb9ed4a}{get\+Secondary\+Reviewer\+Expertise}} ()
+\begin{DoxyCompactList}\small\item\em Gets secondary reviewer expertise. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_af293a94cb5e370f3fb713aae35212124}{get\+Primary\+Submission\+Domain}} ()
+\begin{DoxyCompactList}\small\item\em Gets primary submission domain. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_a9d2e420d61262c5427774fd46f7f090c}{get\+Secondary\+Submission\+Domain}} ()
+\begin{DoxyCompactList}\small\item\em Gets secondary submission domain. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_a3cfcb1cd7ec231eb904c543adea0e4dd}{get\+Risk\+Analysis}} ()
+\begin{DoxyCompactList}\small\item\em Gets the active risk analysis level. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_assignment_network_a3fcd8cb4db5eaadf46fba6f0654bd020}{get\+Assignment\+Mode}} ()
+\begin{DoxyCompactList}\small\item\em Gets the current assignment mode. \end{DoxyCompactList}\item 
+string \doxymbox{\hyperlink{class_assignment_network_aa31df3323d3d75498b7dd4b17af5d54f}{get\+Output\+File\+Name}} ()
+\begin{DoxyCompactList}\small\item\em Gets the output file name. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Graph$<$ int $>$ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}
+\item 
+map$<$ int, int $>$ \doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{sub\+To\+Idx}}
+\item 
+map$<$ int, int $>$ \doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{rev\+To\+Idx}}
+\item 
+map$<$ int, int $>$ \doxymbox{\hyperlink{class_assignment_network_a13693f7696f6244570f93685801cb877}{idx\+To\+Sub}}
+\item 
+map$<$ int, int $>$ \doxymbox{\hyperlink{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}{idx\+To\+Rev}}
+\item 
+vector$<$ \doxymbox{\hyperlink{struct_submission}{Submission}} $>$ \doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}}
+\item 
+vector$<$ \doxymbox{\hyperlink{struct_reviewer}{Reviewer}} $>$ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}
+\item 
+int \doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{min\+Reviews\+Per\+Submission}}
+\item 
+int \doxymbox{\hyperlink{class_assignment_network_a171fd24ea1a97250e800115cf246c6c3}{max\+Reviews\+Per\+Reviwer}}
+\item 
+int \doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primary\+Reviewer\+Expertise}}
+\item 
+int \doxymbox{\hyperlink{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59}{secondary\+Reviewer\+Expertise}}
+\item 
+int \doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primary\+Submission\+Domain}}
+\item 
+int \doxymbox{\hyperlink{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}{secondary\+Submission\+Domain}}
+\item 
+int \doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{risk\+Analysis}}
+\item 
+int \doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignment\+Mode}}
+\item 
+string \doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{output\+File}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the main network for assigning submissions to reviewers. 
+
+
+\begin{DoxyItemize}
+\item This class handles the construction of the flow network, executes the max-\/flow algorithm, and runs the risk analysis. 
+\end{DoxyItemize}
+
+\label{doc-func-members}
+\Hypertarget{class_assignment_network_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}\index{AssignmentNetwork@{AssignmentNetwork}!buildNetwork@{buildNetwork}}
+\index{buildNetwork@{buildNetwork}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{buildNetwork()}{buildNetwork()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc} 
+void Assignment\+Network::\+build\+Network (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Builds the flow network graph based on loaded data. Also populates the internal ID mappings (sub\+To\+Idx, rev\+To\+Idx, etc.). 
+
+\begin{DoxyParagraph}{Complexity:\+ O(R \texorpdfstring{$\ast$}{*} S), where R is the number of reviewers and S is the number of submissions. In the worst case, every reviewer is compared to every submission.}
+
+\end{DoxyParagraph}
+\Hypertarget{class_assignment_network_a196421702c937944713d59205c9d2c94}\index{AssignmentNetwork@{AssignmentNetwork}!createResults@{createResults}}
+\index{createResults@{createResults}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{createResults()}{createResults()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a196421702c937944713d59205c9d2c94} 
+template$<$typename T$>$ \\
+template void Assignment\+Network::\+create\+Results$<$ int $>$ (\begin{DoxyParamCaption}\item[{int}]{total\+Flow}{}\end{DoxyParamCaption})}
+
+
+
+Generates all the results to the output file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em total\+Flow} & The calculated total flow. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyParagraph}{Complexity:\+ O(R + E), iterating through the graph to find edges with flow \texorpdfstring{$>$}{>} 0.}
+
+\end{DoxyParagraph}
+\Hypertarget{class_assignment_network_a3fcd8cb4db5eaadf46fba6f0654bd020}\index{AssignmentNetwork@{AssignmentNetwork}!getAssignmentMode@{getAssignmentMode}}
+\index{getAssignmentMode@{getAssignmentMode}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getAssignmentMode()}{getAssignmentMode()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a3fcd8cb4db5eaadf46fba6f0654bd020} 
+int Assignment\+Network::\+get\+Assignment\+Mode (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets the current assignment mode. 
+
+\begin{DoxyReturn}{Returns}
+Assignment mode (0-\/3). 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_a6fc1f5cc915891ab9a2702cf659d0db9}\index{AssignmentNetwork@{AssignmentNetwork}!getMaxReviewsPerReviewer@{getMaxReviewsPerReviewer}}
+\index{getMaxReviewsPerReviewer@{getMaxReviewsPerReviewer}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getMaxReviewsPerReviewer()}{getMaxReviewsPerReviewer()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a6fc1f5cc915891ab9a2702cf659d0db9} 
+int Assignment\+Network::\+get\+Max\+Reviews\+Per\+Reviewer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets maximum reviews per reviewer. 
+
+\begin{DoxyReturn}{Returns}
+Maximum reviews. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_a6436486083242a9aec97f1ff31f47c12}\index{AssignmentNetwork@{AssignmentNetwork}!getMinReviewsPerSubmission@{getMinReviewsPerSubmission}}
+\index{getMinReviewsPerSubmission@{getMinReviewsPerSubmission}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getMinReviewsPerSubmission()}{getMinReviewsPerSubmission()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a6436486083242a9aec97f1ff31f47c12} 
+int Assignment\+Network::\+get\+Min\+Reviews\+Per\+Submission (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets minimum reviews per submission. 
+
+\begin{DoxyReturn}{Returns}
+Minimum reviews. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_aa31df3323d3d75498b7dd4b17af5d54f}\index{AssignmentNetwork@{AssignmentNetwork}!getOutputFileName@{getOutputFileName}}
+\index{getOutputFileName@{getOutputFileName}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getOutputFileName()}{getOutputFileName()}}
+{\footnotesize\ttfamily \label{class_assignment_network_aa31df3323d3d75498b7dd4b17af5d54f} 
+string Assignment\+Network::\+get\+Output\+File\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets the output file name. 
+
+\begin{DoxyReturn}{Returns}
+The file name string. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_a0eae69ad42707e5ed0a63caa918d45a8}\index{AssignmentNetwork@{AssignmentNetwork}!getPrimaryReviewerExpertise@{getPrimaryReviewerExpertise}}
+\index{getPrimaryReviewerExpertise@{getPrimaryReviewerExpertise}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getPrimaryReviewerExpertise()}{getPrimaryReviewerExpertise()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a0eae69ad42707e5ed0a63caa918d45a8} 
+int Assignment\+Network::\+get\+Primary\+Reviewer\+Expertise (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets primary reviewer expertise. 
+
+\begin{DoxyReturn}{Returns}
+The parameter value. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_af293a94cb5e370f3fb713aae35212124}\index{AssignmentNetwork@{AssignmentNetwork}!getPrimarySubmissionDomain@{getPrimarySubmissionDomain}}
+\index{getPrimarySubmissionDomain@{getPrimarySubmissionDomain}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getPrimarySubmissionDomain()}{getPrimarySubmissionDomain()}}
+{\footnotesize\ttfamily \label{class_assignment_network_af293a94cb5e370f3fb713aae35212124} 
+int Assignment\+Network::\+get\+Primary\+Submission\+Domain (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets primary submission domain. 
+
+\begin{DoxyReturn}{Returns}
+The parameter value. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8}\index{AssignmentNetwork@{AssignmentNetwork}!getReviewers@{getReviewers}}
+\index{getReviewers@{getReviewers}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getReviewers()}{getReviewers()}}
+{\footnotesize\ttfamily \label{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8} 
+vector$<$ \doxymbox{\hyperlink{struct_reviewer}{Reviewer}} $>$ Assignment\+Network::\+get\+Reviewers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets the list of reviewers. 
+
+\begin{DoxyReturn}{Returns}
+Vector of reviewers. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_a3cfcb1cd7ec231eb904c543adea0e4dd}\index{AssignmentNetwork@{AssignmentNetwork}!getRiskAnalysis@{getRiskAnalysis}}
+\index{getRiskAnalysis@{getRiskAnalysis}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getRiskAnalysis()}{getRiskAnalysis()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a3cfcb1cd7ec231eb904c543adea0e4dd} 
+int Assignment\+Network::\+get\+Risk\+Analysis (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets the active risk analysis level. 
+
+\begin{DoxyReturn}{Returns}
+The risk level. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_adbf5dfd1668b4843c6e502083cb9ed4a}\index{AssignmentNetwork@{AssignmentNetwork}!getSecondaryReviewerExpertise@{getSecondaryReviewerExpertise}}
+\index{getSecondaryReviewerExpertise@{getSecondaryReviewerExpertise}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getSecondaryReviewerExpertise()}{getSecondaryReviewerExpertise()}}
+{\footnotesize\ttfamily \label{class_assignment_network_adbf5dfd1668b4843c6e502083cb9ed4a} 
+int Assignment\+Network::\+get\+Secondary\+Reviewer\+Expertise (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets secondary reviewer expertise. 
+
+\begin{DoxyReturn}{Returns}
+The parameter value. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_a9d2e420d61262c5427774fd46f7f090c}\index{AssignmentNetwork@{AssignmentNetwork}!getSecondarySubmissionDomain@{getSecondarySubmissionDomain}}
+\index{getSecondarySubmissionDomain@{getSecondarySubmissionDomain}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getSecondarySubmissionDomain()}{getSecondarySubmissionDomain()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a9d2e420d61262c5427774fd46f7f090c} 
+int Assignment\+Network::\+get\+Secondary\+Submission\+Domain (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets secondary submission domain. 
+
+\begin{DoxyReturn}{Returns}
+The parameter value. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_aee459b6a6b9320f720f2712c397e830d}\index{AssignmentNetwork@{AssignmentNetwork}!getSubmissions@{getSubmissions}}
+\index{getSubmissions@{getSubmissions}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{getSubmissions()}{getSubmissions()}}
+{\footnotesize\ttfamily \label{class_assignment_network_aee459b6a6b9320f720f2712c397e830d} 
+vector$<$ \doxymbox{\hyperlink{struct_submission}{Submission}} $>$ Assignment\+Network::\+get\+Submissions (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets the list of submissions. 
+
+\begin{DoxyReturn}{Returns}
+Vector of submissions. 
+\end{DoxyReturn}
+\Hypertarget{class_assignment_network_a2b33ee10e86e797d69a3fd0ffe3df584}\index{AssignmentNetwork@{AssignmentNetwork}!loadData@{loadData}}
+\index{loadData@{loadData}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{loadData()}{loadData()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a2b33ee10e86e797d69a3fd0ffe3df584} 
+void Assignment\+Network::\+load\+Data (\begin{DoxyParamCaption}\item[{const vector$<$ \doxymbox{\hyperlink{struct_submission}{Submission}} $>$ \&}]{sub}{, }\item[{const vector$<$ \doxymbox{\hyperlink{struct_reviewer}{Reviewer}} $>$ \&}]{rev}{, }\item[{int}]{min\+Rev}{, }\item[{int}]{max\+Rev}{, }\item[{int}]{prim\+Rev\+Exp}{, }\item[{int}]{sec\+Rev\+Exp}{, }\item[{int}]{prim\+Sub\+Dom}{, }\item[{int}]{sec\+Sub\+Dom}{, }\item[{int}]{assignment\+Mode}{, }\item[{int}]{risk}{, }\item[{string}]{output\+File}{}\end{DoxyParamCaption})}
+
+
+
+Loads all parsed data into the Assignment Network. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sub} & Vector of submissions. \\
+\hline
+{\em rev} & Vector of reviewers. \\
+\hline
+{\em min\+Rev} & Minimum reviews per submission. \\
+\hline
+{\em max\+Rev} & Maximum reviews per reviewer. \\
+\hline
+{\em prim\+Rev\+Exp} & Primary reviewer expertise. \\
+\hline
+{\em sec\+Rev\+Exp} & Secondary reviewer expertise. \\
+\hline
+{\em prim\+Sub\+Dom} & Primary submission domain. \\
+\hline
+{\em sec\+Sub\+Dom} & Secondary submission domain. \\
+\hline
+{\em \doxylink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignment\+Mode}} & The selected mode of assignment (0-\/3). \\
+\hline
+{\em risk} & The risk analysis mode. \\
+\hline
+{\em \doxylink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{output\+File}} & The chosen name for the output file. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyParagraph}{Complexity:\+ O(S + R) where S is the number of submissions and R is the number of reviewers.}
+
+\end{DoxyParagraph}
+\Hypertarget{class_assignment_network_a0502430a62336e6bd1f1b148b8dcfbb2}\index{AssignmentNetwork@{AssignmentNetwork}!runRiskAnalysis@{runRiskAnalysis}}
+\index{runRiskAnalysis@{runRiskAnalysis}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{runRiskAnalysis()}{runRiskAnalysis()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a0502430a62336e6bd1f1b148b8dcfbb2} 
+bool Assignment\+Network::\+run\+Risk\+Analysis (\begin{DoxyParamCaption}\item[{int}]{k}{}\end{DoxyParamCaption})}
+
+
+
+Executes the Risk Analysis for the Assignment Network. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em k} & The number of reviewers to fail simultaneously. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the assignment is still possible, False otherwise. 
+\end{DoxyReturn}
+\begin{DoxyParagraph}{Complexity:\+ O(R \texorpdfstring{$\ast$}{*} V \texorpdfstring{$\ast$}{*} E\texorpdfstring{$^\wedge$}{\string^}2) when k=1, as it runs the Max-\/\+Flow algorithm R times (once for each reviewer).}
+
+\end{DoxyParagraph}
+\Hypertarget{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}\index{AssignmentNetwork@{AssignmentNetwork}!solveMaxFlow@{solveMaxFlow}}
+\index{solveMaxFlow@{solveMaxFlow}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{solveMaxFlow()}{solveMaxFlow()}}
+{\footnotesize\ttfamily \label{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2} 
+int Assignment\+Network::\+solve\+Max\+Flow (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Solves the Maximum Flow problem to optimize the Assignment Network Flow. 
+
+\begin{DoxyReturn}{Returns}
+The total flow achieved (total number of assigned reviews). 
+\end{DoxyReturn}
+\begin{DoxyParagraph}{Complexity:\+ O(V \texorpdfstring{$\ast$}{*} E\texorpdfstring{$^\wedge$}{\string^}2), where V is the number of vertices and E is the number of valid edges in the network.}
+
+\end{DoxyParagraph}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_assignment_network_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}\index{AssignmentNetwork@{AssignmentNetwork}!assignmentMode@{assignmentMode}}
+\index{assignmentMode@{assignmentMode}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{assignmentMode}{assignmentMode}}
+{\footnotesize\ttfamily \label{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7} 
+int Assignment\+Network::\+assignment\+Mode\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}\index{AssignmentNetwork@{AssignmentNetwork}!idxToRev@{idxToRev}}
+\index{idxToRev@{idxToRev}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{idxToRev}{idxToRev}}
+{\footnotesize\ttfamily \label{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2} 
+map$<$int, int$>$ Assignment\+Network::\+idx\+To\+Rev\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a13693f7696f6244570f93685801cb877}\index{AssignmentNetwork@{AssignmentNetwork}!idxToSub@{idxToSub}}
+\index{idxToSub@{idxToSub}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{idxToSub}{idxToSub}}
+{\footnotesize\ttfamily \label{class_assignment_network_a13693f7696f6244570f93685801cb877} 
+map$<$int, int$>$ Assignment\+Network::\+idx\+To\+Sub\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a171fd24ea1a97250e800115cf246c6c3}\index{AssignmentNetwork@{AssignmentNetwork}!maxReviewsPerReviwer@{maxReviewsPerReviwer}}
+\index{maxReviewsPerReviwer@{maxReviewsPerReviwer}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{maxReviewsPerReviwer}{maxReviewsPerReviwer}}
+{\footnotesize\ttfamily \label{class_assignment_network_a171fd24ea1a97250e800115cf246c6c3} 
+int Assignment\+Network::\+max\+Reviews\+Per\+Reviwer\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}\index{AssignmentNetwork@{AssignmentNetwork}!minReviewsPerSubmission@{minReviewsPerSubmission}}
+\index{minReviewsPerSubmission@{minReviewsPerSubmission}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{minReviewsPerSubmission}{minReviewsPerSubmission}}
+{\footnotesize\ttfamily \label{class_assignment_network_a959a399f90639339d5afde8d45e4eb41} 
+int Assignment\+Network::\+min\+Reviews\+Per\+Submission\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}\index{AssignmentNetwork@{AssignmentNetwork}!network@{network}}
+\index{network@{network}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{network}{network}}
+{\footnotesize\ttfamily \label{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac} 
+Graph$<$int$>$ Assignment\+Network::\+network\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}\index{AssignmentNetwork@{AssignmentNetwork}!outputFile@{outputFile}}
+\index{outputFile@{outputFile}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{outputFile}{outputFile}}
+{\footnotesize\ttfamily \label{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb} 
+string Assignment\+Network::\+output\+File\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}\index{AssignmentNetwork@{AssignmentNetwork}!primaryReviewerExpertise@{primaryReviewerExpertise}}
+\index{primaryReviewerExpertise@{primaryReviewerExpertise}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{primaryReviewerExpertise}{primaryReviewerExpertise}}
+{\footnotesize\ttfamily \label{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc} 
+int Assignment\+Network::\+primary\+Reviewer\+Expertise\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}\index{AssignmentNetwork@{AssignmentNetwork}!primarySubmissionDomain@{primarySubmissionDomain}}
+\index{primarySubmissionDomain@{primarySubmissionDomain}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{primarySubmissionDomain}{primarySubmissionDomain}}
+{\footnotesize\ttfamily \label{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0} 
+int Assignment\+Network::\+primary\+Submission\+Domain\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_ac1852d65cea1febe0edc459595acda43}\index{AssignmentNetwork@{AssignmentNetwork}!reviewers@{reviewers}}
+\index{reviewers@{reviewers}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{reviewers}{reviewers}}
+{\footnotesize\ttfamily \label{class_assignment_network_ac1852d65cea1febe0edc459595acda43} 
+vector$<$\doxymbox{\hyperlink{struct_reviewer}{Reviewer}}$>$ Assignment\+Network::\+reviewers\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}\index{AssignmentNetwork@{AssignmentNetwork}!revToIdx@{revToIdx}}
+\index{revToIdx@{revToIdx}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{revToIdx}{revToIdx}}
+{\footnotesize\ttfamily \label{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e} 
+map$<$int, int$>$ Assignment\+Network::\+rev\+To\+Idx\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}\index{AssignmentNetwork@{AssignmentNetwork}!riskAnalysis@{riskAnalysis}}
+\index{riskAnalysis@{riskAnalysis}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{riskAnalysis}{riskAnalysis}}
+{\footnotesize\ttfamily \label{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff} 
+int Assignment\+Network::\+risk\+Analysis\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59}\index{AssignmentNetwork@{AssignmentNetwork}!secondaryReviewerExpertise@{secondaryReviewerExpertise}}
+\index{secondaryReviewerExpertise@{secondaryReviewerExpertise}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{secondaryReviewerExpertise}{secondaryReviewerExpertise}}
+{\footnotesize\ttfamily \label{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59} 
+int Assignment\+Network::\+secondary\+Reviewer\+Expertise\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}\index{AssignmentNetwork@{AssignmentNetwork}!secondarySubmissionDomain@{secondarySubmissionDomain}}
+\index{secondarySubmissionDomain@{secondarySubmissionDomain}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{secondarySubmissionDomain}{secondarySubmissionDomain}}
+{\footnotesize\ttfamily \label{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b} 
+int Assignment\+Network::\+secondary\+Submission\+Domain\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}\index{AssignmentNetwork@{AssignmentNetwork}!submissions@{submissions}}
+\index{submissions@{submissions}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{submissions}{submissions}}
+{\footnotesize\ttfamily \label{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078} 
+vector$<$\doxymbox{\hyperlink{struct_submission}{Submission}}$>$ Assignment\+Network::\+submissions\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_assignment_network_a13dedf9888314207f76f55925c170e37}\index{AssignmentNetwork@{AssignmentNetwork}!subToIdx@{subToIdx}}
+\index{subToIdx@{subToIdx}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{subToIdx}{subToIdx}}
+{\footnotesize\ttfamily \label{class_assignment_network_a13dedf9888314207f76f55925c170e37} 
+map$<$int, int$>$ Assignment\+Network::\+sub\+To\+Idx\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+Code/\+include/\+\doxymbox{\hyperlink{_assignment_network_8h}{Assignment\+Network.\+h}}\item 
+Code/\+src/\+\doxymbox{\hyperlink{_assignment_network_8cpp}{Assignment\+Network.\+cpp}}\end{DoxyCompactItemize}

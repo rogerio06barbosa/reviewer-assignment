@@ -52,6 +52,7 @@ void readInputFile(const string &inputFile, AssignmentNetwork &an, const string 
         if (trimmedLine == "#Parameters") { state = ParseState::PARAMETERS; continue; }
         if (trimmedLine == "#Control") { state = ParseState::CONTROL; continue; }
 
+        // State Machine: Detect section headers (starting with '#') and change parsing mode
         if (trimmedLine == "#" || trimmedLine.rfind("#Id", 0) == 0 || trimmedLine.rfind("# ", 0) == 0) continue;
 
         stringstream ss(line);
@@ -63,6 +64,7 @@ void readInputFile(const string &inputFile, AssignmentNetwork &an, const string 
         }
 
         try {
+            // Parse based on the current active state
             if (state == ParseState::SUBMISSIONS && tokens.size() >= 5) {
                 Submission sub;
                 sub.id = stoi(tokens[0]);
@@ -70,6 +72,7 @@ void readInputFile(const string &inputFile, AssignmentNetwork &an, const string 
                 sub.authors = tokens[2];
                 sub.email = tokens[3];
                 sub.primary = stoi(tokens[4]);
+                // Ternary operator to safely handle optional secondary domain column
                 sub.secondary = (tokens.size() > 5 && !tokens[5].empty()) ? stoi(tokens[5]) : 0;
                 submissions.push_back(sub);
             }
@@ -79,6 +82,7 @@ void readInputFile(const string &inputFile, AssignmentNetwork &an, const string 
                 rev.name = tokens[1];
                 rev.email = tokens[2];
                 rev.primary = stoi(tokens[3]);
+                // ... similar optional secondary domain check ...
                 rev.secondary = (tokens.size() > 4 && !tokens[4].empty()) ? stoi(tokens[4]) : 0;
                 reviewers.push_back(rev);
             }

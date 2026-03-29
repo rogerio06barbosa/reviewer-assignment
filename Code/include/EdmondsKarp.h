@@ -7,27 +7,36 @@
 
 #include "../data_structures/Graph.h"
 
-// Function to test the given vertex 'w' and visit it if conditions are met
+/**
+ * @brief Tests the given vertex 'w' and visits it if conditions are met.
+ * @param q The BFS queue.
+ * @param e The edge being traversed.
+ * @param w The destination vertex to test.
+ * @param residual The residual capacity of the edge.
+ */
 template <class T>
 void testAndVisit(std::queue< Vertex<T>*> &q, Edge<T> *e, Vertex<T> *w, double residual) {
-    // Check if the vertex 'w' is not visited and there is residual capacity
     if (! w->isVisited() && residual > 0) {
-        // Mark 'w' as visited, set the path through which it was reached, and enqueue it
         w->setVisited(true);
         w->setPath(e);
         q.push(w);
     }
 }
 
-// Function to find an augmenting path using Breadth-First Search
+/**
+ * @brief Finds an augmenting path using Breadth-First Search (BFS).
+ * @param g Pointer to the flow network graph.
+ * @param s Pointer to the source vertex.
+ * @param t Pointer to the target (sink) vertex.
+ * @return True if a valid augmenting path is found, False otherwise.
+ * @complexity O(V + E), standard BFS complexity where V is the number of vertices and E is the number of edges.
+ */
 template <class T>
 bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
-    // Mark all vertices as not visited
     for(auto v : g->getVertexSet()) {
         v->setVisited(false);
     }
 
-   // TO DO
     std::queue<Vertex<T> *> q;
     q.push(s);
     s->setVisited(true);
@@ -36,18 +45,15 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         Vertex<T> *v = q.front();
         q.pop();
 
-        // Reach Target Node
         if (v == t)
             return true;
 
-        // Verify Forward Edges
         for (auto e : v->getAdj()) {
             Vertex<T> *w = e->getDest();
             double residual = e->getWeight() - e->getFlow();
             testAndVisit(q, e, w, residual);
         }
 
-        // Verify Backward Edges
         for (auto e : v->getIncoming()) {
             Vertex<T> *w = e->getOrig();
             double residual = e->getFlow();
@@ -55,16 +61,19 @@ bool findAugmentingPath(Graph<T> *g, Vertex<T> *s, Vertex<T> *t) {
         }
     }
 
-    // Return true if a path to the target is found, false otherwise
     return t->isVisited();
 }
 
-// Function to find the minimum residual capacity along the augmenting path
+/**
+ * @brief Finds the minimum residual capacity along the augmenting path.
+ * @param s Pointer to the source vertex.
+ * @param t Pointer to the target (sink) vertex.
+ * @return The minimum residual capacity found in the path.
+ */
 template <class T>
 double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t) {
     double f = INF;
 
-     // TO DO
     Vertex<T> *v = t;
     while (s != v) {
         Edge<T> *e = v->getPath();
@@ -81,16 +90,18 @@ double findMinResidualAlongPath(Vertex<T> *s, Vertex<T> *t) {
         }
     }
 
-    // Return the minimum residual capacity
     return f;
 }
 
-// Function to augment flow along the abetweenugmenting path with the given flow value
+/**
+ * @brief Augments flow along the augmenting path with the given flow value.
+ * @param s Pointer to the source vertex.
+ * @param t Pointer to the target (sink) vertex.
+ * @param f The flow value to augment.
+ */
 template <class T>
 void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
-    // Traverse the augmenting path and update the flow values accordingly
 
-   // TO DO
     Vertex<T> *v = t;
     while (s != v) {
         Edge<T> *e = v->getPath();
@@ -106,14 +117,18 @@ void augmentFlowAlongPath(Vertex<T> *s, Vertex<T> *t, double f) {
     }
 }
 
-// Main function implementing the Edmonds-Karp algorithm
+/**
+ * @brief Main function implementing the Edmonds-Karp algorithm for maximum flow.
+ * @param g Pointer to the graph.
+ * @param source The ID of the source node.
+ * @param target The ID of the target (sink) node.
+ * @complexity O(V * E^2), where V is the total number of vertices and E is the total number of edges. This is the theoretical upper bound.
+ */
 template <class T>
 void edmondsKarp(Graph<T> *g, int source, int target) {
-    // Find source and target vertices in the graph
     Vertex<T>* s = g->findVertex(source);
     Vertex<T>* t = g->findVertex(target);
 
-   // TO DO
     for (auto v : g->getVertexSet()) {
         for (auto e : v->getAdj())
             e->setFlow(0);

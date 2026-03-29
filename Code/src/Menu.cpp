@@ -114,13 +114,17 @@ void runInterface() {
 int main(int argc, char* argv[]) {
     try {
         if (argc == 1) {
+            // No arguments provided: run the interactive terminal UI
             runInterface();
         }
         else if (string(argv[1]) == "-b" && argc == 4) {
+            // Batch Mode execution: e.g., ./myProg -b input.csv output.csv
+            // Skips the interactive UI and executes directly based on file paths
             string inputFile = argv[2], outputFile = argv[3];
             runBatch(inputFile, outputFile);
         }
         else {
+            // Invalid arguments provided
             cerr << "\nUsage format: " << argv[0] << " -b input.csv output.csv" << endl;
             return 1;
         }

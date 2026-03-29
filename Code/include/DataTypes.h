@@ -5,6 +5,9 @@
 
 using namespace std;
 
+/**
+ * @brief Represents a scientific article submission.
+ */
 struct Submission {
     int id;
     string title;
@@ -14,6 +17,9 @@ struct Submission {
     int secondary;
 };
 
+/**
+ * @brief Represents a reviewer in the conference organization.
+ */
 struct Reviewer {
     int id;
     string name;

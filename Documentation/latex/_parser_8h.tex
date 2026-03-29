@@ -1,0 +1,76 @@
+\doxysection{Code/\+include/\+\+Parser.h File Reference}
+\hypertarget{_parser_8h}{}\label{_parser_8h}\index{Code/include/Parser.h@{Code/include/Parser.h}}
+{\ttfamily \+\#include "{}Assignment\+Network.\+h"{}}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+string \doxymbox{\hyperlink{_parser_8h_a3101bc0142a49d9d11ad3f8cac766a2d}{trim}} (const string \&str)
+\begin{DoxyCompactList}\small\item\em Trims leading and trailing whitespace and quotes from a string. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{_parser_8h_a118a6333b97f9e7b0f6a247293cc1e1d}{check\+CSV\+\_\+\+Format}} (const string \&fname)
+\begin{DoxyCompactList}\small\item\em Checks if the provided file name has a valid .csv extension. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{_parser_8h_a7c30c86f501876545177d26ad39baeb7}{read\+Input\+File}} (const string \&input\+File, \doxymbox{\hyperlink{class_assignment_network}{Assignment\+Network}} \&an, const string \&output\+File)
+\begin{DoxyCompactList}\small\item\em Reads the input file and extracts Submissions, Reviewers, Parameters, and Control settings. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{_parser_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_parser_8h_a118a6333b97f9e7b0f6a247293cc1e1d}\index{Parser.h@{Parser.h}!checkCSV\_Format@{checkCSV\_Format}}
+\index{checkCSV\_Format@{checkCSV\_Format}!Parser.h@{Parser.h}}
+\doxysubsubsection{\texorpdfstring{checkCSV\_Format()}{checkCSV\_Format()}}
+{\footnotesize\ttfamily \label{_parser_8h_a118a6333b97f9e7b0f6a247293cc1e1d} 
+bool check\+CSV\+\_\+\+Format (\begin{DoxyParamCaption}\item[{const string \&}]{fname}{}\end{DoxyParamCaption})}
+
+
+
+Checks if the provided file name has a valid .csv extension. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fname} & The file name to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the file ends in .csv, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{_parser_8h_a7c30c86f501876545177d26ad39baeb7}\index{Parser.h@{Parser.h}!readInputFile@{readInputFile}}
+\index{readInputFile@{readInputFile}!Parser.h@{Parser.h}}
+\doxysubsubsection{\texorpdfstring{readInputFile()}{readInputFile()}}
+{\footnotesize\ttfamily \label{_parser_8h_a7c30c86f501876545177d26ad39baeb7} 
+void read\+Input\+File (\begin{DoxyParamCaption}\item[{const string \&}]{input\+File}{, }\item[{\doxymbox{\hyperlink{class_assignment_network}{Assignment\+Network}} \&}]{an}{, }\item[{const string \&}]{output\+File}{}\end{DoxyParamCaption})}
+
+
+
+Reads the input file and extracts Submissions, Reviewers, Parameters, and Control settings. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em input\+File} & The path to the CSV input file to be read. \\
+\hline
+{\em an} & Reference to the \doxylink{class_assignment_network}{Assignment\+Network} object that will store the parsed data. \\
+\hline
+{\em output\+File} & The name of the output file. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyParagraph}{Complexity:\+ O(L), where L is the total number of lines in the input file. String splitting and insertions take an amortized O(1) time per line.}
+
+\end{DoxyParagraph}
+\Hypertarget{_parser_8h_a3101bc0142a49d9d11ad3f8cac766a2d}\index{Parser.h@{Parser.h}!trim@{trim}}
+\index{trim@{trim}!Parser.h@{Parser.h}}
+\doxysubsubsection{\texorpdfstring{trim()}{trim()}}
+{\footnotesize\ttfamily \label{_parser_8h_a3101bc0142a49d9d11ad3f8cac766a2d} 
+string trim (\begin{DoxyParamCaption}\item[{const string \&}]{str}{}\end{DoxyParamCaption})}
+
+
+
+Trims leading and trailing whitespace and quotes from a string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & The string to be trimmed. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The trimmed string. 
+\end{DoxyReturn}

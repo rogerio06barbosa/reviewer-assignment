@@ -1,0 +1,62 @@
+\doxysection{Code/\+include/\+\+Menu.h File Reference}
+\hypertarget{_menu_8h}{}\label{_menu_8h}\index{Code/include/Menu.h@{Code/include/Menu.h}}
+{\ttfamily \+\#include "{}Assignment\+Network.\+h"{}}\newline
+{\ttfamily \+\#include "{}Parser.\+h"{}}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$map$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{_menu_8h_ae44307fd2c44070386a319a050639a43}{run\+Interface}} ()
+\begin{DoxyCompactList}\small\item\em Starts the interactive command-\/line interface. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{_menu_8h_a96fc1b45da2d8ab972ceaebb151023be}{run\+Batch}} (string input\+File)
+\begin{DoxyCompactList}\small\item\em Executes the program automatically in batch mode. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{_menu_8h_a462d1278dc060dd7315a17b88e798d02}{get\+Data}} (\doxymbox{\hyperlink{class_assignment_network}{Assignment\+Network}} \&an)
+\begin{DoxyCompactList}\small\item\em Displays the data menu after the input file is successfully loaded. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{_menu_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_menu_8h_a462d1278dc060dd7315a17b88e798d02}\index{Menu.h@{Menu.h}!getData@{getData}}
+\index{getData@{getData}!Menu.h@{Menu.h}}
+\doxysubsubsection{\texorpdfstring{getData()}{getData()}}
+{\footnotesize\ttfamily \label{_menu_8h_a462d1278dc060dd7315a17b88e798d02} 
+void get\+Data (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_assignment_network}{Assignment\+Network}} \&}]{an}{}\end{DoxyParamCaption})}
+
+
+
+Displays the data menu after the input file is successfully loaded. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em an} & Reference to the \doxylink{class_assignment_network}{Assignment\+Network} containing the loaded data. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_menu_8h_a96fc1b45da2d8ab972ceaebb151023be}\index{Menu.h@{Menu.h}!runBatch@{runBatch}}
+\index{runBatch@{runBatch}!Menu.h@{Menu.h}}
+\doxysubsubsection{\texorpdfstring{runBatch()}{runBatch()}}
+{\footnotesize\ttfamily \label{_menu_8h_a96fc1b45da2d8ab972ceaebb151023be} 
+void run\+Batch (\begin{DoxyParamCaption}\item[{string}]{input\+File}{}\end{DoxyParamCaption})}
+
+
+
+Executes the program automatically in batch mode. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em input\+File} & The path to the input CSV file. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_menu_8h_ae44307fd2c44070386a319a050639a43}\index{Menu.h@{Menu.h}!runInterface@{runInterface}}
+\index{runInterface@{runInterface}!Menu.h@{Menu.h}}
+\doxysubsubsection{\texorpdfstring{runInterface()}{runInterface()}}
+{\footnotesize\ttfamily \label{_menu_8h_ae44307fd2c44070386a319a050639a43} 
+void run\+Interface (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Starts the interactive command-\/line interface. 
+

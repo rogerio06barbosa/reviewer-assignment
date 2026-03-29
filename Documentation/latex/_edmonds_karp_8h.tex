@@ -1,0 +1,133 @@
+\doxysection{Code/\+include/\+\+Edmonds\+Karp.h File Reference}
+\hypertarget{_edmonds_karp_8h}{}\label{_edmonds_karp_8h}\index{Code/include/EdmondsKarp.h@{Code/include/EdmondsKarp.h}}
+{\ttfamily \+\#include "{}../\+data\+\_\+structures/\+\+Graph.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{test\+And\+Visit}} (std::\+queue$<$ Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \&q, Edge$<$ T $>$ \texorpdfstring{$\ast$}{*}e, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}w, double residual)
+\begin{DoxyCompactList}\small\item\em Tests the given vertex \textquotesingle{}w\textquotesingle{} and visits it if conditions are met. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T$>$ }\\bool \doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{find\+Augmenting\+Path}} (Graph$<$ T $>$ \texorpdfstring{$\ast$}{*}g, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}s, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}t)
+\begin{DoxyCompactList}\small\item\em Finds an augmenting path using Breadth-\/\+First Search (BFS). \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T$>$ }\\double \doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{find\+Min\+Residual\+Along\+Path}} (Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}s, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}t)
+\begin{DoxyCompactList}\small\item\em Finds the minimum residual capacity along the augmenting path. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{augment\+Flow\+Along\+Path}} (Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}s, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}t, double f)
+\begin{DoxyCompactList}\small\item\em Augments flow along the augmenting path with the given flow value. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}{edmonds\+Karp}} (Graph$<$ T $>$ \texorpdfstring{$\ast$}{*}g, int source, int target)
+\begin{DoxyCompactList}\small\item\em Main function implementing the Edmonds-\/\+Karp algorithm for maximum flow. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{_edmonds_karp_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}\index{EdmondsKarp.h@{EdmondsKarp.h}!augmentFlowAlongPath@{augmentFlowAlongPath}}
+\index{augmentFlowAlongPath@{augmentFlowAlongPath}!EdmondsKarp.h@{EdmondsKarp.h}}
+\doxysubsubsection{\texorpdfstring{augmentFlowAlongPath()}{augmentFlowAlongPath()}}
+{\footnotesize\ttfamily \label{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c} 
+template$<$class T$>$ \\
+void augment\+Flow\+Along\+Path (\begin{DoxyParamCaption}\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{double}]{f}{}\end{DoxyParamCaption})}
+
+
+
+Augments flow along the augmenting path with the given flow value. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & Pointer to the source vertex. \\
+\hline
+{\em t} & Pointer to the target (sink) vertex. \\
+\hline
+{\em f} & The flow value to augment. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}\index{EdmondsKarp.h@{EdmondsKarp.h}!edmondsKarp@{edmondsKarp}}
+\index{edmondsKarp@{edmondsKarp}!EdmondsKarp.h@{EdmondsKarp.h}}
+\doxysubsubsection{\texorpdfstring{edmondsKarp()}{edmondsKarp()}}
+{\footnotesize\ttfamily \label{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d} 
+template$<$class T$>$ \\
+void edmonds\+Karp (\begin{DoxyParamCaption}\item[{Graph$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{g}{, }\item[{int}]{source}{, }\item[{int}]{target}{}\end{DoxyParamCaption})}
+
+
+
+Main function implementing the Edmonds-\/\+Karp algorithm for maximum flow. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Pointer to the graph. \\
+\hline
+{\em source} & The ID of the source node. \\
+\hline
+{\em target} & The ID of the target (sink) node. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyParagraph}{Complexity:\+ O(V \texorpdfstring{$\ast$}{*} E\texorpdfstring{$^\wedge$}{\string^}2), where V is the total number of vertices and E is the total number of edges. This is the theoretical upper bound.}
+
+\end{DoxyParagraph}
+\Hypertarget{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}\index{EdmondsKarp.h@{EdmondsKarp.h}!findAugmentingPath@{findAugmentingPath}}
+\index{findAugmentingPath@{findAugmentingPath}!EdmondsKarp.h@{EdmondsKarp.h}}
+\doxysubsubsection{\texorpdfstring{findAugmentingPath()}{findAugmentingPath()}}
+{\footnotesize\ttfamily \label{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de} 
+template$<$class T$>$ \\
+bool find\+Augmenting\+Path (\begin{DoxyParamCaption}\item[{Graph$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{g}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+
+
+
+Finds an augmenting path using Breadth-\/\+First Search (BFS). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & Pointer to the flow network graph. \\
+\hline
+{\em s} & Pointer to the source vertex. \\
+\hline
+{\em t} & Pointer to the target (sink) vertex. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if a valid augmenting path is found, False otherwise. 
+\end{DoxyReturn}
+\begin{DoxyParagraph}{Complexity:\+ O(V + E), standard BFS complexity where V is the number of vertices and E is the number of edges.}
+
+\end{DoxyParagraph}
+\Hypertarget{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}\index{EdmondsKarp.h@{EdmondsKarp.h}!findMinResidualAlongPath@{findMinResidualAlongPath}}
+\index{findMinResidualAlongPath@{findMinResidualAlongPath}!EdmondsKarp.h@{EdmondsKarp.h}}
+\doxysubsubsection{\texorpdfstring{findMinResidualAlongPath()}{findMinResidualAlongPath()}}
+{\footnotesize\ttfamily \label{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835} 
+template$<$class T$>$ \\
+double find\+Min\+Residual\+Along\+Path (\begin{DoxyParamCaption}\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+
+
+
+Finds the minimum residual capacity along the augmenting path. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & Pointer to the source vertex. \\
+\hline
+{\em t} & Pointer to the target (sink) vertex. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The minimum residual capacity found in the path. 
+\end{DoxyReturn}
+\Hypertarget{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}\index{EdmondsKarp.h@{EdmondsKarp.h}!testAndVisit@{testAndVisit}}
+\index{testAndVisit@{testAndVisit}!EdmondsKarp.h@{EdmondsKarp.h}}
+\doxysubsubsection{\texorpdfstring{testAndVisit()}{testAndVisit()}}
+{\footnotesize\ttfamily \label{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c} 
+template$<$class T$>$ \\
+void test\+And\+Visit (\begin{DoxyParamCaption}\item[{std::\+queue$<$ Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \&}]{q}{, }\item[{Edge$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{e}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{w}{, }\item[{double}]{residual}{}\end{DoxyParamCaption})}
+
+
+
+Tests the given vertex \textquotesingle{}w\textquotesingle{} and visits it if conditions are met. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & The BFS queue. \\
+\hline
+{\em e} & The edge being traversed. \\
+\hline
+{\em w} & The destination vertex to test. \\
+\hline
+{\em residual} & The residual capacity of the edge. \\
+\hline
+\end{DoxyParams}
