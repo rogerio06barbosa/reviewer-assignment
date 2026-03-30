@@ -157,7 +157,7 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
     vector<Reviewer> fullReviewerList = reviewers;
 
     if (k == 1) {
-        bool overallPossible = true;
+        cout << "\n--- Risk Analysis (K=" << k << ") ---" << endl;
 
         for (size_t i = 0; i < fullReviewerList.size(); ++i) {
             this->reviewers = fullReviewerList;
@@ -166,13 +166,21 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
             buildNetwork();
             if (solveMaxFlow() < totalRequiredFlow) {
                 failedIds.push_back(failedId);
-                overallPossible = false;
             }
         }
 
         this->reviewers = fullReviewerList;
         buildNetwork();
-        return overallPossible;
+
+        if (!failedIds.empty())
+            cout << failedIds[0];
+
+        for (int i = 1; i < failedIds.size(); i++)
+            cout << ", " << failedIds[i];
+
+        cout << endl;
+
+        return true;
     }
 
     else if (k > 1) {
@@ -282,6 +290,8 @@ void AssignmentNetwork::createResults(int totalFlow) {
     }
 
     if (runRiskAnalysis(riskAnalysis)) {
+        fs << "#Risk Analysis: " << riskAnalysis << endl;
+
         if (!failedIds.empty()) {
             fs << failedIds[0];
         }
