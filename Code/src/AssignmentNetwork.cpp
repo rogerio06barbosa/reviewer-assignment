@@ -8,7 +8,7 @@
 #include <vector>
 #include <fstream>
 
-void AssignmentNetwork::loadData(const vector<Submission>& sub, const vector<Reviewer>& rev, int minRev, int maxRev, int primRevExp, int secRevExp,int primSubDom, int secSubDom,int assignmentMode,int risk,string outputFile) {
+void AssignmentNetwork::loadData(const vector<Submission>& sub, const vector<Reviewer>& rev, int minRev, int maxRev, int primRevExp, int secRevExp,int primSubDom, int secSubDom,int assignmentMode,int risk,const string& outputFile) {
     this->submissions = sub;
     this->reviewers = rev;
     this->minReviewsPerSubmission = minRev;

@@ -1,6 +1,6 @@
 TARGET = myProg
 
-SRCS = src/Menu.cpp src/Parser.cpp src/AssignmentNetwork.cpp src/EdmondsKarp.cpp
+SRCS = src/Menu.cpp src/Parser.cpp src/AssignmentNetwork.cpp
 
 all:
 	g++ -std=c++17 $(SRCS) -o $(TARGET)

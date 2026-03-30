@@ -77,7 +77,7 @@ void getData(AssignmentNetwork &an, string inputFile) {
 
 void runBatch(string inputFile, string outputFile) {
     AssignmentNetwork an;
-    readInputFile(inputFile, an, outputFile);
+    readInputFile(inputFile, an, outputFile, 0);
     runAssignmentNetwork(an);
 }
 
@@ -98,7 +98,7 @@ void runInterface() {
             inputFile = "../../" + inputFile;
             AssignmentNetwork an;
 
-            readInputFile(inputFile, an, "output.csv");
+            readInputFile(inputFile, an, "output.csv", 1);
 
             if (!an.getSubmissions().empty() && !an.getReviewers().empty()) {
                 getData(an, originalInputFile);

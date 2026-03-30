@@ -58,7 +58,7 @@ public:
                 int secSubDom,
                 int assignmentMode,
                 int risk,
-                string outputFile
+                const string& outputFile
                 );
 
     /**

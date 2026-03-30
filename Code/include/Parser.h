@@ -31,6 +31,6 @@ bool checkCSV_Format(const string &fname);
  * @param outputFile The name of the output file.
  * @complexity O(L), where L is the total number of lines in the input file. String splitting and insertions take an amortized O(1) time per line.
  */
-void readInputFile(const string &inputFile, AssignmentNetwork &an, const string &outputFile);
+void readInputFile(const string &inputFile, AssignmentNetwork &an, const string &outputFile, int mode);
 
 #endif //DA2026_PRJ1_T07_G01_PARSER_H
