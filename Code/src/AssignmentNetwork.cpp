@@ -228,6 +228,9 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
         this->reviewers = fullReviewerList;
         return possible;
     }
+
+    buildNetwork();
+    solveMaxFlow();
     return true;
 }
 
@@ -235,10 +238,6 @@ template<typename T>
 void AssignmentNetwork::createResults(int totalFlow) {
     if (assignmentMode == 0)
         return;
-
-    runRiskAnalysis(riskAnalysis);
-    buildNetwork();
-    solveMaxFlow();
 
     ofstream fs(outputFile);
     if (!fs.is_open()) {
@@ -300,6 +299,8 @@ void AssignmentNetwork::createResults(int totalFlow) {
     }
 
     if (riskAnalysis > 0) {
+        runRiskAnalysis(riskAnalysis);
+
         fs << "#Risk Analysis: " << riskAnalysis << endl;
         if (!failedIds.empty()) {
             for (size_t i = 0; i < failedIds.size(); ++i) {
