@@ -91,26 +91,26 @@ $(function(){initNavTree('_edmonds_karp_8h.html','',''); });
   <div class="headertitle"><div class="title">EdmondsKarp.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;../data_structures/Graph.h&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="_graph_8h_source.html">../data_structures/Graph.h</a>&quot;</code><br />
 </div>
 <p><a href="_edmonds_karp_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:acb329d42a9a476d072878ef35a6a343c" id="r_acb329d42a9a476d072878ef35a6a343c"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
-<tr class="memitem:acb329d42a9a476d072878ef35a6a343c template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acb329d42a9a476d072878ef35a6a343c">testAndVisit</a> (std::queue&lt; Vertex&lt; T &gt; * &gt; &amp;q, Edge&lt; T &gt; *e, Vertex&lt; T &gt; *w, double residual)</td></tr>
+<tr class="memitem:acb329d42a9a476d072878ef35a6a343c template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acb329d42a9a476d072878ef35a6a343c">testAndVisit</a> (std::queue&lt; <a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; * &gt; &amp;q, <a class="el" href="class_edge.html">Edge</a>&lt; T &gt; *e, <a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *w, double residual)</td></tr>
 <tr class="memdesc:acb329d42a9a476d072878ef35a6a343c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests the given vertex 'w' and visits it if conditions are met.  <br /></td></tr>
 <tr class="memitem:a7ef59ca73ad539b2405ee93bb9e1b8de" id="r_a7ef59ca73ad539b2405ee93bb9e1b8de"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
-<tr class="memitem:a7ef59ca73ad539b2405ee93bb9e1b8de template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7ef59ca73ad539b2405ee93bb9e1b8de">findAugmentingPath</a> (Graph&lt; T &gt; *g, Vertex&lt; T &gt; *s, Vertex&lt; T &gt; *t)</td></tr>
+<tr class="memitem:a7ef59ca73ad539b2405ee93bb9e1b8de template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7ef59ca73ad539b2405ee93bb9e1b8de">findAugmentingPath</a> (<a class="el" href="class_graph.html">Graph</a>&lt; T &gt; *g, <a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *s, <a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *t)</td></tr>
 <tr class="memdesc:a7ef59ca73ad539b2405ee93bb9e1b8de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds an augmenting path using Breadth-First Search (BFS).  <br /></td></tr>
 <tr class="memitem:ab38647bac4738e296aba7b1bc4744835" id="r_ab38647bac4738e296aba7b1bc4744835"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
-<tr class="memitem:ab38647bac4738e296aba7b1bc4744835 template"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ab38647bac4738e296aba7b1bc4744835">findMinResidualAlongPath</a> (Vertex&lt; T &gt; *s, Vertex&lt; T &gt; *t)</td></tr>
+<tr class="memitem:ab38647bac4738e296aba7b1bc4744835 template"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ab38647bac4738e296aba7b1bc4744835">findMinResidualAlongPath</a> (<a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *s, <a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *t)</td></tr>
 <tr class="memdesc:ab38647bac4738e296aba7b1bc4744835"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the minimum residual capacity along the augmenting path.  <br /></td></tr>
 <tr class="memitem:a9813dc412187df7cc322afea1283c22c" id="r_a9813dc412187df7cc322afea1283c22c"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
-<tr class="memitem:a9813dc412187df7cc322afea1283c22c template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9813dc412187df7cc322afea1283c22c">augmentFlowAlongPath</a> (Vertex&lt; T &gt; *s, Vertex&lt; T &gt; *t, double f)</td></tr>
+<tr class="memitem:a9813dc412187df7cc322afea1283c22c template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9813dc412187df7cc322afea1283c22c">augmentFlowAlongPath</a> (<a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *s, <a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *t, double f)</td></tr>
 <tr class="memdesc:a9813dc412187df7cc322afea1283c22c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Augments flow along the augmenting path with the given flow value.  <br /></td></tr>
 <tr class="memitem:af6e3fec873d9fb347b8f2dc968eab91d" id="r_af6e3fec873d9fb347b8f2dc968eab91d"><td class="memTemplParams" colspan="2">template&lt;class T&gt; </td></tr>
-<tr class="memitem:af6e3fec873d9fb347b8f2dc968eab91d template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af6e3fec873d9fb347b8f2dc968eab91d">edmondsKarp</a> (Graph&lt; T &gt; *g, int source, int target)</td></tr>
+<tr class="memitem:af6e3fec873d9fb347b8f2dc968eab91d template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af6e3fec873d9fb347b8f2dc968eab91d">edmondsKarp</a> (<a class="el" href="class_graph.html">Graph</a>&lt; T &gt; *g, int source, int target)</td></tr>
 <tr class="memdesc:af6e3fec873d9fb347b8f2dc968eab91d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main function implementing the Edmonds-Karp algorithm for maximum flow.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -125,12 +125,12 @@ template&lt;class T&gt; </div>
         <tr>
           <td class="memname">void augmentFlowAlongPath </td>
           <td>(</td>
-          <td class="paramtype">Vertex&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Vertex&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -150,6 +150,31 @@ template&lt;class T&gt; </div>
   </dd>
 </dl>
 
+<p class="definition">Definition at line <a class="el" href="_edmonds_karp_8h_source.html#l00103">103</a> of file <a class="el" href="_edmonds_karp_8h_source.html">EdmondsKarp.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  103</span>                                                                {</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span>    <a class="code hl_class" href="class_vertex.html">Vertex&lt;T&gt;</a> *v = t;</div>
+<div class="line"><span class="lineno">  106</span>    <span class="keywordflow">while</span> (s != v) {</div>
+<div class="line"><span class="lineno">  107</span>        <a class="code hl_class" href="class_edge.html">Edge&lt;T&gt;</a> *e = v-&gt;<a class="code hl_function" href="class_vertex.html#a15e4ff95fba2bb5970a6551137ceb950">getPath</a>();</div>
+<div class="line"><span class="lineno">  108</span> </div>
+<div class="line"><span class="lineno">  109</span>        <span class="keywordflow">if</span> (e-&gt;<a class="code hl_function" href="class_edge.html#a9a2de066dff8513dd788d553fc1d0c81">getDest</a>() == v) {</div>
+<div class="line"><span class="lineno">  110</span>            e-&gt;<a class="code hl_function" href="class_edge.html#a1819116e2c156733a14bbd94cc27908e">setFlow</a>(e-&gt;<a class="code hl_function" href="class_edge.html#a75458cfc838ca5aee5c34cb9f03b5647">getFlow</a>() + f);</div>
+<div class="line"><span class="lineno">  111</span>            v = e-&gt;<a class="code hl_function" href="class_edge.html#a40fc1470c5339203defca19b67c2535b">getOrig</a>();</div>
+<div class="line"><span class="lineno">  112</span>        }</div>
+<div class="line"><span class="lineno">  113</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  114</span>            e-&gt;<a class="code hl_function" href="class_edge.html#a1819116e2c156733a14bbd94cc27908e">setFlow</a>(e-&gt;<a class="code hl_function" href="class_edge.html#a75458cfc838ca5aee5c34cb9f03b5647">getFlow</a>() - f);</div>
+<div class="line"><span class="lineno">  115</span>            v = e-&gt;<a class="code hl_function" href="class_edge.html#a9a2de066dff8513dd788d553fc1d0c81">getDest</a>();</div>
+<div class="line"><span class="lineno">  116</span>        }</div>
+<div class="line"><span class="lineno">  117</span>    }</div>
+<div class="line"><span class="lineno">  118</span>}</div>
+<div class="ttc" id="aclass_edge_html"><div class="ttname"><a href="class_edge.html">Edge</a></div><div class="ttdoc">Represents a directed edge between two vertices in the graph.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00174">Graph.h:174</a></div></div>
+<div class="ttc" id="aclass_edge_html_a1819116e2c156733a14bbd94cc27908e"><div class="ttname"><a href="class_edge.html#a1819116e2c156733a14bbd94cc27908e">Edge::setFlow</a></div><div class="ttdeci">void setFlow(double flow)</div><div class="ttdoc">Sets the flow through this edge.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00552">Graph.h:552</a></div></div>
+<div class="ttc" id="aclass_edge_html_a40fc1470c5339203defca19b67c2535b"><div class="ttname"><a href="class_edge.html#a40fc1470c5339203defca19b67c2535b">Edge::getOrig</a></div><div class="ttdeci">Vertex&lt; T &gt; * getOrig() const</div><div class="ttdoc">Gets the origin vertex.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00522">Graph.h:522</a></div></div>
+<div class="ttc" id="aclass_edge_html_a75458cfc838ca5aee5c34cb9f03b5647"><div class="ttname"><a href="class_edge.html#a75458cfc838ca5aee5c34cb9f03b5647">Edge::getFlow</a></div><div class="ttdeci">double getFlow() const</div><div class="ttdoc">Gets the current flow through this edge.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00537">Graph.h:537</a></div></div>
+<div class="ttc" id="aclass_edge_html_a9a2de066dff8513dd788d553fc1d0c81"><div class="ttname"><a href="class_edge.html#a9a2de066dff8513dd788d553fc1d0c81">Edge::getDest</a></div><div class="ttdeci">Vertex&lt; T &gt; * getDest() const</div><div class="ttdoc">Gets the destination vertex.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00512">Graph.h:512</a></div></div>
+<div class="ttc" id="aclass_vertex_html"><div class="ttname"><a href="class_vertex.html">Vertex</a></div><div class="ttdoc">Represents a node in the graph.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00026">Graph.h:26</a></div></div>
+<div class="ttc" id="aclass_vertex_html_a15e4ff95fba2bb5970a6551137ceb950"><div class="ttname"><a href="class_vertex.html#a15e4ff95fba2bb5970a6551137ceb950">Vertex::getPath</a></div><div class="ttdeci">Edge&lt; T &gt; * getPath() const</div><div class="ttdoc">Gets the path edge used to reach this vertex (for path reconstruction).</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00452">Graph.h:452</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="af6e3fec873d9fb347b8f2dc968eab91d" name="af6e3fec873d9fb347b8f2dc968eab91d"></a>
@@ -163,7 +188,7 @@ template&lt;class T&gt; </div>
         <tr>
           <td class="memname">void edmondsKarp </td>
           <td>(</td>
-          <td class="paramtype">Graph&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_graph.html">Graph</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -189,6 +214,27 @@ template&lt;class T&gt; </div>
 </dl>
 <dl class="section user"><dt>Complexity: O(V * E^2), where V is the total number of vertices and E is the total number of edges. This is the theoretical upper bound.</dt><dd></dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="_edmonds_karp_8h_source.html#l00128">128</a> of file <a class="el" href="_edmonds_karp_8h_source.html">EdmondsKarp.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  128</span>                                                      {</div>
+<div class="line"><span class="lineno">  129</span>    <a class="code hl_class" href="class_vertex.html">Vertex&lt;T&gt;</a>* s = g-&gt;<a class="code hl_function" href="class_graph.html#a8b7b7465fbfd562e2a469f90a437ab75">findVertex</a>(source);</div>
+<div class="line"><span class="lineno">  130</span>    <a class="code hl_class" href="class_vertex.html">Vertex&lt;T&gt;</a>* t = g-&gt;<a class="code hl_function" href="class_graph.html#a8b7b7465fbfd562e2a469f90a437ab75">findVertex</a>(target);</div>
+<div class="line"><span class="lineno">  131</span> </div>
+<div class="line"><span class="lineno">  132</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> v : g-&gt;<a class="code hl_function" href="class_graph.html#a41624b03fcb6bd29e4df574a1ec58541">getVertexSet</a>()) {</div>
+<div class="line"><span class="lineno">  133</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> e : v-&gt;getAdj())</div>
+<div class="line"><span class="lineno">  134</span>            e-&gt;setFlow(0);</div>
+<div class="line"><span class="lineno">  135</span>    }</div>
+<div class="line"><span class="lineno">  136</span> </div>
+<div class="line"><span class="lineno">  137</span>    <span class="keywordflow">while</span> (<a class="code hl_function" href="#a7ef59ca73ad539b2405ee93bb9e1b8de">findAugmentingPath</a>(g, s, t)) {</div>
+<div class="line"><span class="lineno">  138</span>        <span class="keywordtype">double</span> f = <a class="code hl_function" href="#ab38647bac4738e296aba7b1bc4744835">findMinResidualAlongPath</a>(s, t);</div>
+<div class="line"><span class="lineno">  139</span>        <a class="code hl_function" href="#a9813dc412187df7cc322afea1283c22c">augmentFlowAlongPath</a>(s, t, f);</div>
+<div class="line"><span class="lineno">  140</span>    }</div>
+<div class="line"><span class="lineno">  141</span>}</div>
+<div class="ttc" id="a_edmonds_karp_8h_html_a7ef59ca73ad539b2405ee93bb9e1b8de"><div class="ttname"><a href="#a7ef59ca73ad539b2405ee93bb9e1b8de">findAugmentingPath</a></div><div class="ttdeci">bool findAugmentingPath(Graph&lt; T &gt; *g, Vertex&lt; T &gt; *s, Vertex&lt; T &gt; *t)</div><div class="ttdoc">Finds an augmenting path using Breadth-First Search (BFS).</div><div class="ttdef"><b>Definition</b> <a href="_edmonds_karp_8h_source.html#l00035">EdmondsKarp.h:35</a></div></div>
+<div class="ttc" id="a_edmonds_karp_8h_html_a9813dc412187df7cc322afea1283c22c"><div class="ttname"><a href="#a9813dc412187df7cc322afea1283c22c">augmentFlowAlongPath</a></div><div class="ttdeci">void augmentFlowAlongPath(Vertex&lt; T &gt; *s, Vertex&lt; T &gt; *t, double f)</div><div class="ttdoc">Augments flow along the augmenting path with the given flow value.</div><div class="ttdef"><b>Definition</b> <a href="_edmonds_karp_8h_source.html#l00103">EdmondsKarp.h:103</a></div></div>
+<div class="ttc" id="a_edmonds_karp_8h_html_ab38647bac4738e296aba7b1bc4744835"><div class="ttname"><a href="#ab38647bac4738e296aba7b1bc4744835">findMinResidualAlongPath</a></div><div class="ttdeci">double findMinResidualAlongPath(Vertex&lt; T &gt; *s, Vertex&lt; T &gt; *t)</div><div class="ttdoc">Finds the minimum residual capacity along the augmenting path.</div><div class="ttdef"><b>Definition</b> <a href="_edmonds_karp_8h_source.html#l00074">EdmondsKarp.h:74</a></div></div>
+<div class="ttc" id="aclass_graph_html_a41624b03fcb6bd29e4df574a1ec58541"><div class="ttname"><a href="class_graph.html#a41624b03fcb6bd29e4df574a1ec58541">Graph::getVertexSet</a></div><div class="ttdeci">std::vector&lt; Vertex&lt; T &gt; * &gt; getVertexSet() const</div><div class="ttdoc">Gets all vertices in the graph.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00574">Graph.h:574</a></div></div>
+<div class="ttc" id="aclass_graph_html_a8b7b7465fbfd562e2a469f90a437ab75"><div class="ttname"><a href="class_graph.html#a8b7b7465fbfd562e2a469f90a437ab75">Graph::findVertex</a></div><div class="ttdeci">Vertex&lt; T &gt; * findVertex(const T &amp;in) const</div><div class="ttdoc">Finds a vertex with the given content.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00579">Graph.h:579</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a7ef59ca73ad539b2405ee93bb9e1b8de" name="a7ef59ca73ad539b2405ee93bb9e1b8de"></a>
@@ -202,17 +248,17 @@ template&lt;class T&gt; </div>
         <tr>
           <td class="memname">bool findAugmentingPath </td>
           <td>(</td>
-          <td class="paramtype">Graph&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_graph.html">Graph</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Vertex&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Vertex&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -229,6 +275,44 @@ template&lt;class T&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>True if a valid augmenting path is found, False otherwise. </dd></dl>
 <dl class="section user"><dt>Complexity: O(V + E), standard BFS complexity where V is the number of vertices and E is the number of edges.</dt><dd></dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="_edmonds_karp_8h_source.html#l00035">35</a> of file <a class="el" href="_edmonds_karp_8h_source.html">EdmondsKarp.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   35</span>                                                                 {</div>
+<div class="line"><span class="lineno">   36</span>    <span class="keywordflow">for</span>(<span class="keyword">auto</span> v : g-&gt;<a class="code hl_function" href="class_graph.html#a41624b03fcb6bd29e4df574a1ec58541">getVertexSet</a>()) {</div>
+<div class="line"><span class="lineno">   37</span>        v-&gt;setVisited(<span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">   38</span>    }</div>
+<div class="line"><span class="lineno">   39</span> </div>
+<div class="line"><span class="lineno">   40</span>    std::queue&lt;Vertex&lt;T&gt; *&gt; q;</div>
+<div class="line"><span class="lineno">   41</span>    q.push(s);</div>
+<div class="line"><span class="lineno">   42</span>    s-&gt;<a class="code hl_function" href="class_vertex.html#a95a3f3c55f2ba371fae51d3fe0e76c23">setVisited</a>(<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">   43</span> </div>
+<div class="line"><span class="lineno">   44</span>    <span class="keywordflow">while</span> (!q.empty()) {</div>
+<div class="line"><span class="lineno">   45</span>        <a class="code hl_class" href="class_vertex.html">Vertex&lt;T&gt;</a> *v = q.front();</div>
+<div class="line"><span class="lineno">   46</span>        q.pop();</div>
+<div class="line"><span class="lineno">   47</span> </div>
+<div class="line"><span class="lineno">   48</span>        <span class="keywordflow">if</span> (v == t)</div>
+<div class="line"><span class="lineno">   49</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   50</span> </div>
+<div class="line"><span class="lineno">   51</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> e : v-&gt;<a class="code hl_function" href="class_vertex.html#a0010a7d0b7db1bb81dd2ebb1ffae650a">getAdj</a>()) {</div>
+<div class="line"><span class="lineno">   52</span>            <a class="code hl_class" href="class_vertex.html">Vertex&lt;T&gt;</a> *w = e-&gt;getDest();</div>
+<div class="line"><span class="lineno">   53</span>            <span class="keywordtype">double</span> residual = e-&gt;getWeight() - e-&gt;getFlow();</div>
+<div class="line"><span class="lineno">   54</span>            <a class="code hl_function" href="#acb329d42a9a476d072878ef35a6a343c">testAndVisit</a>(q, e, w, residual);</div>
+<div class="line"><span class="lineno">   55</span>        }</div>
+<div class="line"><span class="lineno">   56</span> </div>
+<div class="line"><span class="lineno">   57</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> e : v-&gt;<a class="code hl_function" href="class_vertex.html#a361d7d0459d37aead6401d6af9f81f0a">getIncoming</a>()) {</div>
+<div class="line"><span class="lineno">   58</span>            <a class="code hl_class" href="class_vertex.html">Vertex&lt;T&gt;</a> *w = e-&gt;getOrig();</div>
+<div class="line"><span class="lineno">   59</span>            <span class="keywordtype">double</span> residual = e-&gt;getFlow();</div>
+<div class="line"><span class="lineno">   60</span>            <a class="code hl_function" href="#acb329d42a9a476d072878ef35a6a343c">testAndVisit</a>(q, e, w, residual);</div>
+<div class="line"><span class="lineno">   61</span>        }</div>
+<div class="line"><span class="lineno">   62</span>    }</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span>    <span class="keywordflow">return</span> t-&gt;<a class="code hl_function" href="class_vertex.html#aa2bb17f6ebd98a67f8da1f689b22fadc">isVisited</a>();</div>
+<div class="line"><span class="lineno">   65</span>}</div>
+<div class="ttc" id="a_edmonds_karp_8h_html_acb329d42a9a476d072878ef35a6a343c"><div class="ttname"><a href="#acb329d42a9a476d072878ef35a6a343c">testAndVisit</a></div><div class="ttdeci">void testAndVisit(std::queue&lt; Vertex&lt; T &gt; * &gt; &amp;q, Edge&lt; T &gt; *e, Vertex&lt; T &gt; *w, double residual)</div><div class="ttdoc">Tests the given vertex &#39;w&#39; and visits it if conditions are met.</div><div class="ttdef"><b>Definition</b> <a href="_edmonds_karp_8h_source.html#l00018">EdmondsKarp.h:18</a></div></div>
+<div class="ttc" id="aclass_vertex_html_a0010a7d0b7db1bb81dd2ebb1ffae650a"><div class="ttname"><a href="class_vertex.html#a0010a7d0b7db1bb81dd2ebb1ffae650a">Vertex::getAdj</a></div><div class="ttdeci">std::vector&lt; Edge&lt; T &gt; * &gt; getAdj() const</div><div class="ttdoc">Gets all outgoing edges from this vertex.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00427">Graph.h:427</a></div></div>
+<div class="ttc" id="aclass_vertex_html_a361d7d0459d37aead6401d6af9f81f0a"><div class="ttname"><a href="class_vertex.html#a361d7d0459d37aead6401d6af9f81f0a">Vertex::getIncoming</a></div><div class="ttdeci">std::vector&lt; Edge&lt; T &gt; * &gt; getIncoming() const</div><div class="ttdoc">Gets all incoming edges to this vertex.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00457">Graph.h:457</a></div></div>
+<div class="ttc" id="aclass_vertex_html_a95a3f3c55f2ba371fae51d3fe0e76c23"><div class="ttname"><a href="class_vertex.html#a95a3f3c55f2ba371fae51d3fe0e76c23">Vertex::setVisited</a></div><div class="ttdeci">void setVisited(bool visited)</div><div class="ttdoc">Sets the visited flag.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00467">Graph.h:467</a></div></div>
+<div class="ttc" id="aclass_vertex_html_aa2bb17f6ebd98a67f8da1f689b22fadc"><div class="ttname"><a href="class_vertex.html#aa2bb17f6ebd98a67f8da1f689b22fadc">Vertex::isVisited</a></div><div class="ttdeci">bool isVisited() const</div><div class="ttdoc">Checks if the vertex has been visited.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00432">Graph.h:432</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ab38647bac4738e296aba7b1bc4744835" name="ab38647bac4738e296aba7b1bc4744835"></a>
@@ -242,12 +326,12 @@ template&lt;class T&gt; </div>
         <tr>
           <td class="memname">double findMinResidualAlongPath </td>
           <td>(</td>
-          <td class="paramtype">Vertex&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Vertex&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -262,6 +346,31 @@ template&lt;class T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The minimum residual capacity found in the path. </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="_edmonds_karp_8h_source.html#l00074">74</a> of file <a class="el" href="_edmonds_karp_8h_source.html">EdmondsKarp.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   74</span>                                                            {</div>
+<div class="line"><span class="lineno">   75</span>    <span class="keywordtype">double</span> f = <a class="code hl_define" href="_graph_8h.html#a12c2040f25d8e3a7b9e1c2024c618cb6">INF</a>;</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>    <a class="code hl_class" href="class_vertex.html">Vertex&lt;T&gt;</a> *v = t;</div>
+<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">while</span> (s != v) {</div>
+<div class="line"><span class="lineno">   79</span>        <a class="code hl_class" href="class_edge.html">Edge&lt;T&gt;</a> *e = v-&gt;<a class="code hl_function" href="class_vertex.html#a15e4ff95fba2bb5970a6551137ceb950">getPath</a>();</div>
+<div class="line"><span class="lineno">   80</span> </div>
+<div class="line"><span class="lineno">   81</span>        <span class="keywordflow">if</span> (e-&gt;<a class="code hl_function" href="class_edge.html#a9a2de066dff8513dd788d553fc1d0c81">getDest</a>() == v) {</div>
+<div class="line"><span class="lineno">   82</span>            <span class="keywordtype">double</span> residual = e-&gt;<a class="code hl_function" href="class_edge.html#a3df378e283d6c8be5be4170ac8d7f4e8">getWeight</a>() - e-&gt;<a class="code hl_function" href="class_edge.html#a75458cfc838ca5aee5c34cb9f03b5647">getFlow</a>();</div>
+<div class="line"><span class="lineno">   83</span>            f = std::min(f, residual);</div>
+<div class="line"><span class="lineno">   84</span>            v = e-&gt;<a class="code hl_function" href="class_edge.html#a40fc1470c5339203defca19b67c2535b">getOrig</a>();</div>
+<div class="line"><span class="lineno">   85</span>        }</div>
+<div class="line"><span class="lineno">   86</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   87</span>            <span class="keywordtype">double</span> residual = e-&gt;<a class="code hl_function" href="class_edge.html#a75458cfc838ca5aee5c34cb9f03b5647">getFlow</a>();</div>
+<div class="line"><span class="lineno">   88</span>            f = std::min(f, residual);</div>
+<div class="line"><span class="lineno">   89</span>            v = e-&gt;<a class="code hl_function" href="class_edge.html#a9a2de066dff8513dd788d553fc1d0c81">getDest</a>();</div>
+<div class="line"><span class="lineno">   90</span>        }</div>
+<div class="line"><span class="lineno">   91</span>    }</div>
+<div class="line"><span class="lineno">   92</span> </div>
+<div class="line"><span class="lineno">   93</span>    <span class="keywordflow">return</span> f;</div>
+<div class="line"><span class="lineno">   94</span>}</div>
+<div class="ttc" id="a_graph_8h_html_a12c2040f25d8e3a7b9e1c2024c618cb6"><div class="ttname"><a href="_graph_8h.html#a12c2040f25d8e3a7b9e1c2024c618cb6">INF</a></div><div class="ttdeci">#define INF</div><div class="ttdoc">Represents positive infinity for distance/weight calculations.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00017">Graph.h:17</a></div></div>
+<div class="ttc" id="aclass_edge_html_a3df378e283d6c8be5be4170ac8d7f4e8"><div class="ttname"><a href="class_edge.html#a3df378e283d6c8be5be4170ac8d7f4e8">Edge::getWeight</a></div><div class="ttdeci">double getWeight() const</div><div class="ttdoc">Gets the weight (capacity) of the edge.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00517">Graph.h:517</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="acb329d42a9a476d072878ef35a6a343c" name="acb329d42a9a476d072878ef35a6a343c"></a>
@@ -275,17 +384,17 @@ template&lt;class T&gt; </div>
         <tr>
           <td class="memname">void testAndVisit </td>
           <td>(</td>
-          <td class="paramtype">std::queue&lt; Vertex&lt; T &gt; * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+          <td class="paramtype">std::queue&lt; <a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Edge&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_edge.html">Edge</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Vertex&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+          <td class="paramtype"><a class="el" href="class_vertex.html">Vertex</a>&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -306,6 +415,16 @@ template&lt;class T&gt; </div>
   </dd>
 </dl>
 
+<p class="definition">Definition at line <a class="el" href="_edmonds_karp_8h_source.html#l00018">18</a> of file <a class="el" href="_edmonds_karp_8h_source.html">EdmondsKarp.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   18</span>                                                                                       {</div>
+<div class="line"><span class="lineno">   19</span>    <span class="keywordflow">if</span> (! w-&gt;<a class="code hl_function" href="class_vertex.html#aa2bb17f6ebd98a67f8da1f689b22fadc">isVisited</a>() &amp;&amp; residual &gt; 0) {</div>
+<div class="line"><span class="lineno">   20</span>        w-&gt;<a class="code hl_function" href="class_vertex.html#a95a3f3c55f2ba371fae51d3fe0e76c23">setVisited</a>(<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">   21</span>        w-&gt;<a class="code hl_function" href="class_vertex.html#a5ebf4b550ec94b89a8f80df1a53cc97d">setPath</a>(e);</div>
+<div class="line"><span class="lineno">   22</span>        q.push(w);</div>
+<div class="line"><span class="lineno">   23</span>    }</div>
+<div class="line"><span class="lineno">   24</span>}</div>
+<div class="ttc" id="aclass_vertex_html_a5ebf4b550ec94b89a8f80df1a53cc97d"><div class="ttname"><a href="class_vertex.html#a5ebf4b550ec94b89a8f80df1a53cc97d">Vertex::setPath</a></div><div class="ttdeci">void setPath(Edge&lt; T &gt; *path)</div><div class="ttdoc">Sets the path edge used to reach this vertex.</div><div class="ttdef"><b>Definition</b> <a href="_graph_8h_source.html#l00487">Graph.h:487</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 </div><!-- contents -->

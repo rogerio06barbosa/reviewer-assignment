@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['primary_0',['primary',['../struct_submission.html#abfdf604dc32656224ca0be0b64c3ae2c',1,'Submission::primary'],['../struct_reviewer.html#a76cc8077d53a13673963fcc95df9e2bf',1,'Reviewer::primary']]],
-  ['primaryreviewerexpertise_1',['primaryReviewerExpertise',['../class_assignment_network.html#a4e4584cdd4f59006e33e2a4999f0d4fc',1,'AssignmentNetwork']]],
-  ['primarysubmissiondomain_2',['primarySubmissionDomain',['../class_assignment_network.html#a4b614dc48d14e21047819b5fcf7a20e0',1,'AssignmentNetwork']]]
+  ['matchdomain_0',['matchDomain',['../class_edge.html#a3eb1da015aca0596f2405955f37f93e4',1,'Edge']]],
+  ['maxreviewsperreviewer_1',['maxReviewsPerReviewer',['../class_assignment_network.html#a47c3ab79b899c5bc2f6bf4a7e22e6bed',1,'AssignmentNetwork']]],
+  ['minreviewspersubmission_2',['minReviewsPerSubmission',['../class_assignment_network.html#a959a399f90639339d5afde8d45e4eb41',1,'AssignmentNetwork']]]
 ];

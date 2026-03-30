@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['email_0',['email',['../struct_submission.html#a51e55a4428be7a259df3e7c285673011',1,'Submission::email'],['../struct_reviewer.html#a0c3ec9bf2183781b75b96053859e9e05',1,'Reviewer::email']]]
+  ['dest_0',['dest',['../class_edge.html#ae4d65678b91bd9d814af4720ad87cd0c',1,'Edge']]],
+  ['dist_1',['dist',['../class_vertex.html#a08a2b813e77f97aa8b6c1d252e5417f7',1,'Vertex']]],
+  ['distmatrix_2',['distMatrix',['../class_graph.html#a4517f4351bc7f0348369b25b7c0b44fe',1,'Graph']]]
 ];

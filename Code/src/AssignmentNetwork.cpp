@@ -1,3 +1,8 @@
+/**
+* @file AssignmentNetwork.cpp
+ * @brief Implementação da classe AssignmentNetwork.
+ */
+
 #include "../include/AssignmentNetwork.h"
 #include <map>
 #include <vector>
@@ -218,7 +223,7 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
         bool possible = solveMaxFlow() >= totalRequiredFlow;
 
         if (!possible) {
-            cout << "[REPORT] Assignment NOT POSSIBLE if these " << k << " reviewers fail: ";
+            cout << "[REPORT] Assignment is NOT POSSIBLE if these " << k << " reviewers fail: ";
             for(int id : criticalGroup) cout << id << " ";
             cout << endl;
         } else {

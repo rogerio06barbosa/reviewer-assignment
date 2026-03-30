@@ -1,0 +1,118 @@
+\doxysection{Code/\+data\+\_\+structures/\+\+Graph.h File Reference}
+\hypertarget{_graph_8h}{}\label{_graph_8h}\index{Code/data\_structures/Graph.h@{Code/data\_structures/Graph.h}}
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$queue$>$}\newline
+{\ttfamily \+\#include $<$limits$>$}\newline
+{\ttfamily \+\#include $<$algorithm$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_vertex}{Vertex$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em Represents a node in the graph. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_edge}{Edge$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em Represents a directed edge between two vertices in the graph. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_graph}{Graph$<$ T $>$}}
+\begin{DoxyCompactList}\small\item\em Represents a directed weighted graph using an adjacency list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{_graph_8h_a12c2040f25d8e3a7b9e1c2024c618cb6}{INF}}~std::\+numeric\+\_\+limits$<$double$>$::\+max()
+\begin{DoxyCompactList}\small\item\em Represents positive infinity for distance/\+weight calculations. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{_graph_8h_ad56527992afe31a371065e795da57d25}{delete\+Matrix}} (int \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}m, int n)
+\begin{DoxyCompactList}\small\item\em Deletes a 2D integer matrix and frees memory. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{_graph_8h_af077bc8682a1a1d97e30b08eb1131b19}{delete\+Matrix}} (double \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}m, int n)
+\begin{DoxyCompactList}\small\item\em Deletes a 2D double matrix and frees memory. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{_graph_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_graph_8h_a12c2040f25d8e3a7b9e1c2024c618cb6}\index{Graph.h@{Graph.h}!INF@{INF}}
+\index{INF@{INF}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{INF}{INF}}
+{\footnotesize\ttfamily \label{_graph_8h_a12c2040f25d8e3a7b9e1c2024c618cb6} 
+\+\#define INF~std::\+numeric\+\_\+limits$<$double$>$::\+max()}
+
+
+
+Represents positive infinity for distance/\+weight calculations. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00017}{17}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+
+\label{doc-func-members}
+\Hypertarget{_graph_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_graph_8h_af077bc8682a1a1d97e30b08eb1131b19}\index{Graph.h@{Graph.h}!deleteMatrix@{deleteMatrix}}
+\index{deleteMatrix@{deleteMatrix}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{deleteMatrix()}{deleteMatrix()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{_graph_8h_af077bc8682a1a1d97e30b08eb1131b19} 
+void delete\+Matrix (\begin{DoxyParamCaption}\item[{double \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{m}{, }\item[{int}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Deletes a 2D double matrix and frees memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & The matrix to delete. \\
+\hline
+{\em n} & The number of rows. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00671}{671}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00671\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00672\ \ \ \ \ \textcolor{keywordflow}{if}\ (m\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00673\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n;\ i++)}
+\DoxyCodeLine{00674\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m[i]\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00675\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ []\ m[i];}
+\DoxyCodeLine{00676\ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ []\ m;}
+\DoxyCodeLine{00677\ \ \ \ \ \}}
+\DoxyCodeLine{00678\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_graph_8h_ad56527992afe31a371065e795da57d25}\index{Graph.h@{Graph.h}!deleteMatrix@{deleteMatrix}}
+\index{deleteMatrix@{deleteMatrix}!Graph.h@{Graph.h}}
+\doxysubsubsection{\texorpdfstring{deleteMatrix()}{deleteMatrix()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{_graph_8h_ad56527992afe31a371065e795da57d25} 
+void delete\+Matrix (\begin{DoxyParamCaption}\item[{int \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{m}{, }\item[{int}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Deletes a 2D integer matrix and frees memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & The matrix to delete. \\
+\hline
+{\em n} & The number of rows. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00662}{662}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00662\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00663\ \ \ \ \ \textcolor{keywordflow}{if}\ (m\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00664\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n;\ i++)}
+\DoxyCodeLine{00665\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m[i]\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00666\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ []\ m[i];}
+\DoxyCodeLine{00667\ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ []\ m;}
+\DoxyCodeLine{00668\ \ \ \ \ \}}
+\DoxyCodeLine{00669\ \}}
+
+\end{DoxyCode}

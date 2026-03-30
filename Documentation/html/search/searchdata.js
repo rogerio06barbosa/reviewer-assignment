@@ -1,12 +1,13 @@
 var indexSectionsWithContent =
 {
-  0: "abcdefgilmnoprst",
-  1: "ars",
-  2: "ademp",
-  3: "abcefglmrst",
-  4: "aeimnoprst",
+  0: "_abcdefghilmnopqrstvw~",
+  1: "aegrsv",
+  2: "acdegmp",
+  3: "abcdefgilmorstv~",
+  4: "adefilmnopqrstvw",
   5: "p",
-  6: "cnprs"
+  6: "cnprs",
+  7: "_acdhips"
 };
 
 var indexSectionNames =
@@ -17,7 +18,8 @@ var indexSectionNames =
   3: "functions",
   4: "variables",
   5: "enums",
-  6: "enumvalues"
+  6: "enumvalues",
+  7: "defines"
 };
 
 var indexSectionLabels =
@@ -28,6 +30,7 @@ var indexSectionLabels =
   3: "Functions",
   4: "Variables",
   5: "Enumerations",
-  6: "Enumerator"
+  6: "Enumerator",
+  7: "Macros"
 };
 

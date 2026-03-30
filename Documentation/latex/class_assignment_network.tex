@@ -47,7 +47,7 @@ string \doxymbox{\hyperlink{class_assignment_network_aa31df3323d3d75498b7dd4b17a
 \doxysubsubsection*{Private Attributes}
 \begin{DoxyCompactItemize}
 \item 
-Graph$<$ int $>$ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}
+\doxymbox{\hyperlink{class_graph}{Graph}}$<$ int $>$ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}
 \item 
 map$<$ int, int $>$ \doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{sub\+To\+Idx}}
 \item 
@@ -61,9 +61,11 @@ vector$<$ \doxymbox{\hyperlink{struct_submission}{Submission}} $>$ \doxymbox{\hy
 \item 
 vector$<$ \doxymbox{\hyperlink{struct_reviewer}{Reviewer}} $>$ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}
 \item 
+vector$<$ int $>$ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failed\+Ids}}
+\item 
 int \doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{min\+Reviews\+Per\+Submission}}
 \item 
-int \doxymbox{\hyperlink{class_assignment_network_a171fd24ea1a97250e800115cf246c6c3}{max\+Reviews\+Per\+Reviwer}}
+int \doxymbox{\hyperlink{class_assignment_network_a47c3ab79b899c5bc2f6bf4a7e22e6bed}{max\+Reviews\+Per\+Reviewer}}
 \item 
 int \doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primary\+Reviewer\+Expertise}}
 \item 
@@ -89,6 +91,10 @@ Represents the main network for assigning submissions to reviewers.
 \item This class handles the construction of the flow network, executes the max-\/flow algorithm, and runs the risk analysis. 
 \end{DoxyItemize}
 
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00016}{16}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
+
+
 \label{doc-func-members}
 \Hypertarget{class_assignment_network_doc-func-members}
 \doxysubsection{Member Function Documentation}
@@ -105,6 +111,129 @@ Builds the flow network graph based on loaded data. Also populates the internal 
 \begin{DoxyParagraph}{Complexity:\+ O(R \texorpdfstring{$\ast$}{*} S), where R is the number of reviewers and S is the number of submissions. In the worst case, every reviewer is compared to every submission.}
 
 \end{DoxyParagraph}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00025}{25}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.clear();}
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a13693f7696f6244570f93685801cb877}{idxToSub}}.clear();}
+\DoxyCodeLine{00028\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}}.clear();}
+\DoxyCodeLine{00029\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}{idxToRev}}.clear();}
+\DoxyCodeLine{00030\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}}.clear();}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ source\ =\ 0;}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ sink\ =\ -\/1;}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.addVertex(source);}
+\DoxyCodeLine{00035\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.addVertex(sink);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{int}\ currentIdx\ =\ 1;}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ sub\ :\ \doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}})\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Map\ the\ real\ submission\ ID\ to\ a\ unique\ contiguous\ graph\ node\ ID}}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ prevents\ graph\ size\ explosion\ if\ real\ IDs\ are\ very\ large\ numbers}}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a13693f7696f6244570f93685801cb877}{idxToSub}}[currentIdx]\ =\ sub.id;}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}}[sub.id]\ =\ currentIdx++;}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.addVertex(\doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}}[sub.id]);}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Edge\ from\ Source\ to\ Submission:\ Capacity\ is\ the\ minimum\ reviews\ required}}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.addEdge(source,\ \doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}}[sub.id],\ \doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{minReviewsPerSubmission}});}
+\DoxyCodeLine{00047\ \ \ \ \ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ Map\ real\ Reviewer\ IDs\ to\ contiguous\ Graph\ Node\ IDs}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ rev\ :\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}})\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}{idxToRev}}[currentIdx]\ =\ rev.id;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}}[rev.id]\ =\ currentIdx++;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.addVertex(\doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}}[rev.id]);}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Edge\ from\ Reviewer\ to\ Sink:\ Capacity\ is\ the\ maximum\ reviews\ this\ reviewer\ can\ do}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.addEdge(\doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}}[rev.id],\ sink,\ \doxymbox{\hyperlink{class_assignment_network_a47c3ab79b899c5bc2f6bf4a7e22e6bed}{maxReviewsPerReviewer}});}
+\DoxyCodeLine{00056\ \ \ \ \ \}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//\ Match\ Submissions\ to\ Reviewers\ based\ on\ the\ selected\ Assignment\ Mode}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ rev\ :\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}})\ \{}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ sub\ :\ \doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}})\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ canMatch\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ matchDomain\ =\ -\/1;}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}})\ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0:}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Mode\ 0:\ Everyone\ can\ review\ everything\ (No\ domain\ restrictions)}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ canMatch\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 1:}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Mode\ 1:\ Strict\ Primary\ Domain\ Match\ Only}}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((rev.primary\ ==\ sub.primary)}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\&\ (\doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primaryReviewerExpertise}}\ !=\ 0)}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\&\ (\doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primarySubmissionDomain}}\ !=\ 0))}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ canMatch\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matchDomain\ =\ rev.primary;}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 2:}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Mode\ 2:\ Reviewer\ Primary\ must\ match\ Submission\ Primary\ OR\ Secondary}}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primaryReviewerExpertise}}\ !=\ 0)\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primarySubmissionDomain}}\ !=\ 0)\ \&\&\ (rev.primary\ ==\ sub.primary))\ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ canMatch\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matchDomain\ =\ rev.primary;}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}{secondarySubmissionDomain}}\ !=\ 0)\ \&\&\ (rev.primary\ ==\ sub.secondary))\ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ canMatch\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matchDomain\ =\ rev.primary;}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 3:}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Mode\ 3:\ Any\ overlap\ between\ Primary/Secondary\ domains\ is\ acceptable}}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primaryReviewerExpertise}}\ !=\ 0)\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primarySubmissionDomain}}\ !=\ 0)\ \&\&\ (rev.primary\ ==\ sub.primary))\ \{}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ canMatch\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matchDomain\ =\ rev.primary;}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}{secondarySubmissionDomain}}\ !=\ 0)\ \&\&\ (rev.primary\ ==\ sub.secondary))\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ canMatch\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matchDomain\ =\ rev.primary;}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!canMatch\ \&\&\ (\doxymbox{\hyperlink{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59}{secondaryReviewerExpertise}}\ !=\ 0))\ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primarySubmissionDomain}}\ ==\ sub.primary)\ \&\&\ (rev.secondary\ ==\ sub.primary))\ \{}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ canMatch\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matchDomain\ =\ rev.secondary;}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}{secondarySubmissionDomain}}\ !=\ 0)\ \&\&\ (rev.secondary\ ==\ sub.secondary))\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ canMatch\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ matchDomain\ =\ rev.secondary;}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Invalid\ generate\ assignment\ mode."{}}\ <<\ endl;}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (canMatch)\ \{}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Create\ an\ edge\ with\ capacity\ 1\ because\ a\ reviewer\ can\ only\ review\ a\ specific\ paper\ ONCE}}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (matchDomain\ !=\ -\/1)}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.addEdge(\doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}}[sub.id],\ \doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}}[rev.id],\ 1,\ matchDomain);}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.addEdge(\doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}}[sub.id],\ \doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}}[rev.id],\ 1);}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00127\ \ \ \ \ \}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ v\ :\ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.getVertexSet())\ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ std::vector<Edge<int>*>\ edges\ =\ v-\/>getAdj();}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ std::sort(edges.begin(),\ edges.end(),\ [](Edge<int>*\ a,\ Edge<int>*\ b)\ \{}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Ordena\ pelo\ ID\ do\ destino\ para\ a\ BFS\ escolher\ sempre\ o\ menor\ ID\ primeiro}}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ return\ a-\/>getDest()-\/>getInfo()\ <\ b-\/>getDest()-\/>getInfo();}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ v-\/>setAdj(edges);\ \textcolor{comment}{//\ Usa\ o\ novo\ setter\ aqui}}
+\DoxyCodeLine{00138\ \ \ \ \ \}}
+\DoxyCodeLine{00139\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a196421702c937944713d59205c9d2c94}\index{AssignmentNetwork@{AssignmentNetwork}!createResults@{createResults}}
 \index{createResults@{createResults}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{createResults()}{createResults()}}
@@ -124,6 +253,92 @@ Generates all the results to the output file.
 \begin{DoxyParagraph}{Complexity:\+ O(R + E), iterating through the graph to find edges with flow \texorpdfstring{$>$}{>} 0.}
 
 \end{DoxyParagraph}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00243}{243}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}}\ ==\ 0)}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \ \ \ \ ofstream\ fs(\doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{outputFile}});}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordflow}{if}\ (!fs.is\_open())\ \{}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nOpen\ file\ error"{}}\ <<\ endl;}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00251\ \ \ \ \ \}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ vector<int>\ numberOfReviewsPerSub(\doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}}.size(),\ 0);}
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{keywordtype}{int}\ idx\ =\ 0;}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \ \ \ \ fs\ <<\ \textcolor{stringliteral}{"{}\#SubmissionId,ReviewerId,Match"{}}\ <<\ endl;}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ sub\ :\ \doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}})\ \{}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ Vertex<T>\ *v\ =\ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.findVertex(\doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}}[sub.id]);}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Track\ how\ many\ reviews\ this\ specific\ submission\ actually\ received}}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ numberOfReviews\ =\ 0;}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Iterate\ through\ all\ outgoing\ edges\ from\ the\ Submission\ node}}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>\doxymbox{\hyperlink{class_vertex_a0010a7d0b7db1bb81dd2ebb1ffae650a}{getAdj}}())\ \{}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ Vertex<T>\ *u\ =\ e-\/>getDest();}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ flow\ is\ >\ 0\ and\ the\ destination\ is\ not\ the\ sink,\ it's\ a\ valid\ match\ to\ a\ Reviewer}}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>getFlow()\ >\ 0\ \&\&\ u-\/>\doxymbox{\hyperlink{class_vertex_a48eae2f7af2362634adab02b7b2dbec6}{getInfo}}()\ !=\ -\/1\ \&\&\ u-\/>\doxymbox{\hyperlink{class_vertex_a48eae2f7af2362634adab02b7b2dbec6}{getInfo}}()\ !=\ 0)\ \{}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fs\ <<\ sub.id\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ \doxymbox{\hyperlink{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}{idxToRev}}[u-\/>\doxymbox{\hyperlink{class_vertex_a48eae2f7af2362634adab02b7b2dbec6}{getInfo}}()]\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ e-\/>getMatchDomain()\ <<\ endl;}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ numberOfReviews++;}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ numberOfReviewsPerSub[idx]\ =\ numberOfReviews;}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ idx++;}
+\DoxyCodeLine{00274\ \ \ \ \ \}}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ \ \ \ \ fs\ <<\ \textcolor{stringliteral}{"{}\#ReviewerId,SubmissionId,Match"{}}\ <<\ endl;}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ rev\ :\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}})\ \{}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ Vertex<T>\ *v\ =\ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.findVertex(\doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}}[rev.id]);}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>\doxymbox{\hyperlink{class_vertex_a361d7d0459d37aead6401d6af9f81f0a}{getIncoming}}())\ \{}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ Vertex<T>\ *u\ =\ e-\/>getOrig();}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>getFlow()\ >\ 0\ \&\&\ u-\/>\doxymbox{\hyperlink{class_vertex_a48eae2f7af2362634adab02b7b2dbec6}{getInfo}}()\ !=\ 0\ \&\&\ u-\/>\doxymbox{\hyperlink{class_vertex_a48eae2f7af2362634adab02b7b2dbec6}{getInfo}}()\ !=\ -\/1)}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fs\ <<\ rev.id\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ \doxymbox{\hyperlink{class_assignment_network_a13693f7696f6244570f93685801cb877}{idxToSub}}[u-\/>\doxymbox{\hyperlink{class_vertex_a48eae2f7af2362634adab02b7b2dbec6}{getInfo}}()]\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ e-\/>getMatchDomain()\ <<\ endl;}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00286\ \ \ \ \ \}}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ fs\ <<\ \textcolor{stringliteral}{"{}\#Total:\ "{}}\ <<\ totalFlow\ <<\ endl;}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{keywordtype}{bool}\ missRev\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00291\ \ \ \ \ idx\ =\ 0;}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ sub\ :\ \doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}})\ \{}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ number\ of\ assigned\ reviews\ is\ less\ than\ the\ minimum\ required,\ report\ the\ shortage}}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((\doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{minReviewsPerSubmission}}\ -\/\ numberOfReviewsPerSub[idx])\ !=\ 0)\ \{}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (missRev)\ \{}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fs\ <<\ \textcolor{stringliteral}{"{}\#SubmissionId,Domain,MissingReviews"{}}\ <<\ endl;}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ missRev\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ fs\ <<\ sub.id\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ sub.primary\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ \doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{minReviewsPerSubmission}}\ -\/\ numberOfReviewsPerSub[idx]\ <<\ endl;}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ idx++;}
+\DoxyCodeLine{00304\ \ \ \ \ \}}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00306\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{riskAnalysis}}\ >\ 0)\ \{}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a0502430a62336e6bd1f1b148b8dcfbb2}{runRiskAnalysis}}(\doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{riskAnalysis}});}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ fs\ <<\ \textcolor{stringliteral}{"{}\#Risk\ Analysis:\ "{}}\ <<\ \doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{riskAnalysis}}\ <<\ endl;}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}.empty())\ \{}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}.size();\ ++i)\ \{}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ >\ 0)\ fs\ <<\ \textcolor{stringliteral}{"{},\ "{}};}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fs\ <<\ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}[i];}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ fs\ <<\ endl;}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00317\ \ \ \ \ \}}
+\DoxyCodeLine{00318\ }
+\DoxyCodeLine{00319\ \ \ \ \ fs.close();}
+\DoxyCodeLine{00320\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a3fcd8cb4db5eaadf46fba6f0654bd020}\index{AssignmentNetwork@{AssignmentNetwork}!getAssignmentMode@{getAssignmentMode}}
 \index{getAssignmentMode@{getAssignmentMode}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getAssignmentMode()}{getAssignmentMode()}}
@@ -137,6 +352,17 @@ Gets the current assignment mode.
 \begin{DoxyReturn}{Returns}
 Assignment mode (0-\/3). 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00330}{330}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}};}
+\DoxyCodeLine{00332\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a6fc1f5cc915891ab9a2702cf659d0db9}\index{AssignmentNetwork@{AssignmentNetwork}!getMaxReviewsPerReviewer@{getMaxReviewsPerReviewer}}
 \index{getMaxReviewsPerReviewer@{getMaxReviewsPerReviewer}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getMaxReviewsPerReviewer()}{getMaxReviewsPerReviewer()}}
@@ -150,6 +376,17 @@ Gets maximum reviews per reviewer.
 \begin{DoxyReturn}{Returns}
 Maximum reviews. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00338}{338}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_a47c3ab79b899c5bc2f6bf4a7e22e6bed}{maxReviewsPerReviewer}};}
+\DoxyCodeLine{00340\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a6436486083242a9aec97f1ff31f47c12}\index{AssignmentNetwork@{AssignmentNetwork}!getMinReviewsPerSubmission@{getMinReviewsPerSubmission}}
 \index{getMinReviewsPerSubmission@{getMinReviewsPerSubmission}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getMinReviewsPerSubmission()}{getMinReviewsPerSubmission()}}
@@ -163,6 +400,17 @@ Gets minimum reviews per submission.
 \begin{DoxyReturn}{Returns}
 Minimum reviews. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00334}{334}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{minReviewsPerSubmission}};}
+\DoxyCodeLine{00336\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_aa31df3323d3d75498b7dd4b17af5d54f}\index{AssignmentNetwork@{AssignmentNetwork}!getOutputFileName@{getOutputFileName}}
 \index{getOutputFileName@{getOutputFileName}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getOutputFileName()}{getOutputFileName()}}
@@ -176,6 +424,17 @@ Gets the output file name.
 \begin{DoxyReturn}{Returns}
 The file name string. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00362}{362}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{outputFile}};}
+\DoxyCodeLine{00364\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a0eae69ad42707e5ed0a63caa918d45a8}\index{AssignmentNetwork@{AssignmentNetwork}!getPrimaryReviewerExpertise@{getPrimaryReviewerExpertise}}
 \index{getPrimaryReviewerExpertise@{getPrimaryReviewerExpertise}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getPrimaryReviewerExpertise()}{getPrimaryReviewerExpertise()}}
@@ -189,6 +448,17 @@ Gets primary reviewer expertise.
 \begin{DoxyReturn}{Returns}
 The parameter value. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00342}{342}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00343\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primaryReviewerExpertise}};}
+\DoxyCodeLine{00344\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_af293a94cb5e370f3fb713aae35212124}\index{AssignmentNetwork@{AssignmentNetwork}!getPrimarySubmissionDomain@{getPrimarySubmissionDomain}}
 \index{getPrimarySubmissionDomain@{getPrimarySubmissionDomain}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getPrimarySubmissionDomain()}{getPrimarySubmissionDomain()}}
@@ -202,6 +472,17 @@ Gets primary submission domain.
 \begin{DoxyReturn}{Returns}
 The parameter value. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00350}{350}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00351\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primarySubmissionDomain}};}
+\DoxyCodeLine{00352\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8}\index{AssignmentNetwork@{AssignmentNetwork}!getReviewers@{getReviewers}}
 \index{getReviewers@{getReviewers}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getReviewers()}{getReviewers()}}
@@ -215,6 +496,17 @@ Gets the list of reviewers.
 \begin{DoxyReturn}{Returns}
 Vector of reviewers. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00326}{326}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00327\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}};}
+\DoxyCodeLine{00328\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a3cfcb1cd7ec231eb904c543adea0e4dd}\index{AssignmentNetwork@{AssignmentNetwork}!getRiskAnalysis@{getRiskAnalysis}}
 \index{getRiskAnalysis@{getRiskAnalysis}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getRiskAnalysis()}{getRiskAnalysis()}}
@@ -228,6 +520,17 @@ Gets the active risk analysis level.
 \begin{DoxyReturn}{Returns}
 The risk level. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00358}{358}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00359\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{riskAnalysis}};}
+\DoxyCodeLine{00360\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_adbf5dfd1668b4843c6e502083cb9ed4a}\index{AssignmentNetwork@{AssignmentNetwork}!getSecondaryReviewerExpertise@{getSecondaryReviewerExpertise}}
 \index{getSecondaryReviewerExpertise@{getSecondaryReviewerExpertise}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getSecondaryReviewerExpertise()}{getSecondaryReviewerExpertise()}}
@@ -241,6 +544,17 @@ Gets secondary reviewer expertise.
 \begin{DoxyReturn}{Returns}
 The parameter value. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00346}{346}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00347\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59}{secondaryReviewerExpertise}};}
+\DoxyCodeLine{00348\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a9d2e420d61262c5427774fd46f7f090c}\index{AssignmentNetwork@{AssignmentNetwork}!getSecondarySubmissionDomain@{getSecondarySubmissionDomain}}
 \index{getSecondarySubmissionDomain@{getSecondarySubmissionDomain}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getSecondarySubmissionDomain()}{getSecondarySubmissionDomain()}}
@@ -254,6 +568,17 @@ Gets secondary submission domain.
 \begin{DoxyReturn}{Returns}
 The parameter value. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00354}{354}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}{secondarySubmissionDomain}};}
+\DoxyCodeLine{00356\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_aee459b6a6b9320f720f2712c397e830d}\index{AssignmentNetwork@{AssignmentNetwork}!getSubmissions@{getSubmissions}}
 \index{getSubmissions@{getSubmissions}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{getSubmissions()}{getSubmissions()}}
@@ -267,6 +592,17 @@ Gets the list of submissions.
 \begin{DoxyReturn}{Returns}
 Vector of submissions. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00322}{322}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00323\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}};}
+\DoxyCodeLine{00324\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a2b33ee10e86e797d69a3fd0ffe3df584}\index{AssignmentNetwork@{AssignmentNetwork}!loadData@{loadData}}
 \index{loadData@{loadData}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{loadData()}{loadData()}}
@@ -305,6 +641,27 @@ Loads all parsed data into the Assignment Network.
 \begin{DoxyParagraph}{Complexity:\+ O(S + R) where S is the number of submissions and R is the number of reviewers.}
 
 \end{DoxyParagraph}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00011}{11}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00012\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}}\ =\ sub;}
+\DoxyCodeLine{00013\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}\ =\ rev;}
+\DoxyCodeLine{00014\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{minReviewsPerSubmission}}\ =\ minRev;}
+\DoxyCodeLine{00015\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_a47c3ab79b899c5bc2f6bf4a7e22e6bed}{maxReviewsPerReviewer}}\ =\ maxRev;}
+\DoxyCodeLine{00016\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primaryReviewerExpertise}}\ =\ primRevExp;}
+\DoxyCodeLine{00017\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59}{secondaryReviewerExpertise}}\ =\ secRevExp;}
+\DoxyCodeLine{00018\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primarySubmissionDomain}}\ =\ primSubDom;}
+\DoxyCodeLine{00019\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}{secondarySubmissionDomain}}\ =\ secSubDom;}
+\DoxyCodeLine{00020\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}}\ =\ \doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}};}
+\DoxyCodeLine{00021\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{riskAnalysis}}\ =\ risk;}
+\DoxyCodeLine{00022\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{outputFile}}\ =\ \doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{outputFile}};}
+\DoxyCodeLine{00023\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a0502430a62336e6bd1f1b148b8dcfbb2}\index{AssignmentNetwork@{AssignmentNetwork}!runRiskAnalysis@{runRiskAnalysis}}
 \index{runRiskAnalysis@{runRiskAnalysis}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{runRiskAnalysis()}{runRiskAnalysis()}}
@@ -326,6 +683,97 @@ True if the assignment is still possible, False otherwise.
 \begin{DoxyParagraph}{Complexity:\+ O(R \texorpdfstring{$\ast$}{*} V \texorpdfstring{$\ast$}{*} E\texorpdfstring{$^\wedge$}{\string^}2) when k=1, as it runs the Max-\/\+Flow algorithm R times (once for each reviewer).}
 
 \end{DoxyParagraph}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00158}{158}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{keywordflow}{if}\ (k\ ==\ 0)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}.clear();}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{int}\ totalRequiredFlow\ =\ (int)\doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}}.size()\ *\ \doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{minReviewsPerSubmission}};}
+\DoxyCodeLine{00164\ \ \ \ \ vector<Reviewer>\ fullReviewerList\ =\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}};}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordflow}{if}\ (k\ ==\ 1)\ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n-\/-\/-\/\ Risk\ Analysis\ (K="{}}\ <<\ k\ <<\ \textcolor{stringliteral}{"{})\ -\/-\/-\/"{}}\ <<\ endl;}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ overallPossible\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ fullReviewerList.size();\ ++i)\ \{}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}\ =\ fullReviewerList;}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ failedId\ =\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}[i].id;}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}.erase(\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}.begin()\ +\ i);}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solveMaxFlow}}()\ <\ totalRequiredFlow)\ \{}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}.push\_back(failedId);}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ overallPossible\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}\ =\ fullReviewerList;}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}.empty())}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}[0];}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 1;\ i\ <\ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}.size();\ i++)}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}[i];}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ cout\ <<\ endl;}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ overallPossible;}
+\DoxyCodeLine{00194\ \ \ \ \ \}}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (k\ >\ 1)\ \{}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n-\/-\/-\/\ Risk\ Analysis\ (K="{}}\ <<\ k\ <<\ \textcolor{stringliteral}{"{})\ -\/-\/-\/"{}}\ <<\ endl;}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ vector<pair<int,\ int>>\ impact;}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ baseline\ =\ \doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solveMaxFlow}}();}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ fullReviewerList.size();\ ++i)\ \{}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}\ =\ fullReviewerList;}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}.erase(\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}.begin()\ +\ i);}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ impact.push\_back(\{baseline\ -\/\ \doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solveMaxFlow}}(),\ (int)i\});}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ sort(impact.rbegin(),\ impact.rend());}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}\ =\ fullReviewerList;}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ vector<int>\ criticalGroup;}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ vector<int>\ toRemove;}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ i=0;\ i\ <\ k\ \&\&\ i\ <\ impact.size();\ ++i)\ \{}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ toRemove.push\_back(impact[i].second);}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ cId\ =\ fullReviewerList[impact[i].second].id;}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ criticalGroup.push\_back(cId);}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}}.push\_back(cId);}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ sort(toRemove.rbegin(),\ toRemove.rend());}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ idx\ :\ toRemove)\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}.erase(\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}.begin()\ +\ idx);}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ possible\ =\ \doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solveMaxFlow}}()\ >=\ totalRequiredFlow;}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!possible)\ \{}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}[REPORT]\ Assignment\ is\ NOT\ POSSIBLE\ if\ these\ "{}}\ <<\ k\ <<\ \textcolor{stringliteral}{"{}\ reviewers\ fail:\ "{}};}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id}\ :\ criticalGroup)\ cout\ <<\ \textcolor{keywordtype}{id}\ <<\ \textcolor{stringliteral}{"{}\ "{}};}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ endl;}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}[REPORT]\ Assignment\ remains\ possible\ even\ without\ the\ "{}}\ <<\ k\ <<\ \textcolor{stringliteral}{"{}\ most\ critical\ reviewers."{}}\ <<\ endl;}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}}\ =\ fullReviewerList;}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ possible;}
+\DoxyCodeLine{00235\ \ \ \ \ \}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
+\DoxyCodeLine{00238\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solveMaxFlow}}();}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00240\ \}}
+
+\end{DoxyCode}
 \Hypertarget{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}\index{AssignmentNetwork@{AssignmentNetwork}!solveMaxFlow@{solveMaxFlow}}
 \index{solveMaxFlow@{solveMaxFlow}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{solveMaxFlow()}{solveMaxFlow()}}
@@ -344,6 +792,30 @@ The total flow achieved (total number of assigned reviews).
 \end{DoxyParagraph}
 
 
+Definition at line \doxymbox{\hyperlink{_assignment_network_8cpp_source_l00141}{141}} of file \doxymbox{\hyperlink{_assignment_network_8cpp_source}{Assignment\+Network.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{int}\ source\ =\ 0;}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{int}\ sink\ =\ -\/1;}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}{edmondsKarp}}(\&\doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}},\ source,\ sink);}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{int}\ totalFlow\ =\ 0;}
+\DoxyCodeLine{00148\ \ \ \ \ Vertex<int>*\ s\ =\ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}}.findVertex(source);}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordflow}{if}\ (s\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ s-\/>\doxymbox{\hyperlink{class_vertex_a0010a7d0b7db1bb81dd2ebb1ffae650a}{getAdj}}())\ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ totalFlow\ +=\ e-\/>getFlow();}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00153\ \ \ \ \ \}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordflow}{return}\ totalFlow;}
+\DoxyCodeLine{00156\ \}}
+
+\end{DoxyCode}
+
+
 \label{doc-variable-members}
 \Hypertarget{class_assignment_network_doc-variable-members}
 \doxysubsection{Member Data Documentation}
@@ -353,11 +825,29 @@ The total flow achieved (total number of assigned reviews).
 {\footnotesize\ttfamily \label{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7} 
 int Assignment\+Network::\+assignment\+Mode\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00033}{33}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
+\Hypertarget{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}\index{AssignmentNetwork@{AssignmentNetwork}!failedIds@{failedIds}}
+\index{failedIds@{failedIds}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{failedIds}{failedIds}}
+{\footnotesize\ttfamily \label{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84} 
+vector$<$int$>$ Assignment\+Network::\+failed\+Ids\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00027}{27}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
 \Hypertarget{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}\index{AssignmentNetwork@{AssignmentNetwork}!idxToRev@{idxToRev}}
 \index{idxToRev@{idxToRev}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{idxToRev}{idxToRev}}
 {\footnotesize\ttfamily \label{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2} 
 map$<$int, int$>$ Assignment\+Network::\+idx\+To\+Rev\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00023}{23}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
 
 \Hypertarget{class_assignment_network_a13693f7696f6244570f93685801cb877}\index{AssignmentNetwork@{AssignmentNetwork}!idxToSub@{idxToSub}}
 \index{idxToSub@{idxToSub}!AssignmentNetwork@{AssignmentNetwork}}
@@ -365,11 +855,19 @@ map$<$int, int$>$ Assignment\+Network::\+idx\+To\+Rev\hspace{0.3cm}{\ttfamily [p
 {\footnotesize\ttfamily \label{class_assignment_network_a13693f7696f6244570f93685801cb877} 
 map$<$int, int$>$ Assignment\+Network::\+idx\+To\+Sub\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{class_assignment_network_a171fd24ea1a97250e800115cf246c6c3}\index{AssignmentNetwork@{AssignmentNetwork}!maxReviewsPerReviwer@{maxReviewsPerReviwer}}
-\index{maxReviewsPerReviwer@{maxReviewsPerReviwer}!AssignmentNetwork@{AssignmentNetwork}}
-\doxysubsubsection{\texorpdfstring{maxReviewsPerReviwer}{maxReviewsPerReviwer}}
-{\footnotesize\ttfamily \label{class_assignment_network_a171fd24ea1a97250e800115cf246c6c3} 
-int Assignment\+Network::\+max\+Reviews\+Per\+Reviwer\hspace{0.3cm}{\ttfamily [private]}}
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00022}{22}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
+\Hypertarget{class_assignment_network_a47c3ab79b899c5bc2f6bf4a7e22e6bed}\index{AssignmentNetwork@{AssignmentNetwork}!maxReviewsPerReviewer@{maxReviewsPerReviewer}}
+\index{maxReviewsPerReviewer@{maxReviewsPerReviewer}!AssignmentNetwork@{AssignmentNetwork}}
+\doxysubsubsection{\texorpdfstring{maxReviewsPerReviewer}{maxReviewsPerReviewer}}
+{\footnotesize\ttfamily \label{class_assignment_network_a47c3ab79b899c5bc2f6bf4a7e22e6bed} 
+int Assignment\+Network::\+max\+Reviews\+Per\+Reviewer\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00028}{28}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
 
 \Hypertarget{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}\index{AssignmentNetwork@{AssignmentNetwork}!minReviewsPerSubmission@{minReviewsPerSubmission}}
 \index{minReviewsPerSubmission@{minReviewsPerSubmission}!AssignmentNetwork@{AssignmentNetwork}}
@@ -377,11 +875,19 @@ int Assignment\+Network::\+max\+Reviews\+Per\+Reviwer\hspace{0.3cm}{\ttfamily [p
 {\footnotesize\ttfamily \label{class_assignment_network_a959a399f90639339d5afde8d45e4eb41} 
 int Assignment\+Network::\+min\+Reviews\+Per\+Submission\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00028}{28}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
 \Hypertarget{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}\index{AssignmentNetwork@{AssignmentNetwork}!network@{network}}
 \index{network@{network}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{network}{network}}
 {\footnotesize\ttfamily \label{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac} 
-Graph$<$int$>$ Assignment\+Network::\+network\hspace{0.3cm}{\ttfamily [private]}}
+\doxymbox{\hyperlink{class_graph}{Graph}}$<$int$>$ Assignment\+Network::\+network\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00018}{18}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
 
 \Hypertarget{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}\index{AssignmentNetwork@{AssignmentNetwork}!outputFile@{outputFile}}
 \index{outputFile@{outputFile}!AssignmentNetwork@{AssignmentNetwork}}
@@ -389,11 +895,19 @@ Graph$<$int$>$ Assignment\+Network::\+network\hspace{0.3cm}{\ttfamily [private]}
 {\footnotesize\ttfamily \label{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb} 
 string Assignment\+Network::\+output\+File\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00034}{34}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
 \Hypertarget{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}\index{AssignmentNetwork@{AssignmentNetwork}!primaryReviewerExpertise@{primaryReviewerExpertise}}
 \index{primaryReviewerExpertise@{primaryReviewerExpertise}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{primaryReviewerExpertise}{primaryReviewerExpertise}}
 {\footnotesize\ttfamily \label{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc} 
 int Assignment\+Network::\+primary\+Reviewer\+Expertise\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00029}{29}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
 
 \Hypertarget{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}\index{AssignmentNetwork@{AssignmentNetwork}!primarySubmissionDomain@{primarySubmissionDomain}}
 \index{primarySubmissionDomain@{primarySubmissionDomain}!AssignmentNetwork@{AssignmentNetwork}}
@@ -401,11 +915,19 @@ int Assignment\+Network::\+primary\+Reviewer\+Expertise\hspace{0.3cm}{\ttfamily 
 {\footnotesize\ttfamily \label{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0} 
 int Assignment\+Network::\+primary\+Submission\+Domain\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00030}{30}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
 \Hypertarget{class_assignment_network_ac1852d65cea1febe0edc459595acda43}\index{AssignmentNetwork@{AssignmentNetwork}!reviewers@{reviewers}}
 \index{reviewers@{reviewers}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{reviewers}{reviewers}}
 {\footnotesize\ttfamily \label{class_assignment_network_ac1852d65cea1febe0edc459595acda43} 
 vector$<$\doxymbox{\hyperlink{struct_reviewer}{Reviewer}}$>$ Assignment\+Network::\+reviewers\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00026}{26}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
 
 \Hypertarget{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}\index{AssignmentNetwork@{AssignmentNetwork}!revToIdx@{revToIdx}}
 \index{revToIdx@{revToIdx}!AssignmentNetwork@{AssignmentNetwork}}
@@ -413,11 +935,19 @@ vector$<$\doxymbox{\hyperlink{struct_reviewer}{Reviewer}}$>$ Assignment\+Network
 {\footnotesize\ttfamily \label{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e} 
 map$<$int, int$>$ Assignment\+Network::\+rev\+To\+Idx\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00021}{21}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
 \Hypertarget{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}\index{AssignmentNetwork@{AssignmentNetwork}!riskAnalysis@{riskAnalysis}}
 \index{riskAnalysis@{riskAnalysis}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{riskAnalysis}{riskAnalysis}}
 {\footnotesize\ttfamily \label{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff} 
 int Assignment\+Network::\+risk\+Analysis\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00032}{32}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
 
 \Hypertarget{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59}\index{AssignmentNetwork@{AssignmentNetwork}!secondaryReviewerExpertise@{secondaryReviewerExpertise}}
 \index{secondaryReviewerExpertise@{secondaryReviewerExpertise}!AssignmentNetwork@{AssignmentNetwork}}
@@ -425,11 +955,19 @@ int Assignment\+Network::\+risk\+Analysis\hspace{0.3cm}{\ttfamily [private]}}
 {\footnotesize\ttfamily \label{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59} 
 int Assignment\+Network::\+secondary\+Reviewer\+Expertise\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00029}{29}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
 \Hypertarget{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}\index{AssignmentNetwork@{AssignmentNetwork}!secondarySubmissionDomain@{secondarySubmissionDomain}}
 \index{secondarySubmissionDomain@{secondarySubmissionDomain}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{secondarySubmissionDomain}{secondarySubmissionDomain}}
 {\footnotesize\ttfamily \label{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b} 
 int Assignment\+Network::\+secondary\+Submission\+Domain\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00030}{30}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
 
 \Hypertarget{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}\index{AssignmentNetwork@{AssignmentNetwork}!submissions@{submissions}}
 \index{submissions@{submissions}!AssignmentNetwork@{AssignmentNetwork}}
@@ -437,11 +975,19 @@ int Assignment\+Network::\+secondary\+Submission\+Domain\hspace{0.3cm}{\ttfamily
 {\footnotesize\ttfamily \label{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078} 
 vector$<$\doxymbox{\hyperlink{struct_submission}{Submission}}$>$ Assignment\+Network::\+submissions\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00025}{25}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
+
 \Hypertarget{class_assignment_network_a13dedf9888314207f76f55925c170e37}\index{AssignmentNetwork@{AssignmentNetwork}!subToIdx@{subToIdx}}
 \index{subToIdx@{subToIdx}!AssignmentNetwork@{AssignmentNetwork}}
 \doxysubsubsection{\texorpdfstring{subToIdx}{subToIdx}}
 {\footnotesize\ttfamily \label{class_assignment_network_a13dedf9888314207f76f55925c170e37} 
 map$<$int, int$>$ Assignment\+Network::\+sub\+To\+Idx\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Definition at line \doxymbox{\hyperlink{_assignment_network_8h_source_l00020}{20}} of file \doxymbox{\hyperlink{_assignment_network_8h_source}{Assignment\+Network.\+h}}.
 
 
 

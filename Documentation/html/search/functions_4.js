@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['findaugmentingpath_0',['findAugmentingPath',['../_edmonds_karp_8h.html#a7ef59ca73ad539b2405ee93bb9e1b8de',1,'EdmondsKarp.h']]],
-  ['findminresidualalongpath_1',['findMinResidualAlongPath',['../_edmonds_karp_8h.html#ab38647bac4738e296aba7b1bc4744835',1,'EdmondsKarp.h']]]
+  ['edge_0',['Edge',['../class_edge.html#ab976213419283ed754f42f57b195a288',1,'Edge']]],
+  ['edmondskarp_1',['edmondsKarp',['../_edmonds_karp_8h.html#af6e3fec873d9fb347b8f2dc968eab91d',1,'EdmondsKarp.h']]]
 ];

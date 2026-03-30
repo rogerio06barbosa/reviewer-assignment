@@ -4,15 +4,15 @@
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{test\+And\+Visit}} (std::\+queue$<$ Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \&q, Edge$<$ T $>$ \texorpdfstring{$\ast$}{*}e, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}w, double residual)
+{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{test\+And\+Visit}} (std::\+queue$<$ \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \&q, \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$ \texorpdfstring{$\ast$}{*}e, \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}w, double residual)
 \begin{DoxyCompactList}\small\item\em Tests the given vertex \textquotesingle{}w\textquotesingle{} and visits it if conditions are met. \end{DoxyCompactList}\item 
-{\footnotesize template$<$class T$>$ }\\bool \doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{find\+Augmenting\+Path}} (Graph$<$ T $>$ \texorpdfstring{$\ast$}{*}g, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}s, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}t)
+{\footnotesize template$<$class T$>$ }\\bool \doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{find\+Augmenting\+Path}} (\doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$ \texorpdfstring{$\ast$}{*}g, \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}s, \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}t)
 \begin{DoxyCompactList}\small\item\em Finds an augmenting path using Breadth-\/\+First Search (BFS). \end{DoxyCompactList}\item 
-{\footnotesize template$<$class T$>$ }\\double \doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{find\+Min\+Residual\+Along\+Path}} (Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}s, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}t)
+{\footnotesize template$<$class T$>$ }\\double \doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{find\+Min\+Residual\+Along\+Path}} (\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}s, \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}t)
 \begin{DoxyCompactList}\small\item\em Finds the minimum residual capacity along the augmenting path. \end{DoxyCompactList}\item 
-{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{augment\+Flow\+Along\+Path}} (Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}s, Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}t, double f)
+{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{augment\+Flow\+Along\+Path}} (\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}s, \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}t, double f)
 \begin{DoxyCompactList}\small\item\em Augments flow along the augmenting path with the given flow value. \end{DoxyCompactList}\item 
-{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}{edmonds\+Karp}} (Graph$<$ T $>$ \texorpdfstring{$\ast$}{*}g, int source, int target)
+{\footnotesize template$<$class T$>$ }\\void \doxymbox{\hyperlink{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}{edmonds\+Karp}} (\doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$ \texorpdfstring{$\ast$}{*}g, int source, int target)
 \begin{DoxyCompactList}\small\item\em Main function implementing the Edmonds-\/\+Karp algorithm for maximum flow. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
@@ -24,7 +24,7 @@
 \doxysubsubsection{\texorpdfstring{augmentFlowAlongPath()}{augmentFlowAlongPath()}}
 {\footnotesize\ttfamily \label{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c} 
 template$<$class T$>$ \\
-void augment\+Flow\+Along\+Path (\begin{DoxyParamCaption}\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{double}]{f}{}\end{DoxyParamCaption})}
+void augment\+Flow\+Along\+Path (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{, }\item[{double}]{f}{}\end{DoxyParamCaption})}
 
 
 
@@ -39,12 +39,36 @@ Augments flow along the augmenting path with the given flow value.
 {\em f} & The flow value to augment. \\
 \hline
 \end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_edmonds_karp_8h_source_l00103}{103}} of file \doxymbox{\hyperlink{_edmonds_karp_8h_source}{Edmonds\+Karp.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v\ =\ t;}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordflow}{while}\ (s\ !=\ v)\ \{}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_edge}{Edge<T>}}\ *e\ =\ v-\/>\doxymbox{\hyperlink{class_vertex_a15e4ff95fba2bb5970a6551137ceb950}{getPath}}();}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>\doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}()\ ==\ v)\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>\doxymbox{\hyperlink{class_edge_a1819116e2c156733a14bbd94cc27908e}{setFlow}}(e-\/>\doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{getFlow}}()\ +\ f);}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a40fc1470c5339203defca19b67c2535b}{getOrig}}();}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>\doxymbox{\hyperlink{class_edge_a1819116e2c156733a14bbd94cc27908e}{setFlow}}(e-\/>\doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{getFlow}}()\ -\/\ f);}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}();}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00117\ \ \ \ \ \}}
+\DoxyCodeLine{00118\ \}}
+
+\end{DoxyCode}
 \Hypertarget{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}\index{EdmondsKarp.h@{EdmondsKarp.h}!edmondsKarp@{edmondsKarp}}
 \index{edmondsKarp@{edmondsKarp}!EdmondsKarp.h@{EdmondsKarp.h}}
 \doxysubsubsection{\texorpdfstring{edmondsKarp()}{edmondsKarp()}}
 {\footnotesize\ttfamily \label{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d} 
 template$<$class T$>$ \\
-void edmonds\+Karp (\begin{DoxyParamCaption}\item[{Graph$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{g}{, }\item[{int}]{source}{, }\item[{int}]{target}{}\end{DoxyParamCaption})}
+void edmonds\+Karp (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{g}{, }\item[{int}]{source}{, }\item[{int}]{target}{}\end{DoxyParamCaption})}
 
 
 
@@ -62,12 +86,34 @@ Main function implementing the Edmonds-\/\+Karp algorithm for maximum flow.
 \begin{DoxyParagraph}{Complexity:\+ O(V \texorpdfstring{$\ast$}{*} E\texorpdfstring{$^\wedge$}{\string^}2), where V is the total number of vertices and E is the total number of edges. This is the theoretical upper bound.}
 
 \end{DoxyParagraph}
+
+
+Definition at line \doxymbox{\hyperlink{_edmonds_karp_8h_source_l00128}{128}} of file \doxymbox{\hyperlink{_edmonds_karp_8h_source}{Edmonds\+Karp.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}*\ s\ =\ g-\/>\doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(source);}
+\DoxyCodeLine{00130\ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}*\ t\ =\ g-\/>\doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(target);}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ v\ :\ g-\/>\doxymbox{\hyperlink{class_graph_a41624b03fcb6bd29e4df574a1ec58541}{getVertexSet}}())\ \{}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>getAdj())}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>setFlow(0);}
+\DoxyCodeLine{00135\ \ \ \ \ \}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordflow}{while}\ (\doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{findAugmentingPath}}(g,\ s,\ t))\ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ f\ =\ \doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{findMinResidualAlongPath}}(s,\ t);}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{augmentFlowAlongPath}}(s,\ t,\ f);}
+\DoxyCodeLine{00140\ \ \ \ \ \}}
+\DoxyCodeLine{00141\ \}}
+
+\end{DoxyCode}
 \Hypertarget{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}\index{EdmondsKarp.h@{EdmondsKarp.h}!findAugmentingPath@{findAugmentingPath}}
 \index{findAugmentingPath@{findAugmentingPath}!EdmondsKarp.h@{EdmondsKarp.h}}
 \doxysubsubsection{\texorpdfstring{findAugmentingPath()}{findAugmentingPath()}}
 {\footnotesize\ttfamily \label{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de} 
 template$<$class T$>$ \\
-bool find\+Augmenting\+Path (\begin{DoxyParamCaption}\item[{Graph$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{g}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+bool find\+Augmenting\+Path (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{g}{, }\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
 
 
 
@@ -88,12 +134,51 @@ True if a valid augmenting path is found, False otherwise.
 \begin{DoxyParagraph}{Complexity:\+ O(V + E), standard BFS complexity where V is the number of vertices and E is the number of edges.}
 
 \end{DoxyParagraph}
+
+
+Definition at line \doxymbox{\hyperlink{_edmonds_karp_8h_source_l00035}{35}} of file \doxymbox{\hyperlink{_edmonds_karp_8h_source}{Edmonds\+Karp.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ v\ :\ g-\/>\doxymbox{\hyperlink{class_graph_a41624b03fcb6bd29e4df574a1ec58541}{getVertexSet}}())\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ v-\/>setVisited(\textcolor{keyword}{false});}
+\DoxyCodeLine{00038\ \ \ \ \ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ std::queue<Vertex<T>\ *>\ q;}
+\DoxyCodeLine{00041\ \ \ \ \ q.push(s);}
+\DoxyCodeLine{00042\ \ \ \ \ s-\/>\doxymbox{\hyperlink{class_vertex_a95a3f3c55f2ba371fae51d3fe0e76c23}{setVisited}}(\textcolor{keyword}{true});}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordflow}{while}\ (!q.empty())\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v\ =\ q.front();}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ q.pop();}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (v\ ==\ t)}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>\doxymbox{\hyperlink{class_vertex_a0010a7d0b7db1bb81dd2ebb1ffae650a}{getAdj}}())\ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *w\ =\ e-\/>getDest();}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>getWeight()\ -\/\ e-\/>getFlow();}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{testAndVisit}}(q,\ e,\ w,\ residual);}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>\doxymbox{\hyperlink{class_vertex_a361d7d0459d37aead6401d6af9f81f0a}{getIncoming}}())\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *w\ =\ e-\/>getOrig();}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>getFlow();}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{testAndVisit}}(q,\ e,\ w,\ residual);}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00062\ \ \ \ \ \}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{return}\ t-\/>\doxymbox{\hyperlink{class_vertex_aa2bb17f6ebd98a67f8da1f689b22fadc}{isVisited}}();}
+\DoxyCodeLine{00065\ \}}
+
+\end{DoxyCode}
 \Hypertarget{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}\index{EdmondsKarp.h@{EdmondsKarp.h}!findMinResidualAlongPath@{findMinResidualAlongPath}}
 \index{findMinResidualAlongPath@{findMinResidualAlongPath}!EdmondsKarp.h@{EdmondsKarp.h}}
 \doxysubsubsection{\texorpdfstring{findMinResidualAlongPath()}{findMinResidualAlongPath()}}
 {\footnotesize\ttfamily \label{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835} 
 template$<$class T$>$ \\
-double find\+Min\+Residual\+Along\+Path (\begin{DoxyParamCaption}\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+double find\+Min\+Residual\+Along\+Path (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
 
 
 
@@ -109,12 +194,41 @@ Finds the minimum residual capacity along the augmenting path.
 \begin{DoxyReturn}{Returns}
 The minimum residual capacity found in the path. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_edmonds_karp_8h_source_l00074}{74}} of file \doxymbox{\hyperlink{_edmonds_karp_8h_source}{Edmonds\+Karp.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{double}\ f\ =\ \doxymbox{\hyperlink{_graph_8h_a12c2040f25d8e3a7b9e1c2024c618cb6}{INF}};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v\ =\ t;}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordflow}{while}\ (s\ !=\ v)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_edge}{Edge<T>}}\ *e\ =\ v-\/>\doxymbox{\hyperlink{class_vertex_a15e4ff95fba2bb5970a6551137ceb950}{getPath}}();}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>\doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}()\ ==\ v)\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a3df378e283d6c8be5be4170ac8d7f4e8}{getWeight}}()\ -\/\ e-\/>\doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{getFlow}}();}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ f\ =\ std::min(f,\ residual);}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a40fc1470c5339203defca19b67c2535b}{getOrig}}();}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{getFlow}}();}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ f\ =\ std::min(f,\ residual);}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}();}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00091\ \ \ \ \ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordflow}{return}\ f;}
+\DoxyCodeLine{00094\ \}}
+
+\end{DoxyCode}
 \Hypertarget{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}\index{EdmondsKarp.h@{EdmondsKarp.h}!testAndVisit@{testAndVisit}}
 \index{testAndVisit@{testAndVisit}!EdmondsKarp.h@{EdmondsKarp.h}}
 \doxysubsubsection{\texorpdfstring{testAndVisit()}{testAndVisit()}}
 {\footnotesize\ttfamily \label{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c} 
 template$<$class T$>$ \\
-void test\+And\+Visit (\begin{DoxyParamCaption}\item[{std::\+queue$<$ Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \&}]{q}{, }\item[{Edge$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{e}{, }\item[{Vertex$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{w}{, }\item[{double}]{residual}{}\end{DoxyParamCaption})}
+void test\+And\+Visit (\begin{DoxyParamCaption}\item[{std::\+queue$<$ \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \&}]{q}{, }\item[{\doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{e}{, }\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{w}{, }\item[{double}]{residual}{}\end{DoxyParamCaption})}
 
 
 
@@ -131,3 +245,18 @@ Tests the given vertex \textquotesingle{}w\textquotesingle{} and visits it if co
 {\em residual} & The residual capacity of the edge. \\
 \hline
 \end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_edmonds_karp_8h_source_l00018}{18}} of file \doxymbox{\hyperlink{_edmonds_karp_8h_source}{Edmonds\+Karp.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\ w-\/>\doxymbox{\hyperlink{class_vertex_aa2bb17f6ebd98a67f8da1f689b22fadc}{isVisited}}()\ \&\&\ residual\ >\ 0)\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ w-\/>\doxymbox{\hyperlink{class_vertex_a95a3f3c55f2ba371fae51d3fe0e76c23}{setVisited}}(\textcolor{keyword}{true});}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ w-\/>\doxymbox{\hyperlink{class_vertex_a5ebf4b550ec94b89a8f80df1a53cc97d}{setPath}}(e);}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ q.push(w);}
+\DoxyCodeLine{00023\ \ \ \ \ \}}
+\DoxyCodeLine{00024\ \}}
+
+\end{DoxyCode}

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['reviewers_0',['reviewers',['../class_assignment_network.html#ac1852d65cea1febe0edc459595acda43',1,'AssignmentNetwork']]],
-  ['revtoidx_1',['revToIdx',['../class_assignment_network.html#a85f15578921d2c9ba76815062bc04f7e',1,'AssignmentNetwork']]],
-  ['riskanalysis_2',['riskAnalysis',['../class_assignment_network.html#a38e9cfbe1e3cf62a1bfcde89931657ff',1,'AssignmentNetwork']]]
+  ['name_0',['name',['../struct_reviewer.html#a4f4d39ede0d1981ead7b06210a95c161',1,'Reviewer']]],
+  ['network_1',['network',['../class_assignment_network.html#a921e2afb96e730717f00b984ad44a5ac',1,'AssignmentNetwork']]],
+  ['num_2',['num',['../class_vertex.html#aeb941bcd51ef71c6101e02eaed1cae12',1,'Vertex']]]
 ];

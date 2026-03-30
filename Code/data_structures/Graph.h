@@ -13,147 +13,341 @@
 template <class T>
 class Edge;
 
+/// @brief Represents positive infinity for distance/weight calculations.
 #define INF std::numeric_limits<double>::max()
 
 /************************* Vertex  **************************/
 
+/**
+ * @brief Represents a node in the graph.
+ * @tparam T The type of the information stored in the vertex.
+ */
 template <class T>
 class Vertex {
 public:
+    /**
+     * @brief Constructs a Vertex with the given information.
+     * @param in The information to store in this vertex.
+     */
     Vertex(T in);
-    bool operator<(Vertex<T> & vertex) const; // // required by MutablePriorityQueue
 
+    /**
+     * @brief Less-than operator, required by MutablePriorityQueue.
+     * @param vertex The vertex to compare against.
+     * @return True if this vertex's distance is less than the other's.
+     */
+    bool operator<(Vertex<T> & vertex) const;
+
+    /** @brief Gets the information stored in the vertex. @return The vertex info. */
     T getInfo() const;
+
+    /** @brief Gets all outgoing edges from this vertex. @return Vector of outgoing edge pointers. */
     std::vector<Edge<T> *> getAdj() const;
+
+    /** @brief Checks if the vertex has been visited. @return True if visited. */
     bool isVisited() const;
+
+    /** @brief Checks if the vertex is currently being processed. @return True if processing. */
     bool isProcessing() const;
+
+    /** @brief Gets the in-degree of the vertex. @return The number of incoming edges. */
     unsigned int getIndegree() const;
+
+    /** @brief Gets the shortest distance to this vertex. @return The distance value. */
     double getDist() const;
+
+    /** @brief Gets the path edge used to reach this vertex (for path reconstruction). @return Pointer to the path edge. */
     Edge<T> *getPath() const;
+
+    /** @brief Gets all incoming edges to this vertex. @return Vector of incoming edge pointers. */
     std::vector<Edge<T> *> getIncoming() const;
 
+    /**
+     * @brief Sets the adjacency list directly.
+     * @param adj The new vector of outgoing edges.
+     */
     void setAdj(std::vector<Edge<T> *> adj);
 
+    /**
+     * @brief Sets the information stored in the vertex.
+     * @param info The new information value.
+     */
     void setInfo(T info);
+
+    /**
+     * @brief Sets the visited flag.
+     * @param visited The value to set.
+     */
     void setVisited(bool visited);
+
+    /**
+     * @brief Sets the processing flag.
+     * @param processing The value to set.
+     */
     void setProcessing(bool processing);
 
+    /** @brief Gets the low value used in Tarjan's SCC algorithm. @return The low value. */
     int getLow() const;
+
+    /**
+     * @brief Sets the low value used in Tarjan's SCC algorithm.
+     * @param value The low value to set.
+     */
     void setLow(int value);
+
+    /** @brief Gets the discovery number used in Tarjan's SCC algorithm. @return The num value. */
     int getNum() const;
+
+    /**
+     * @brief Sets the discovery number used in Tarjan's SCC algorithm.
+     * @param value The num value to set.
+     */
     void setNum(int value);
 
+    /**
+     * @brief Sets the in-degree of the vertex.
+     * @param indegree The in-degree value to set.
+     */
     void setIndegree(unsigned int indegree);
+
+    /**
+     * @brief Sets the shortest distance to this vertex.
+     * @param dist The distance value to set.
+     */
     void setDist(double dist);
+
+    /**
+     * @brief Sets the path edge used to reach this vertex.
+     * @param path Pointer to the edge to set as path.
+     */
     void setPath(Edge<T> *path);
+
+    /**
+     * @brief Adds an outgoing edge from this vertex to a destination.
+     * @param dest Pointer to the destination vertex.
+     * @param w The weight (capacity) of the edge.
+     * @return Pointer to the newly created edge.
+     */
     Edge<T> * addEdge(Vertex<T> *dest, double w);
+
+    /**
+     * @brief Removes an outgoing edge to the vertex with the given info.
+     * @param in The info of the destination vertex.
+     * @return True if the edge was found and removed.
+     */
     bool removeEdge(T in);
+
+    /**
+     * @brief Removes all outgoing edges from this vertex.
+     */
     void removeOutgoingEdges();
 
 protected:
-    T info;                // info node
-    std::vector<Edge<T> *> adj;  // outgoing edges
+    T info;                              ///< Information stored in the vertex.
+    std::vector<Edge<T> *> adj;          ///< List of outgoing edges.
 
-    // auxiliary fields
-    bool visited = false; // used by DFS, BFS, Prim ...
-    bool processing = false; // used by isDAG (in addition to the visited attribute)
-    int low = -1, num = -1; // used by SCC Tarjan
-    unsigned int indegree; // used by topsort
-    double dist = 0;
-    Edge<T> *path = nullptr;
+    bool visited = false;                ///< Visited flag, used by DFS, BFS, Prim, etc.
+    bool processing = false;             ///< Processing flag, used by isDAG.
+    int low = -1, num = -1;             ///< Used by Tarjan's SCC algorithm.
+    unsigned int indegree;               ///< In-degree, used by topological sort.
+    double dist = 0;                     ///< Distance, used by shortest path algorithms.
+    Edge<T> *path = nullptr;            ///< Path edge used for path reconstruction.
 
-    std::vector<Edge<T> *> incoming; // incoming edges
+    std::vector<Edge<T> *> incoming;    ///< List of incoming edges.
 
-    int queueIndex = 0; 		// required by MutablePriorityQueue and UFDS
+    int queueIndex = 0;                  ///< Required by MutablePriorityQueue and UFDS.
 
+    /**
+     * @brief Deletes an edge and removes it from the destination's incoming list.
+     * @param edge Pointer to the edge to delete.
+     */
     void deleteEdge(Edge<T> *edge);
 };
 
 /********************** Edge  ****************************/
 
+/**
+ * @brief Represents a directed edge between two vertices in the graph.
+ * @tparam T The type of the information stored in the connected vertices.
+ */
 template <class T>
 class Edge {
 public:
+    /**
+     * @brief Constructs an Edge between two vertices with a given weight.
+     * @param orig Pointer to the origin vertex.
+     * @param dest Pointer to the destination vertex.
+     * @param w The weight (capacity) of the edge.
+     */
     Edge(Vertex<T> *orig, Vertex<T> *dest, double w);
 
+    /** @brief Gets the destination vertex. @return Pointer to the destination vertex. */
     Vertex<T> * getDest() const;
+
+    /** @brief Gets the weight (capacity) of the edge. @return The edge weight. */
     double getWeight() const;
+
+    /** @brief Checks if the edge is selected. @return True if selected. */
     bool isSelected() const;
+
+    /** @brief Gets the origin vertex. @return Pointer to the origin vertex. */
     Vertex<T> * getOrig() const;
+
+    /** @brief Gets the reverse edge (for bidirectional edges). @return Pointer to the reverse edge. */
     Edge<T> *getReverse() const;
+
+    /** @brief Gets the current flow through this edge. @return The flow value. */
     double getFlow() const;
+
+    /** @brief Gets the domain of the match represented by this edge. @return The match domain value. */
     int getMatchDomain() const;
 
+    /**
+     * @brief Sets whether this edge is selected.
+     * @param selected The selection state to set.
+     */
     void setSelected(bool selected);
+
+    /**
+     * @brief Sets the reverse edge for bidirectional edges.
+     * @param reverse Pointer to the reverse edge.
+     */
     void setReverse(Edge<T> *reverse);
+
+    /**
+     * @brief Sets the flow through this edge.
+     * @param flow The flow value to set.
+     */
     void setFlow(double flow);
+
+    /**
+     * @brief Sets the match domain for this edge.
+     * @param matchDomain The domain value representing the quality of the reviewer-submission match.
+     */
     void setMatchDomain(int matchDomain);
+
 protected:
-    Vertex<T> * dest; // destination vertex
-    double weight; // edge weight, can also be used for capacity
+    Vertex<T> * dest;          ///< Destination vertex.
+    double weight;             ///< Edge weight or capacity.
 
-    // auxiliary fields
-    bool selected = false;
+    bool selected = false;     ///< Whether the edge is selected.
 
-    // used for bidirectional edges
-    Vertex<T> *orig;
-    Edge<T> *reverse = nullptr;
+    Vertex<T> *orig;           ///< Origin vertex.
+    Edge<T> *reverse = nullptr; ///< Reverse edge, used for bidirectional edges.
 
-    double flow; // for flow-related problems
+    double flow;               ///< Current flow through this edge.
 
-    int matchDomain; // domain of match (Submission -> Reviewer)
+    int matchDomain;           ///< Domain quality of the reviewer-submission match.
 };
 
 /********************** Graph  ****************************/
 
+/**
+ * @brief Represents a directed weighted graph using an adjacency list.
+ * @tparam T The type of the information stored in each vertex.
+ */
 template <class T>
 class Graph {
 public:
+    /**
+     * @brief Destructor. Frees all allocated vertex and edge memory.
+     */
     ~Graph();
-    /*
-    * Auxiliary function to find a vertex with a given the content.
-    */
+
+    /**
+     * @brief Finds a vertex with the given content.
+     * @param in The content to search for.
+     * @return Pointer to the vertex if found, nullptr otherwise.
+     */
     Vertex<T> *findVertex(const T &in) const;
-    /*
-     *  Adds a vertex with a given content or info (in) to a graph (this).
-     *  Returns true if successful, and false if a vertex with that content already exists.
+
+    /**
+     * @brief Adds a vertex with the given content to the graph.
+     * @param in The content for the new vertex.
+     * @return True if successful, false if a vertex with that content already exists.
      */
     bool addVertex(const T &in);
+
+    /**
+     * @brief Removes the vertex with the given content and all its edges.
+     * @param in The content of the vertex to remove.
+     * @return True if successful, false if the vertex does not exist.
+     */
     bool removeVertex(const T &in);
 
-    /*
-     * Adds an edge to a graph (this), given the contents of the source and
-     * destination vertices and the edge weight (w).
-     * Returns true if successful, and false if the source or destination vertex does not exist.
+    /**
+     * @brief Adds a directed edge between two vertices.
+     * @param sourc The content of the source vertex.
+     * @param dest The content of the destination vertex.
+     * @param w The weight (capacity) of the edge.
+     * @return True if successful, false if either vertex does not exist.
      */
     bool addEdge(const T &sourc, const T &dest, double w);
+
+    /**
+     * @brief Adds a directed edge between two vertices with a match domain.
+     * @param sourc The content of the source vertex.
+     * @param dest The content of the destination vertex.
+     * @param w The weight (capacity) of the edge.
+     * @param matchDomain The domain quality of the reviewer-submission match.
+     * @return True if successful, false if either vertex does not exist.
+     */
     bool addEdge(const T &sourc, const T &dest, double w, int matchDomain);
+
+    /**
+     * @brief Removes a directed edge between two vertices.
+     * @param source The content of the source vertex.
+     * @param dest The content of the destination vertex.
+     * @return True if successful, false if the edge does not exist.
+     */
     bool removeEdge(const T &source, const T &dest);
+
+    /**
+     * @brief Adds a bidirectional edge between two vertices.
+     * @param sourc The content of the first vertex.
+     * @param dest The content of the second vertex.
+     * @param w The weight of the edges.
+     * @return True if successful, false if either vertex does not exist.
+     */
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
 
+    /** @brief Gets the number of vertices in the graph. @return The vertex count. */
     int getNumVertex() const;
+
+    /**
+     * @brief Removes all vertices and edges from the graph, freeing all memory.
+     */
     void clear();
 
+    /** @brief Gets all vertices in the graph. @return Vector of vertex pointers. */
     std::vector<Vertex<T> *> getVertexSet() const;
 
-
 protected:
-    std::vector<Vertex<T> *> vertexSet;    // vertex set
+    std::vector<Vertex<T> *> vertexSet;   ///< The set of all vertices in the graph.
 
-    double ** distMatrix = nullptr;   // dist matrix for Floyd-Warshall
-    int **pathMatrix = nullptr;   // path matrix for Floyd-Warshall
+    double ** distMatrix = nullptr;        ///< Distance matrix for Floyd-Warshall algorithm.
+    int **pathMatrix = nullptr;            ///< Path matrix for Floyd-Warshall algorithm.
 
-    /*
-     * Finds the index of the vertex with a given content.
+    /**
+     * @brief Finds the index of a vertex with the given content.
+     * @param in The content to search for.
+     * @return The index of the vertex, or -1 if not found.
      */
     int findVertexIdx(const T &in) const;
-    /**
-    * Auxiliary function to set the "path" field to make a spanning tree.
-    */
-
 };
 
+/**
+ * @brief Deletes a 2D integer matrix and frees memory.
+ * @param m The matrix to delete.
+ * @param n The number of rows.
+ */
 void deleteMatrix(int **m, int n);
+
+/**
+ * @brief Deletes a 2D double matrix and frees memory.
+ * @param m The matrix to delete.
+ * @param n The number of rows.
+ */
 void deleteMatrix(double **m, int n);
 
 
@@ -161,10 +355,7 @@ void deleteMatrix(double **m, int n);
 
 template <class T>
 Vertex<T>::Vertex(T in): info(in) {}
-/*
- * Auxiliary function to add an outgoing edge to a vertex (this),
- * with a given destination vertex (d) and edge weight (w).
- */
+
 template <class T>
 Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w) {
     auto newEdge = new Edge<T>(this, d, w);
@@ -173,11 +364,6 @@ Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w) {
     return newEdge;
 }
 
-/*
- * Auxiliary function to remove an outgoing edge (with a given destination (d))
- * from a vertex (this).
- * Returns true if successful, and false if such edge does not exist.
- */
 template <class T>
 bool Vertex<T>::removeEdge(T in) {
     bool removedEdge = false;
@@ -188,7 +374,7 @@ bool Vertex<T>::removeEdge(T in) {
         if (dest->getInfo() == in) {
             it = adj.erase(it);
             deleteEdge(edge);
-            removedEdge = true; // allows for multiple edges to connect the same pair of vertices (multigraph)
+            removedEdge = true;
         }
         else {
             it++;
@@ -197,9 +383,6 @@ bool Vertex<T>::removeEdge(T in) {
     return removedEdge;
 }
 
-/*
- * Auxiliary function to remove an outgoing edge of a vertex.
- */
 template <class T>
 void Vertex<T>::removeOutgoingEdges() {
     auto it = adj.begin();
@@ -308,7 +491,6 @@ void Vertex<T>::setPath(Edge<T> *path) {
 template <class T>
 void Vertex<T>::deleteEdge(Edge<T> *edge) {
     Vertex<T> *dest = edge->getDest();
-    // Remove the corresponding edge from the incoming list
     auto it = dest->incoming.begin();
     while (it != dest->incoming.end()) {
         if ((*it)->getOrig()->getInfo() == info) {
@@ -371,7 +553,6 @@ void Edge<T>::setFlow(double flow) {
     this->flow = flow;
 }
 
-// ADD THIS METHOD
 template <class T>
 void Edge<T>::setMatchDomain(int matchDomain) {
     this->matchDomain = matchDomain;
@@ -394,9 +575,6 @@ std::vector<Vertex<T> *> Graph<T>::getVertexSet() const {
     return vertexSet;
 }
 
-/*
- * Auxiliary function to find a vertex with a given content.
- */
 template <class T>
 Vertex<T> * Graph<T>::findVertex(const T &in) const {
     for (auto v : vertexSet)
@@ -405,9 +583,6 @@ Vertex<T> * Graph<T>::findVertex(const T &in) const {
     return nullptr;
 }
 
-/*
- * Finds the index of the vertex with a given content.
- */
 template <class T>
 int Graph<T>::findVertexIdx(const T &in) const {
     for (unsigned i = 0; i < vertexSet.size(); i++)
@@ -415,10 +590,7 @@ int Graph<T>::findVertexIdx(const T &in) const {
             return i;
     return -1;
 }
-/*
- *  Adds a vertex with a given content or info (in) to a graph (this).
- *  Returns true if successful, and false if a vertex with that content already exists.
- */
+
 template <class T>
 bool Graph<T>::addVertex(const T &in) {
     if (findVertex(in) != nullptr)
@@ -427,11 +599,6 @@ bool Graph<T>::addVertex(const T &in) {
     return true;
 }
 
-/*
- *  Removes a vertex with a given content (in) from a graph (this), and
- *  all outgoing and incoming edges.
- *  Returns true if successful, and false if such vertex does not exist.
- */
 template <class T>
 bool Graph<T>::removeVertex(const T &in) {
     for (auto it = vertexSet.begin(); it != vertexSet.end(); it++) {
@@ -449,11 +616,6 @@ bool Graph<T>::removeVertex(const T &in) {
     return false;
 }
 
-/*
- * Adds an edge to a graph (this), given the contents of the source and
- * destination vertices and the edge weight (w).
- * Returns true if successful, and false if the source or destination vertex does not exist.
- */
 template <class T>
 bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
     auto v1 = findVertex(sourc);
@@ -475,11 +637,6 @@ bool Graph<T>::addEdge(const T &sourc, const T &dest, double w, int matchDomain)
     return true;
 }
 
-/*
- * Removes an edge from a graph (this).
- * The edge is identified by the source (sourc) and destination (dest) contents.
- * Returns true if successful, and false if such edge does not exist.
- */
 template <class T>
 bool Graph<T>::removeEdge(const T &sourc, const T &dest) {
     Vertex<T> * srcVertex = findVertex(sourc);

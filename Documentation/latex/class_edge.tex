@@ -1,0 +1,508 @@
+\doxysection{Edge\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_edge}{}\label{class_edge}\index{Edge$<$ T $>$@{Edge$<$ T $>$}}
+
+
+Represents a directed edge between two vertices in the graph.  
+
+
+
+
+{\ttfamily \+\#include $<$Graph.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_edge_ab976213419283ed754f42f57b195a288}{Edge}} (\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}\doxymbox{\hyperlink{class_edge_a4510c31e0479f9d25f6e35d086887192}{orig}}, \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}\doxymbox{\hyperlink{class_edge_ae4d65678b91bd9d814af4720ad87cd0c}{dest}}, double w)
+\begin{DoxyCompactList}\small\item\em Constructs an \doxylink{class_edge}{Edge} between two vertices with a given weight. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{get\+Dest}} () const
+\begin{DoxyCompactList}\small\item\em Gets the destination vertex. \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{class_edge_a3df378e283d6c8be5be4170ac8d7f4e8}{get\+Weight}} () const
+\begin{DoxyCompactList}\small\item\em Gets the weight (capacity) of the edge. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_edge_a2d36af60fa3dea16824bec12e5f68c58}{is\+Selected}} () const
+\begin{DoxyCompactList}\small\item\em Checks if the edge is selected. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge_a40fc1470c5339203defca19b67c2535b}{get\+Orig}} () const
+\begin{DoxyCompactList}\small\item\em Gets the origin vertex. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge_af0a900f3006e47b9f363df7429298eeb}{get\+Reverse}} () const
+\begin{DoxyCompactList}\small\item\em Gets the reverse edge (for bidirectional edges). \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{get\+Flow}} () const
+\begin{DoxyCompactList}\small\item\em Gets the current flow through this edge. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_edge_af71d661925aeadcbb6889bf911bf4e89}{get\+Match\+Domain}} () const
+\begin{DoxyCompactList}\small\item\em Gets the domain of the match represented by this edge. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_edge_a87c8402c5edd6729a2c934e2a0cce6fe}{set\+Selected}} (bool \doxymbox{\hyperlink{class_edge_a5242549271b59544ad1189fb532b5bbe}{selected}})
+\begin{DoxyCompactList}\small\item\em Sets whether this edge is selected. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_edge_afe8f8429025756c63f38e8c6fde7382c}{set\+Reverse}} (\doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$ \texorpdfstring{$\ast$}{*}\doxymbox{\hyperlink{class_edge_a6c1e5191f85afbd20cf6198815c9b079}{reverse}})
+\begin{DoxyCompactList}\small\item\em Sets the reverse edge for bidirectional edges. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_edge_a1819116e2c156733a14bbd94cc27908e}{set\+Flow}} (double \doxymbox{\hyperlink{class_edge_a30808601fa37f509147eabf9cc5f9ed6}{flow}})
+\begin{DoxyCompactList}\small\item\em Sets the flow through this edge. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_edge_a8bd52e42aa5e777b99120439a6f34052}{set\+Match\+Domain}} (int \doxymbox{\hyperlink{class_edge_a3eb1da015aca0596f2405955f37f93e4}{match\+Domain}})
+\begin{DoxyCompactList}\small\item\em Sets the match domain for this edge. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge_ae4d65678b91bd9d814af4720ad87cd0c}{dest}}
+\begin{DoxyCompactList}\small\item\em Destination vertex. \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{class_edge_af188b57b604f0d65e2da48733bd76426}{weight}}
+\begin{DoxyCompactList}\small\item\em \doxylink{class_edge}{Edge} weight or capacity. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_edge_a5242549271b59544ad1189fb532b5bbe}{selected}} = false
+\begin{DoxyCompactList}\small\item\em Whether the edge is selected. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge_a4510c31e0479f9d25f6e35d086887192}{orig}}
+\begin{DoxyCompactList}\small\item\em Origin vertex. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge_a6c1e5191f85afbd20cf6198815c9b079}{reverse}} = nullptr
+\begin{DoxyCompactList}\small\item\em Reverse edge, used for bidirectional edges. \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{class_edge_a30808601fa37f509147eabf9cc5f9ed6}{flow}}
+\begin{DoxyCompactList}\small\item\em Current flow through this edge. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_edge_a3eb1da015aca0596f2405955f37f93e4}{match\+Domain}}
+\begin{DoxyCompactList}\small\item\em Domain quality of the reviewer-\/submission match. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$class T$>$\newline
+class Edge$<$ T $>$}
+Represents a directed edge between two vertices in the graph. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & The type of the information stored in the connected vertices. \\
+\hline
+\end{DoxyTemplParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00174}{174}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+
+\label{doc-constructors}
+\Hypertarget{class_edge_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_edge_ab976213419283ed754f42f57b195a288}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!Edge@{Edge}}
+\index{Edge@{Edge}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{Edge()}{Edge()}}
+{\footnotesize\ttfamily \label{class_edge_ab976213419283ed754f42f57b195a288} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+\+Edge (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{orig}{, }\item[{\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{double}]{w}{}\end{DoxyParamCaption})}
+
+
+
+Constructs an \doxylink{class_edge}{Edge} between two vertices with a given weight. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{class_edge_a4510c31e0479f9d25f6e35d086887192}{orig}} & Pointer to the origin vertex. \\
+\hline
+{\em \doxylink{class_edge_ae4d65678b91bd9d814af4720ad87cd0c}{dest}} & Pointer to the destination vertex. \\
+\hline
+{\em w} & The weight (capacity) of the edge. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00509}{509}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00509\ :\ \doxymbox{\hyperlink{class_edge_a4510c31e0479f9d25f6e35d086887192}{orig}}(\doxymbox{\hyperlink{class_edge_a4510c31e0479f9d25f6e35d086887192}{orig}}),\ \doxymbox{\hyperlink{class_edge_ae4d65678b91bd9d814af4720ad87cd0c}{dest}}(\doxymbox{\hyperlink{class_edge_ae4d65678b91bd9d814af4720ad87cd0c}{dest}}),\ \doxymbox{\hyperlink{class_edge_af188b57b604f0d65e2da48733bd76426}{weight}}(\doxymbox{\hyperlink{class_edge}{w}})\ \{\}}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{class_edge_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_edge_a9a2de066dff8513dd788d553fc1d0c81}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getDest@{getDest}}
+\index{getDest@{getDest}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getDest()}{getDest()}}
+{\footnotesize\ttfamily \label{class_edge_a9a2de066dff8513dd788d553fc1d0c81} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+get\+Dest (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the destination vertex. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the destination vertex. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00512}{512}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00513\ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\doxymbox{\hyperlink{class_edge_ae4d65678b91bd9d814af4720ad87cd0c}{dest}};}
+\DoxyCodeLine{00514\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getFlow@{getFlow}}
+\index{getFlow@{getFlow}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getFlow()}{getFlow()}}
+{\footnotesize\ttfamily \label{class_edge_a75458cfc838ca5aee5c34cb9f03b5647} 
+template$<$class T$>$ \\
+double \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+get\+Flow (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the current flow through this edge. 
+
+\begin{DoxyReturn}{Returns}
+The flow value. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00537}{537}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00538\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_edge_a30808601fa37f509147eabf9cc5f9ed6}{flow}};}
+\DoxyCodeLine{00539\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_af71d661925aeadcbb6889bf911bf4e89}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getMatchDomain@{getMatchDomain}}
+\index{getMatchDomain@{getMatchDomain}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getMatchDomain()}{getMatchDomain()}}
+{\footnotesize\ttfamily \label{class_edge_af71d661925aeadcbb6889bf911bf4e89} 
+template$<$class T$>$ \\
+int \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+get\+Match\+Domain (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the domain of the match represented by this edge. 
+
+\begin{DoxyReturn}{Returns}
+The match domain value. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00681}{681}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00681\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00682\ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\doxymbox{\hyperlink{class_edge_a3eb1da015aca0596f2405955f37f93e4}{matchDomain}};}
+\DoxyCodeLine{00683\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_a40fc1470c5339203defca19b67c2535b}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getOrig@{getOrig}}
+\index{getOrig@{getOrig}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getOrig()}{getOrig()}}
+{\footnotesize\ttfamily \label{class_edge_a40fc1470c5339203defca19b67c2535b} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+get\+Orig (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the origin vertex. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the origin vertex. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00522}{522}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00523\ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\doxymbox{\hyperlink{class_edge_a4510c31e0479f9d25f6e35d086887192}{orig}};}
+\DoxyCodeLine{00524\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_af0a900f3006e47b9f363df7429298eeb}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getReverse@{getReverse}}
+\index{getReverse@{getReverse}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getReverse()}{getReverse()}}
+{\footnotesize\ttfamily \label{class_edge_af0a900f3006e47b9f363df7429298eeb} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+get\+Reverse (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the reverse edge (for bidirectional edges). 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the reverse edge. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00527}{527}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00527\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00528\ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\doxymbox{\hyperlink{class_edge_a6c1e5191f85afbd20cf6198815c9b079}{reverse}};}
+\DoxyCodeLine{00529\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_a3df378e283d6c8be5be4170ac8d7f4e8}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!getWeight@{getWeight}}
+\index{getWeight@{getWeight}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getWeight()}{getWeight()}}
+{\footnotesize\ttfamily \label{class_edge_a3df378e283d6c8be5be4170ac8d7f4e8} 
+template$<$class T$>$ \\
+double \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+get\+Weight (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the weight (capacity) of the edge. 
+
+\begin{DoxyReturn}{Returns}
+The edge weight. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00517}{517}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00518\ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\doxymbox{\hyperlink{class_edge_af188b57b604f0d65e2da48733bd76426}{weight}};}
+\DoxyCodeLine{00519\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_a2d36af60fa3dea16824bec12e5f68c58}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!isSelected@{isSelected}}
+\index{isSelected@{isSelected}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{isSelected()}{isSelected()}}
+{\footnotesize\ttfamily \label{class_edge_a2d36af60fa3dea16824bec12e5f68c58} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+is\+Selected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Checks if the edge is selected. 
+
+\begin{DoxyReturn}{Returns}
+True if selected. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00532}{532}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00532\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00533\ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\doxymbox{\hyperlink{class_edge_a5242549271b59544ad1189fb532b5bbe}{selected}};}
+\DoxyCodeLine{00534\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_a1819116e2c156733a14bbd94cc27908e}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!setFlow@{setFlow}}
+\index{setFlow@{setFlow}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setFlow()}{setFlow()}}
+{\footnotesize\ttfamily \label{class_edge_a1819116e2c156733a14bbd94cc27908e} 
+template$<$class T$>$ \\
+void \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+set\+Flow (\begin{DoxyParamCaption}\item[{double}]{flow}{}\end{DoxyParamCaption})}
+
+
+
+Sets the flow through this edge. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{class_edge_a30808601fa37f509147eabf9cc5f9ed6}{flow}} & The flow value to set. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00552}{552}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00552\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00553\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_edge_a30808601fa37f509147eabf9cc5f9ed6}{flow}}\ =\ \doxymbox{\hyperlink{class_edge_a30808601fa37f509147eabf9cc5f9ed6}{flow}};}
+\DoxyCodeLine{00554\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_a8bd52e42aa5e777b99120439a6f34052}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!setMatchDomain@{setMatchDomain}}
+\index{setMatchDomain@{setMatchDomain}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setMatchDomain()}{setMatchDomain()}}
+{\footnotesize\ttfamily \label{class_edge_a8bd52e42aa5e777b99120439a6f34052} 
+template$<$class T$>$ \\
+void \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+set\+Match\+Domain (\begin{DoxyParamCaption}\item[{int}]{match\+Domain}{}\end{DoxyParamCaption})}
+
+
+
+Sets the match domain for this edge. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{class_edge_a3eb1da015aca0596f2405955f37f93e4}{match\+Domain}} & The domain value representing the quality of the reviewer-\/submission match. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00557}{557}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00558\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_edge_a3eb1da015aca0596f2405955f37f93e4}{matchDomain}}\ =\ \doxymbox{\hyperlink{class_edge_a3eb1da015aca0596f2405955f37f93e4}{matchDomain}};}
+\DoxyCodeLine{00559\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_afe8f8429025756c63f38e8c6fde7382c}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!setReverse@{setReverse}}
+\index{setReverse@{setReverse}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setReverse()}{setReverse()}}
+{\footnotesize\ttfamily \label{class_edge_afe8f8429025756c63f38e8c6fde7382c} 
+template$<$class T$>$ \\
+void \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+set\+Reverse (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$ \texorpdfstring{$\ast$}{*}}]{reverse}{}\end{DoxyParamCaption})}
+
+
+
+Sets the reverse edge for bidirectional edges. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{class_edge_a6c1e5191f85afbd20cf6198815c9b079}{reverse}} & Pointer to the reverse edge. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00547}{547}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00547\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00548\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_edge_a6c1e5191f85afbd20cf6198815c9b079}{reverse}}\ =\ \doxymbox{\hyperlink{class_edge_a6c1e5191f85afbd20cf6198815c9b079}{reverse}};}
+\DoxyCodeLine{00549\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_edge_a87c8402c5edd6729a2c934e2a0cce6fe}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!setSelected@{setSelected}}
+\index{setSelected@{setSelected}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{setSelected()}{setSelected()}}
+{\footnotesize\ttfamily \label{class_edge_a87c8402c5edd6729a2c934e2a0cce6fe} 
+template$<$class T$>$ \\
+void \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+set\+Selected (\begin{DoxyParamCaption}\item[{bool}]{selected}{}\end{DoxyParamCaption})}
+
+
+
+Sets whether this edge is selected. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \doxylink{class_edge_a5242549271b59544ad1189fb532b5bbe}{selected}} & The selection state to set. \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00542}{542}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00543\ \ \ \ \ this-\/>\doxymbox{\hyperlink{class_edge_a5242549271b59544ad1189fb532b5bbe}{selected}}\ =\ \doxymbox{\hyperlink{class_edge_a5242549271b59544ad1189fb532b5bbe}{selected}};}
+\DoxyCodeLine{00544\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_edge_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_edge_ae4d65678b91bd9d814af4720ad87cd0c}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!dest@{dest}}
+\index{dest@{dest}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{dest}{dest}}
+{\footnotesize\ttfamily \label{class_edge_ae4d65678b91bd9d814af4720ad87cd0c} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$T$>$\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+dest\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Destination vertex. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00230}{230}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+\Hypertarget{class_edge_a30808601fa37f509147eabf9cc5f9ed6}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!flow@{flow}}
+\index{flow@{flow}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{flow}{flow}}
+{\footnotesize\ttfamily \label{class_edge_a30808601fa37f509147eabf9cc5f9ed6} 
+template$<$class T$>$ \\
+double \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+flow\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Current flow through this edge. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00238}{238}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+\Hypertarget{class_edge_a3eb1da015aca0596f2405955f37f93e4}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!matchDomain@{matchDomain}}
+\index{matchDomain@{matchDomain}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{matchDomain}{matchDomain}}
+{\footnotesize\ttfamily \label{class_edge_a3eb1da015aca0596f2405955f37f93e4} 
+template$<$class T$>$ \\
+int \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+match\+Domain\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Domain quality of the reviewer-\/submission match. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00240}{240}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+\Hypertarget{class_edge_a4510c31e0479f9d25f6e35d086887192}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!orig@{orig}}
+\index{orig@{orig}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{orig}{orig}}
+{\footnotesize\ttfamily \label{class_edge_a4510c31e0479f9d25f6e35d086887192} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$T$>$\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+orig\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Origin vertex. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00235}{235}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+\Hypertarget{class_edge_a6c1e5191f85afbd20cf6198815c9b079}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!reverse@{reverse}}
+\index{reverse@{reverse}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{reverse}{reverse}}
+{\footnotesize\ttfamily \label{class_edge_a6c1e5191f85afbd20cf6198815c9b079} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_edge}{Edge}}$<$T$>$\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+reverse = nullptr\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Reverse edge, used for bidirectional edges. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00236}{236}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+\Hypertarget{class_edge_a5242549271b59544ad1189fb532b5bbe}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!selected@{selected}}
+\index{selected@{selected}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{selected}{selected}}
+{\footnotesize\ttfamily \label{class_edge_a5242549271b59544ad1189fb532b5bbe} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+selected = false\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Whether the edge is selected. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00233}{233}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+\Hypertarget{class_edge_af188b57b604f0d65e2da48733bd76426}\index{Edge$<$ T $>$@{Edge$<$ T $>$}!weight@{weight}}
+\index{weight@{weight}!Edge$<$ T $>$@{Edge$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{weight}{weight}}
+{\footnotesize\ttfamily \label{class_edge_af188b57b604f0d65e2da48733bd76426} 
+template$<$class T$>$ \\
+double \doxymbox{\hyperlink{class_edge}{Edge}}$<$ T $>$::\+weight\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+\doxylink{class_edge}{Edge} weight or capacity. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00231}{231}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Code/\+data\+\_\+structures/\+\doxymbox{\hyperlink{_graph_8h}{Graph.\+h}}\end{DoxyCompactItemize}

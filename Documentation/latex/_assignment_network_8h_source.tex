@@ -2,80 +2,81 @@
 \hypertarget{_assignment_network_8h_source}{}\label{_assignment_network_8h_source}\index{Code/include/AssignmentNetwork.h@{Code/include/AssignmentNetwork.h}}
 \doxymbox{\hyperlink{_assignment_network_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DA2026\_PRJ1\_T07\_G01\_ASSIGNMENTNETWORK\_H}}
-\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DA2026\_PRJ1\_T07\_G01\_ASSIGNMENTNETWORK\_H}}
-\DoxyCodeLine{00003\ }
-\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}../data\_structures/Graph.h"{}}}
-\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_edmonds_karp_8h}{../include/EdmondsKarp.h}}"{}}}
-\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_data_types_8h}{DataTypes.h}}"{}}}
-\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}map"{}}}
-\DoxyCodeLine{00008\ }
-\DoxyCodeLine{00009\ \textcolor{keyword}{using\ namespace\ }std;}
-\DoxyCodeLine{00010\ }
-\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_assignment_network}{AssignmentNetwork}}\ \{}
-\DoxyCodeLine{00017\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00018\ \ \ \ \ Graph<int>\ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}};}
-\DoxyCodeLine{00019\ }
-\DoxyCodeLine{00020\ \ \ \ \ map<int,\ int>\ \doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}};}
-\DoxyCodeLine{00021\ \ \ \ \ map<int,\ int>\ \doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}};}
-\DoxyCodeLine{00022\ \ \ \ \ map<int,\ int>\ \doxymbox{\hyperlink{class_assignment_network_a13693f7696f6244570f93685801cb877}{idxToSub}};}
-\DoxyCodeLine{00023\ \ \ \ \ map<int,\ int>\ \doxymbox{\hyperlink{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}{idxToRev}};}
-\DoxyCodeLine{00024\ }
-\DoxyCodeLine{00025\ \ \ \ \ vector<Submission>\ \doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}};}
-\DoxyCodeLine{00026\ \ \ \ \ vector<Reviewer>\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}};}
-\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{minReviewsPerSubmission}},\ \doxymbox{\hyperlink{class_assignment_network_a171fd24ea1a97250e800115cf246c6c3}{maxReviewsPerReviwer}};}
-\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primaryReviewerExpertise}},\ \doxymbox{\hyperlink{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59}{secondaryReviewerExpertise}};}
-\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primarySubmissionDomain}},\ \doxymbox{\hyperlink{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}{secondarySubmissionDomain}};}
-\DoxyCodeLine{00030\ }
-\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{riskAnalysis}};}
-\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}};}
-\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{string}\ \doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{outputFile}};}
-\DoxyCodeLine{00034\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_assignment_network_a2b33ee10e86e797d69a3fd0ffe3df584}{loadData}}(\textcolor{keyword}{const}\ vector<Submission>\&\ sub,}
-\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Reviewer>\&\ rev,}
-\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ minRev,}
-\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ maxRev,}
-\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ primRevExp,}
-\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ secRevExp,}
-\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ primSubDom,}
-\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ secSubDom,}
-\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}},}
-\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ risk,}
-\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{outputFile}}}
-\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );}
-\DoxyCodeLine{00062\ }
-\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
-\DoxyCodeLine{00069\ }
-\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solveMaxFlow}}();}
-\DoxyCodeLine{00076\ }
-\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_assignment_network_a0502430a62336e6bd1f1b148b8dcfbb2}{runRiskAnalysis}}(\textcolor{keywordtype}{int}\ k);}
-\DoxyCodeLine{00084\ }
-\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
-\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_assignment_network_a196421702c937944713d59205c9d2c94}{createResults}}(\textcolor{keywordtype}{int}\ totalFlow);}
-\DoxyCodeLine{00092\ }
-\DoxyCodeLine{00094\ \ \ \ \ vector<Submission>\ \doxymbox{\hyperlink{class_assignment_network_aee459b6a6b9320f720f2712c397e830d}{getSubmissions}}();}
-\DoxyCodeLine{00095\ }
-\DoxyCodeLine{00097\ \ \ \ \ vector<Reviewer>\ \doxymbox{\hyperlink{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8}{getReviewers}}();}
-\DoxyCodeLine{00098\ }
-\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a6436486083242a9aec97f1ff31f47c12}{getMinReviewsPerSubmission}}();}
-\DoxyCodeLine{00101\ }
-\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a6fc1f5cc915891ab9a2702cf659d0db9}{getMaxReviewsPerReviewer}}();}
-\DoxyCodeLine{00104\ }
-\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a0eae69ad42707e5ed0a63caa918d45a8}{getPrimaryReviewerExpertise}}();}
-\DoxyCodeLine{00107\ }
-\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_adbf5dfd1668b4843c6e502083cb9ed4a}{getSecondaryReviewerExpertise}}();}
-\DoxyCodeLine{00110\ }
-\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_af293a94cb5e370f3fb713aae35212124}{getPrimarySubmissionDomain}}();}
-\DoxyCodeLine{00113\ }
-\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a9d2e420d61262c5427774fd46f7f090c}{getSecondarySubmissionDomain}}();}
-\DoxyCodeLine{00116\ }
-\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a3cfcb1cd7ec231eb904c543adea0e4dd}{getRiskAnalysis}}();}
-\DoxyCodeLine{00119\ }
-\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a3fcd8cb4db5eaadf46fba6f0654bd020}{getAssignmentMode}}();}
-\DoxyCodeLine{00122\ }
-\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{string}\ \doxymbox{\hyperlink{class_assignment_network_aa31df3323d3d75498b7dd4b17af5d54f}{getOutputFileName}}();}
-\DoxyCodeLine{00125\ \};}
-\DoxyCodeLine{00126\ }
-\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//DA2026\_PRJ1\_T07\_G01\_ASSIGNMENTNETWORK\_H}}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ DA2026\_PRJ1\_T07\_G01\_ASSIGNMENTNETWORK\_H}}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ DA2026\_PRJ1\_T07\_G01\_ASSIGNMENTNETWORK\_H}}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_graph_8h}{../data\_structures/Graph.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_edmonds_karp_8h}{../include/EdmondsKarp.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_data_types_8h}{DataTypes.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}map"{}}}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00009}00009\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00016}\doxymbox{\hyperlink{class_assignment_network}{00016}}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_assignment_network}{AssignmentNetwork}}\ \{}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00017}00017\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00018}\doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{00018}}\ \ \ \ \ \doxymbox{\hyperlink{class_graph}{Graph<int>}}\ \doxymbox{\hyperlink{class_assignment_network_a921e2afb96e730717f00b984ad44a5ac}{network}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00020}\doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{00020}}\ \ \ \ \ map<int,\ int>\ \doxymbox{\hyperlink{class_assignment_network_a13dedf9888314207f76f55925c170e37}{subToIdx}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00021}\doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{00021}}\ \ \ \ \ map<int,\ int>\ \doxymbox{\hyperlink{class_assignment_network_a85f15578921d2c9ba76815062bc04f7e}{revToIdx}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00022}\doxymbox{\hyperlink{class_assignment_network_a13693f7696f6244570f93685801cb877}{00022}}\ \ \ \ \ map<int,\ int>\ \doxymbox{\hyperlink{class_assignment_network_a13693f7696f6244570f93685801cb877}{idxToSub}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00023}\doxymbox{\hyperlink{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}{00023}}\ \ \ \ \ map<int,\ int>\ \doxymbox{\hyperlink{class_assignment_network_a85cda2651f2347076c3efb5e1ea185d2}{idxToRev}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00025}\doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{00025}}\ \ \ \ \ vector<Submission>\ \doxymbox{\hyperlink{class_assignment_network_af898ca3e2b7f144eea1ba1e148247078}{submissions}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00026}\doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{00026}}\ \ \ \ \ vector<Reviewer>\ \doxymbox{\hyperlink{class_assignment_network_ac1852d65cea1febe0edc459595acda43}{reviewers}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00027}\doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{00027}}\ \ \ \ \ vector<int>\ \doxymbox{\hyperlink{class_assignment_network_a72bbacc14e8b31e7f881b65a765b1d84}{failedIds}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00028}\doxymbox{\hyperlink{class_assignment_network_a47c3ab79b899c5bc2f6bf4a7e22e6bed}{00028}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a959a399f90639339d5afde8d45e4eb41}{minReviewsPerSubmission}},\ \doxymbox{\hyperlink{class_assignment_network_a47c3ab79b899c5bc2f6bf4a7e22e6bed}{maxReviewsPerReviewer}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00029}\doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{00029}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a4e4584cdd4f59006e33e2a4999f0d4fc}{primaryReviewerExpertise}},\ \doxymbox{\hyperlink{class_assignment_network_a5bf1175d1a5a51d60f4a5f6023f96a59}{secondaryReviewerExpertise}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00030}\doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{00030}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a4b614dc48d14e21047819b5fcf7a20e0}{primarySubmissionDomain}},\ \doxymbox{\hyperlink{class_assignment_network_aed000736488401f7dd44f5250c0f2a4b}{secondarySubmissionDomain}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00032}\doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{00032}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a38e9cfbe1e3cf62a1bfcde89931657ff}{riskAnalysis}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00033}\doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{00033}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00034}\doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{00034}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{outputFile}};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00035}00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00051}00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_assignment_network_a2b33ee10e86e797d69a3fd0ffe3df584}{loadData}}(\textcolor{keyword}{const}\ vector<Submission>\&\ sub,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Reviewer>\&\ rev,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00053}00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ minRev,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ maxRev,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ primRevExp,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ secRevExp,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ primSubDom,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ secSubDom,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_ab0939e2918c05ed1dae65e3469a601f7}{assignmentMode}},}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ risk,}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ \doxymbox{\hyperlink{class_assignment_network_aa88e76cd847719bff9ca3988f2583fcb}{outputFile}}}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00069}00069\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00076}00076\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solveMaxFlow}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00084}00084\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_assignment_network_a0502430a62336e6bd1f1b148b8dcfbb2}{runRiskAnalysis}}(\textcolor{keywordtype}{int}\ k);}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00091}00091\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00092}00092\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_assignment_network_a196421702c937944713d59205c9d2c94}{createResults}}(\textcolor{keywordtype}{int}\ totalFlow);}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00095}00095\ \ \ \ \ vector<Submission>\ \doxymbox{\hyperlink{class_assignment_network_aee459b6a6b9320f720f2712c397e830d}{getSubmissions}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00098}00098\ \ \ \ \ vector<Reviewer>\ \doxymbox{\hyperlink{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8}{getReviewers}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00101}00101\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a6436486083242a9aec97f1ff31f47c12}{getMinReviewsPerSubmission}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00104}00104\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a6fc1f5cc915891ab9a2702cf659d0db9}{getMaxReviewsPerReviewer}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00107}00107\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a0eae69ad42707e5ed0a63caa918d45a8}{getPrimaryReviewerExpertise}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00110}00110\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_adbf5dfd1668b4843c6e502083cb9ed4a}{getSecondaryReviewerExpertise}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00113}00113\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_af293a94cb5e370f3fb713aae35212124}{getPrimarySubmissionDomain}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00116}00116\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a9d2e420d61262c5427774fd46f7f090c}{getSecondarySubmissionDomain}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00119}00119\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a3cfcb1cd7ec231eb904c543adea0e4dd}{getRiskAnalysis}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00122}00122\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_assignment_network_a3fcd8cb4db5eaadf46fba6f0654bd020}{getAssignmentMode}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00123}00123\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00125}00125\ \ \ \ \ \textcolor{keywordtype}{string}\ \doxymbox{\hyperlink{class_assignment_network_aa31df3323d3d75498b7dd4b17af5d54f}{getOutputFileName}}();}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00126}00126\ \};}
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{_assignment_network_8h_source_l00128}00128\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//DA2026\_PRJ1\_T07\_G01\_ASSIGNMENTNETWORK\_H}}
 
 \end{DoxyCode}

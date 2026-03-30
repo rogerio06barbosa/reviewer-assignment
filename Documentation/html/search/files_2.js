@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['edmondskarp_2eh_0',['EdmondsKarp.h',['../_edmonds_karp_8h.html',1,'']]]
+  ['datatypes_2eh_0',['DataTypes.h',['../_data_types_8h.html',1,'']]]
 ];

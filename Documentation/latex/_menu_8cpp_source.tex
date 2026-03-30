@@ -1,0 +1,141 @@
+\doxysection{Menu.\+cpp}
+\hypertarget{_menu_8cpp_source}{}\label{_menu_8cpp_source}\index{Code/src/Menu.cpp@{Code/src/Menu.cpp}}
+\doxymbox{\hyperlink{_menu_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_menu_8h}{../include/Menu.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <iomanip>}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00006}\doxymbox{\hyperlink{_menu_8cpp_ae5d6d1d40373a5b09a41d282231617f0}{00006}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_menu_8cpp_ae5d6d1d40373a5b09a41d282231617f0}{runAssignmentNetwork}}(\doxymbox{\hyperlink{class_assignment_network}{AssignmentNetwork}}\ \&an)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00007}00007\ \ \ \ \ an.\doxymbox{\hyperlink{class_assignment_network_a126339a730be3a0ff7b517ec590fdbbc}{buildNetwork}}();}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00008}00008\ \ \ \ \ \textcolor{keywordtype}{int}\ totalFlow\ =\ an.\doxymbox{\hyperlink{class_assignment_network_a24517b34089ec46baa0028b1f0decbb2}{solveMaxFlow}}();}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00009}00009\ \ \ \ \ an.\doxymbox{\hyperlink{class_assignment_network_a196421702c937944713d59205c9d2c94}{createResults}}<\textcolor{keywordtype}{int}>(totalFlow);}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00010}00010\ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00012}\doxymbox{\hyperlink{_menu_8cpp_a7aa4cf69dd3bc218c8b15e7b3d330ac7}{00012}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_menu_8cpp_a7aa4cf69dd3bc218c8b15e7b3d330ac7}{getData}}(\doxymbox{\hyperlink{class_assignment_network}{AssignmentNetwork}}\ \&an,\ \textcolor{keywordtype}{string}\ inputFile)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00013}00013\ \ \ \ \ \textcolor{keywordtype}{int}\ option\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00014}00014\ \ \ \ \ \textcolor{keywordflow}{while}\ (option\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00015}00015\ \ \ \ \ \ \ \ \ sleep(1);\ \textcolor{comment}{//using\ sleep\ because\ the\ assignment\ tool\ menu\ was\ showing\ before\ the\ error\ (when\ error\ happened)}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00016}00016\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\#\#\#\ DATA\ MENU\ (\ "{}}\ <<\ inputFile\ <<\ \textcolor{stringliteral}{"{}\ )"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00017}00017\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}1.\ Generate\ results"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00018}00018\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}2.\ List\ Submissions\ (Articles)"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00019}00019\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}3.\ List\ Reviewers"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00020}00020\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}4.\ View\ Parameters"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00021}00021\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}5.\ Run\ Risk\ Analysis\ (Find\ Critical\ Reviewers)"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00022}00022\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}0.\ Return\ to\ Previous\ Menu"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00023}00023\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Choose\ the\ option\ number:\ "{}};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00024}00024\ \ \ \ \ \ \ \ \ cin\ >>\ option;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (option)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ (0):}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ (1):\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_menu_8cpp_ae5d6d1d40373a5b09a41d282231617f0}{runAssignmentNetwork}}(an);}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ (2):\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n-\/-\/-\/\ SUBMISSIONS\ -\/-\/-\/"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ left\ <<\ setw(5)\ <<\ \textcolor{stringliteral}{"{}ID"{}}\ <<\ setw(35)\ <<\ \textcolor{stringliteral}{"{}Title"{}}\ <<\ setw(10)\ <<\ \textcolor{stringliteral}{"{}P-\/Dom"{}}\ <<\ \textcolor{stringliteral}{"{}S-\/Dom"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ s\ :\ an.\doxymbox{\hyperlink{class_assignment_network_aee459b6a6b9320f720f2712c397e830d}{getSubmissions}}())\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ displayTitle\ =\ s.title.length()\ >\ 30\ ?\ s.title.substr(0,\ 30)\ +\ \textcolor{stringliteral}{"{}..."{}}\ :\ s.title;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ left\ <<\ setw(5)\ <<\ s.id}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ setw(35)\ <<\ displayTitle}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ setw(10)\ <<\ s.primary}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ (s.secondary\ !=\ 0\ ?\ to\_string(s.secondary)\ :\ \textcolor{stringliteral}{"{}-\/"{}})\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00042}00042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ (3):\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n-\/-\/-\/\ REVIEWERS\ -\/-\/-\/"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ left\ <<\ setw(5)\ <<\ \textcolor{stringliteral}{"{}ID"{}}\ <<\ setw(25)\ <<\ \textcolor{stringliteral}{"{}Name"{}}\ <<\ setw(10)\ <<\ \textcolor{stringliteral}{"{}P-\/Exp"{}}\ <<\ \textcolor{stringliteral}{"{}S-\/Exp"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ r\ :\ an.\doxymbox{\hyperlink{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8}{getReviewers}}())\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ left\ <<\ setw(5)\ <<\ r.id}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ setw(25)\ <<\ r.name}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ setw(10)\ <<\ r.primary}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ (r.secondary\ !=\ 0\ ?\ to\_string(r.secondary)\ :\ \textcolor{stringliteral}{"{}-\/"{}})\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ (4):\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n-\/-\/-\/\ PARAMETERS\ -\/-\/-\/"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Min\ Reviews\ per\ Submission:\ \ \ "{}}\ <<\ an.\doxymbox{\hyperlink{class_assignment_network_a6436486083242a9aec97f1ff31f47c12}{getMinReviewsPerSubmission}}()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Max\ Reviews\ per\ Reviewer:\ \ \ \ \ "{}}\ <<\ an.\doxymbox{\hyperlink{class_assignment_network_a6fc1f5cc915891ab9a2702cf659d0db9}{getMaxReviewsPerReviewer}}()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Primary\ Reviewer\ Expertise:\ \ \ "{}}\ <<\ an.\doxymbox{\hyperlink{class_assignment_network_a0eae69ad42707e5ed0a63caa918d45a8}{getPrimaryReviewerExpertise}}()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Secondary\ Reviewer\ Expertise:\ "{}}\ <<\ an.\doxymbox{\hyperlink{class_assignment_network_adbf5dfd1668b4843c6e502083cb9ed4a}{getSecondaryReviewerExpertise}}()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Primary\ Submission\ Domain:\ \ \ \ "{}}\ <<\ an.\doxymbox{\hyperlink{class_assignment_network_af293a94cb5e370f3fb713aae35212124}{getPrimarySubmissionDomain}}()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Secondary\ Submission\ Domain:\ \ "{}}\ <<\ an.\doxymbox{\hyperlink{class_assignment_network_a9d2e420d61262c5427774fd46f7f090c}{getSecondarySubmissionDomain}}()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ (5):\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Running\ Risk\ Analysis...\ please\ wait\ (this\ may\ take\ a\ moment)."{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ an.\doxymbox{\hyperlink{class_assignment_network_a0502430a62336e6bd1f1b148b8dcfbb2}{runRiskAnalysis}}(an.\doxymbox{\hyperlink{class_assignment_network_a3cfcb1cd7ec231eb904c543adea0e4dd}{getRiskAnalysis}}());}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Invalid\ Option!"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00075}00075\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00076}00076\ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00078}\doxymbox{\hyperlink{_menu_8cpp_ac4b93d27b88977b038e8e72c8e44b883}{00078}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_menu_8cpp_ac4b93d27b88977b038e8e72c8e44b883}{runBatch}}(\textcolor{keywordtype}{string}\ inputFile,\ \textcolor{keywordtype}{string}\ outputFile)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00079}00079\ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network}{AssignmentNetwork}}\ an;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00080}00080\ \ \ \ \ \doxymbox{\hyperlink{_parser_8h_a7c30c86f501876545177d26ad39baeb7}{readInputFile}}(inputFile,\ an,\ outputFile);}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00081}00081\ \ \ \ \ \doxymbox{\hyperlink{_menu_8cpp_ae5d6d1d40373a5b09a41d282231617f0}{runAssignmentNetwork}}(an);}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00082}00082\ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00084}\doxymbox{\hyperlink{_menu_8h_ae44307fd2c44070386a319a050639a43}{00084}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_menu_8cpp_ae44307fd2c44070386a319a050639a43}{runInterface}}()\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00085}00085\ \ \ \ \ \textcolor{keywordtype}{int}\ option\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00086}00086\ \ \ \ \ \textcolor{keywordflow}{while}\ (option\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00087}00087\ \ \ \ \ \ \ \ \ sleep(1);}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00088}00088\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\#\#\#\ ASSIGNMENT\ TOOL\ MENU\ \#\#\#"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00089}00089\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}1.\ Execute\ program"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00090}00090\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}0.\ Exit"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00091}00091\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Choose\ the\ option\ number\ (1-\/0):\ "{}};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ cin\ >>\ option;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (option\ ==\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ inputFile;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\#\#\#\ SELECT\ INPUT\ FILE\ PATH\ (FORMAT:\ .csv)\ \#\#\#"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ cin\ >>\ inputFile;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ originalInputFile\ =\ inputFile;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ inputFile\ =\ \textcolor{stringliteral}{"{}../../"{}}\ +\ inputFile;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network}{AssignmentNetwork}}\ an;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_parser_8h_a7c30c86f501876545177d26ad39baeb7}{readInputFile}}(inputFile,\ an,\ \textcolor{stringliteral}{"{}output.csv"{}});}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!an.\doxymbox{\hyperlink{class_assignment_network_aee459b6a6b9320f720f2712c397e830d}{getSubmissions}}().empty()\ \&\&\ !an.\doxymbox{\hyperlink{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8}{getReviewers}}().empty())\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_menu_8cpp_a7aa4cf69dd3bc218c8b15e7b3d330ac7}{getData}}(an,\ originalInputFile);}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00106}00106\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00107}00107\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00108}00108\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00109}00109\ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00111}\doxymbox{\hyperlink{_menu_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{00111}}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{_menu_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[])\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00112}00112\ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (argc\ ==\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ No\ arguments\ provided:\ run\ the\ interactive\ terminal\ UI}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_menu_8cpp_ae44307fd2c44070386a319a050639a43}{runInterface}}();}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\textcolor{keywordtype}{string}(argv[1])\ ==\ \textcolor{stringliteral}{"{}-\/b"{}}\ \&\&\ argc\ ==\ 4)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Batch\ Mode\ execution:\ e.g.,\ ./myProg\ -\/b\ input.csv\ output.csv}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Skips\ the\ interactive\ UI\ and\ executes\ directly\ based\ on\ file\ paths}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ inputFile\ =\ argv[2],\ outputFile\ =\ argv[3];}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_menu_8cpp_ac4b93d27b88977b038e8e72c8e44b883}{runBatch}}(inputFile,\ outputFile);}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00122}00122\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Invalid\ arguments\ provided}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00125}00125\ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nUsage\ format:\ "{}}\ <<\ argv[0]\ <<\ \textcolor{stringliteral}{"{}\ -\/b\ input.csv\ output.csv"{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00126}00126\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00127}00127\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00128}00128\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00129}00129\ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ exception\&\ e)\ \{}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00130}00130\ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Error:\ "{}}\ <<\ e.what()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00131}00131\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00132}00132\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00134}00134\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{_menu_8cpp_source_l00135}00135\ \}}
+
+\end{DoxyCode}

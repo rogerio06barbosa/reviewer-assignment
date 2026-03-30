@@ -73,6 +73,15 @@ CONTROL&\\
 \end{DoxyEnumFields}
 
 
+Definition at line \doxymbox{\hyperlink{_parser_8cpp_source_l00012}{12}} of file \doxymbox{\hyperlink{_parser_8cpp_source}{Parser.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00012\ \{\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460ab50339a10e1de285ac99d4c3990b8693}{NONE}},\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460a48e15ff080a0218c764f1721e0af8340}{SUBMISSIONS}},\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460a6e56ad978eb8af39eacd5e1f54515202}{REVIEWERS}},\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460aeb178264802ebbd52cccc8feadb72a6f}{PARAMETERS}},\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460ac861cd34025f9002df5912d623326130}{CONTROL}}\ \};}
+
+\end{DoxyCode}
+
+
 \label{doc-func-members}
 \Hypertarget{_parser_8cpp_doc-func-members}
 \doxysubsection{Function Documentation}
@@ -94,6 +103,20 @@ Checks if the provided file name has a valid .csv extension.
 \begin{DoxyReturn}{Returns}
 True if the file ends in .csv, false otherwise. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_parser_8cpp_source_l00021}{21}} of file \doxymbox{\hyperlink{_parser_8cpp_source}{Parser.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordflow}{if}\ (fname.length()\ >=\ 4)\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (fname.substr(fname.length()\ -\/\ 4)\ ==\ \textcolor{stringliteral}{"{}.csv"{}});}
+\DoxyCodeLine{00024\ \ \ \ \ \}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00026\ \}}
+
+\end{DoxyCode}
 \Hypertarget{_parser_8cpp_a7c30c86f501876545177d26ad39baeb7}\index{Parser.cpp@{Parser.cpp}!readInputFile@{readInputFile}}
 \index{readInputFile@{readInputFile}!Parser.cpp@{Parser.cpp}}
 \doxysubsubsection{\texorpdfstring{readInputFile()}{readInputFile()}}
@@ -116,6 +139,107 @@ Reads the input file and extracts Submissions, Reviewers, Parameters, and Contro
 \begin{DoxyParagraph}{Complexity:\+ O(L), where L is the total number of lines in the input file. String splitting and insertions take an amortized O(1) time per line.}
 
 \end{DoxyParagraph}
+
+
+Definition at line \doxymbox{\hyperlink{_parser_8cpp_source_l00028}{28}} of file \doxymbox{\hyperlink{_parser_8cpp_source}{Parser.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\doxymbox{\hyperlink{_parser_8cpp_a118a6333b97f9e7b0f6a247293cc1e1d}{checkCSV\_Format}}(inputFile))\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nInvalid\ format"{}}\ <<\ endl;}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ ifstream\ fs(inputFile);}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordflow}{if}\ (!fs.is\_open())\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nOpen\ file\ error"{}}\ <<\ endl;}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00038\ \ \ \ \ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ vector<Submission>\ submissions;}
+\DoxyCodeLine{00041\ \ \ \ \ vector<Reviewer>\ reviewers;}
+\DoxyCodeLine{00042\ \ \ \ \ map<string,\ string>\ parameters;}
+\DoxyCodeLine{00043\ \ \ \ \ map<string,\ string>\ controlVars;}
+\DoxyCodeLine{00044\ \ \ \ \ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460}{ParseState}}\ state\ =\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460ab50339a10e1de285ac99d4c3990b8693}{ParseState::NONE}};}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{string}\ line;}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordflow}{while}\ (getline(fs,\ line))\ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ trimmedLine\ =\ \doxymbox{\hyperlink{_parser_8cpp_a3101bc0142a49d9d11ad3f8cac766a2d}{trim}}(line);}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (trimmedLine.empty())\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (trimmedLine\ ==\ \textcolor{stringliteral}{"{}\#Submissions"{}})\ \{\ state\ =\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460a48e15ff080a0218c764f1721e0af8340}{ParseState::SUBMISSIONS}};\ \textcolor{keywordflow}{continue};\ \}}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (trimmedLine\ ==\ \textcolor{stringliteral}{"{}\#Reviewers"{}})\ \{\ state\ =\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460a6e56ad978eb8af39eacd5e1f54515202}{ParseState::REVIEWERS}};\ \textcolor{keywordflow}{continue};\ \}}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (trimmedLine\ ==\ \textcolor{stringliteral}{"{}\#Parameters"{}})\ \{\ state\ =\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460aeb178264802ebbd52cccc8feadb72a6f}{ParseState::PARAMETERS}};\ \textcolor{keywordflow}{continue};\ \}}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (trimmedLine\ ==\ \textcolor{stringliteral}{"{}\#Control"{}})\ \{\ state\ =\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460ac861cd34025f9002df5912d623326130}{ParseState::CONTROL}};\ \textcolor{keywordflow}{continue};\ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ State\ Machine:\ Detect\ section\ headers\ (starting\ with\ '\#')\ and\ change\ parsing\ mode}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (trimmedLine\ ==\ \textcolor{stringliteral}{"{}\#"{}}\ ||\ trimmedLine.rfind(\textcolor{stringliteral}{"{}\#Id"{}},\ 0)\ ==\ 0\ ||\ trimmedLine.rfind(\textcolor{stringliteral}{"{}\#\ "{}},\ 0)\ ==\ 0)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ stringstream\ ss(line);}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ token;}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ vector<string>\ tokens;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (getline(ss,\ token,\ \textcolor{charliteral}{','}))\ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ tokens.push\_back(\doxymbox{\hyperlink{_parser_8cpp_a3101bc0142a49d9d11ad3f8cac766a2d}{trim}}(token));}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Parse\ based\ on\ the\ current\ active\ state}}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (state\ ==\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460a48e15ff080a0218c764f1721e0af8340}{ParseState::SUBMISSIONS}}\ \&\&\ tokens.size()\ >=\ 5)\ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_submission}{Submission}}\ sub;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub.\doxymbox{\hyperlink{struct_submission_a7b6e2405d79134e923f1d74beba845a0}{id}}\ =\ stoi(tokens[0]);}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub.\doxymbox{\hyperlink{struct_submission_ac26241e9b65c1ac2303a721ac41fed23}{title}}\ =\ tokens[1];}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub.\doxymbox{\hyperlink{struct_submission_abc36602a076982fb0350e0d762df13d9}{authors}}\ =\ tokens[2];}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub.\doxymbox{\hyperlink{struct_submission_a51e55a4428be7a259df3e7c285673011}{email}}\ =\ tokens[3];}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub.\doxymbox{\hyperlink{struct_submission_abfdf604dc32656224ca0be0b64c3ae2c}{primary}}\ =\ stoi(tokens[4]);}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Ternary\ operator\ to\ safely\ handle\ optional\ secondary\ domain\ column}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sub.\doxymbox{\hyperlink{struct_submission_a9a0cecfd6d8ff31ce85a22c4a88737bd}{secondary}}\ =\ (tokens.size()\ >\ 5\ \&\&\ !tokens[5].empty())\ ?\ stoi(tokens[5])\ :\ 0;}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ submissions.push\_back(sub);}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (state\ ==\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460a6e56ad978eb8af39eacd5e1f54515202}{ParseState::REVIEWERS}}\ \&\&\ tokens.size()\ >=\ 4)\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_reviewer}{Reviewer}}\ rev;}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rev.\doxymbox{\hyperlink{struct_reviewer_aeacccab23a0ec1c59ab0283f95f01fda}{id}}\ =\ stoi(tokens[0]);}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rev.\doxymbox{\hyperlink{struct_reviewer_a4f4d39ede0d1981ead7b06210a95c161}{name}}\ =\ tokens[1];}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rev.\doxymbox{\hyperlink{struct_reviewer_a0c3ec9bf2183781b75b96053859e9e05}{email}}\ =\ tokens[2];}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rev.\doxymbox{\hyperlink{struct_reviewer_a76cc8077d53a13673963fcc95df9e2bf}{primary}}\ =\ stoi(tokens[3]);}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ...\ similar\ optional\ secondary\ domain\ check\ ...}}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rev.\doxymbox{\hyperlink{struct_reviewer_ab81f15c667b7930352aae518af446e66}{secondary}}\ =\ (tokens.size()\ >\ 4\ \&\&\ !tokens[4].empty())\ ?\ stoi(tokens[4])\ :\ 0;}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reviewers.push\_back(rev);}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (state\ ==\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460aeb178264802ebbd52cccc8feadb72a6f}{ParseState::PARAMETERS}}\ \&\&\ tokens.size()\ ==\ 2)\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ parameters[tokens[0]]\ =\ tokens[1];}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (state\ ==\ \doxymbox{\hyperlink{_parser_8cpp_a99f78dec5b5884642b44f101ef1d2460ac861cd34025f9002df5912d623326130}{ParseState::CONTROL}}\ \&\&\ tokens.size()\ ==\ 2)\ \{}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ controlVars[tokens[0]]\ =\ tokens[1];}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ invalid\_argument\&\ e)\ \{}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Warning:\ Could\ not\ parse\ integers\ in\ line:\ "{}}\ <<\ trimmedLine\ <<\ endl;}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00098\ \ \ \ \ \}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{string}\ outName\ =\ \textcolor{stringliteral}{"{}../Results/"{}}\ +\ outputFile;}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordflow}{if}\ (controlVars.count(\textcolor{stringliteral}{"{}OutputFileName"{}})\ \&\&\ !controlVars[\textcolor{stringliteral}{"{}OutputFileName"{}}].empty())\ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ outName\ =\ \textcolor{stringliteral}{"{}../Results/"{}}\ +\ controlVars[\textcolor{stringliteral}{"{}OutputFileName"{}}];}
+\DoxyCodeLine{00103\ \ \ \ \ \}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{comment}{//runInfo(submissions,\ reviewers,\ parameters);}}
+\DoxyCodeLine{00106\ \ \ \ \ an.\doxymbox{\hyperlink{class_assignment_network_a2b33ee10e86e797d69a3fd0ffe3df584}{loadData}}(submissions,}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ reviewers,}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stoi(parameters[\textcolor{stringliteral}{"{}MinReviewsPerSubmission"{}}]),}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stoi(parameters[\textcolor{stringliteral}{"{}MaxReviewsPerReviewer"{}}]),}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stoi(parameters[\textcolor{stringliteral}{"{}PrimaryReviewerExpertise"{}}]),}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stoi(parameters[\textcolor{stringliteral}{"{}SecondaryReviewerExpertise"{}}]),}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stoi(parameters[\textcolor{stringliteral}{"{}PrimarySubmissionDomain"{}}]),}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stoi(parameters[\textcolor{stringliteral}{"{}SecondarySubmissionDomain"{}}]),}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stoi(controlVars[\textcolor{stringliteral}{"{}GenerateAssignments"{}}]),}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ stoi(controlVars[\textcolor{stringliteral}{"{}RiskAnalysis"{}}]),}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outName}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ fs.close();}
+\DoxyCodeLine{00120\ \}}
+
+\end{DoxyCode}
 \Hypertarget{_parser_8cpp_a3101bc0142a49d9d11ad3f8cac766a2d}\index{Parser.cpp@{Parser.cpp}!trim@{trim}}
 \index{trim@{trim}!Parser.cpp@{Parser.cpp}}
 \doxysubsubsection{\texorpdfstring{trim()}{trim()}}
@@ -134,3 +258,17 @@ Trims leading and trailing whitespace and quotes from a string.
 \begin{DoxyReturn}{Returns}
 The trimmed string. 
 \end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_parser_8cpp_source_l00014}{14}} of file \doxymbox{\hyperlink{_parser_8cpp_source}{Parser.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ first\ =\ str.find\_first\_not\_of(\textcolor{stringliteral}{"{}\ \(\backslash\)t\(\backslash\)r\(\backslash\)n\(\backslash\)"{}"{}});}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordflow}{if}\ (string::npos\ ==\ first)\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ last\ =\ str.find\_last\_not\_of(\textcolor{stringliteral}{"{}\ \(\backslash\)t\(\backslash\)r\(\backslash\)n\(\backslash\)"{}"{}});}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordflow}{return}\ str.substr(first,\ (last\ -\/\ first\ +\ 1));}
+\DoxyCodeLine{00019\ \}}
+
+\end{DoxyCode}

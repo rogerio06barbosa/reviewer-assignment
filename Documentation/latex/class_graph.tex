@@ -1,0 +1,533 @@
+\doxysection{Graph\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_graph}{}\label{class_graph}\index{Graph$<$ T $>$@{Graph$<$ T $>$}}
+
+
+Represents a directed weighted graph using an adjacency list.  
+
+
+
+
+{\ttfamily \+\#include $<$Graph.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_graph_a43eab1460b5c8ceaa526b40e56a0fb0c}{\texorpdfstring{$\sim$}{\string~}\+Graph}} ()
+\begin{DoxyCompactList}\small\item\em Destructor. Frees all allocated vertex and edge memory. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{find\+Vertex}} (const T \&in) const
+\begin{DoxyCompactList}\small\item\em Finds a vertex with the given content. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_a00be284ea2be3b3d0f0d2e493b70245b}{add\+Vertex}} (const T \&in)
+\begin{DoxyCompactList}\small\item\em Adds a vertex with the given content to the graph. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_af9c903104ad69a7782979fa9caedf163}{remove\+Vertex}} (const T \&in)
+\begin{DoxyCompactList}\small\item\em Removes the vertex with the given content and all its edges. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2}{add\+Edge}} (const T \&sourc, const T \&dest, double w)
+\begin{DoxyCompactList}\small\item\em Adds a directed edge between two vertices. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_a4fb3c8c3aa4b734955b5052181a7c0b1}{add\+Edge}} (const T \&sourc, const T \&dest, double w, int match\+Domain)
+\begin{DoxyCompactList}\small\item\em Adds a directed edge between two vertices with a match domain. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_a8949d071d45bf93e171e275462e1007a}{remove\+Edge}} (const T \&source, const T \&dest)
+\begin{DoxyCompactList}\small\item\em Removes a directed edge between two vertices. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_aeb94a42983b1612ddbeade1a2a0132ea}{add\+Bidirectional\+Edge}} (const T \&sourc, const T \&dest, double w)
+\begin{DoxyCompactList}\small\item\em Adds a bidirectional edge between two vertices. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71}{get\+Num\+Vertex}} () const
+\begin{DoxyCompactList}\small\item\em Gets the number of vertices in the graph. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_graph_a696224426bb2dd11eccb30a0f0494db4}{clear}} ()
+\begin{DoxyCompactList}\small\item\em Removes all vertices and edges from the graph, freeing all memory. \end{DoxyCompactList}\item 
+std::\+vector$<$ \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_graph_a41624b03fcb6bd29e4df574a1ec58541}{get\+Vertex\+Set}} () const
+\begin{DoxyCompactList}\small\item\em Gets all vertices in the graph. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{class_graph_a676cdfb976eccfa82b631d2094c1cdac}{find\+Vertex\+Idx}} (const T \&in) const
+\begin{DoxyCompactList}\small\item\em Finds the index of a vertex with the given content. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std::\+vector$<$ \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertex\+Set}}
+\begin{DoxyCompactList}\small\item\em The set of all vertices in the graph. \end{DoxyCompactList}\item 
+double \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_graph_a4517f4351bc7f0348369b25b7c0b44fe}{dist\+Matrix}} = nullptr
+\begin{DoxyCompactList}\small\item\em Distance matrix for Floyd-\/\+Warshall algorithm. \end{DoxyCompactList}\item 
+int \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_graph_afb9524726f8f3cda3115a0d03e3f6e09}{path\+Matrix}} = nullptr
+\begin{DoxyCompactList}\small\item\em Path matrix for Floyd-\/\+Warshall algorithm. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$class T$>$\newline
+class Graph$<$ T $>$}
+Represents a directed weighted graph using an adjacency list. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & The type of the information stored in each vertex. \\
+\hline
+\end{DoxyTemplParams}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00250}{250}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+
+\label{doc-constructors}
+\Hypertarget{class_graph_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_graph_a43eab1460b5c8ceaa526b40e56a0fb0c}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!````~Graph@{\texorpdfstring{$\sim$}{\string~}Graph}}
+\index{````~Graph@{\texorpdfstring{$\sim$}{\string~}Graph}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Graph()}{\string~Graph()}}
+{\footnotesize\ttfamily \label{class_graph_a43eab1460b5c8ceaa526b40e56a0fb0c} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+\texorpdfstring{$\sim$}{\string~}\doxymbox{\hyperlink{class_graph}{Graph}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Destructor. Frees all allocated vertex and edge memory. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00697}{697}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00697\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00698\ \ \ \ \ \doxymbox{\hyperlink{class_graph_a696224426bb2dd11eccb30a0f0494db4}{clear}}();}
+\DoxyCodeLine{00699\ \ \ \ \ \doxymbox{\hyperlink{_graph_8h_ad56527992afe31a371065e795da57d25}{deleteMatrix}}(\doxymbox{\hyperlink{class_graph_a4517f4351bc7f0348369b25b7c0b44fe}{distMatrix}},\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.size());}
+\DoxyCodeLine{00700\ \ \ \ \ \doxymbox{\hyperlink{_graph_8h_ad56527992afe31a371065e795da57d25}{deleteMatrix}}(\doxymbox{\hyperlink{class_graph_afb9524726f8f3cda3115a0d03e3f6e09}{pathMatrix}},\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.size());}
+\DoxyCodeLine{00701\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{class_graph_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_graph_aeb94a42983b1612ddbeade1a2a0132ea}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addBidirectionalEdge@{addBidirectionalEdge}}
+\index{addBidirectionalEdge@{addBidirectionalEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addBidirectionalEdge()}{addBidirectionalEdge()}}
+{\footnotesize\ttfamily \label{class_graph_aeb94a42983b1612ddbeade1a2a0132ea} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+add\+Bidirectional\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{sourc}{, }\item[{const T \&}]{dest}{, }\item[{double}]{w}{}\end{DoxyParamCaption})}
+
+
+
+Adds a bidirectional edge between two vertices. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sourc} & The content of the first vertex. \\
+\hline
+{\em dest} & The content of the second vertex. \\
+\hline
+{\em w} & The weight of the edges. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if either vertex does not exist. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00650}{650}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00650\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00651\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v1}}\ =\ \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\doxymbox{\hyperlink{class_graph}{sourc}});}
+\DoxyCodeLine{00652\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v2}}\ =\ \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\doxymbox{\hyperlink{class_graph}{dest}});}
+\DoxyCodeLine{00653\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_graph}{v1}}\ ==\ \textcolor{keyword}{nullptr}\ ||\ \doxymbox{\hyperlink{class_graph}{v2}}\ ==\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00654\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00655\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{e1}}\ =\ \doxymbox{\hyperlink{class_graph}{v1}}-\/>\doxymbox{\hyperlink{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2}{addEdge}}(\doxymbox{\hyperlink{class_graph}{v2}},\ \doxymbox{\hyperlink{class_graph}{w}});}
+\DoxyCodeLine{00656\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{e2}}\ =\ \doxymbox{\hyperlink{class_graph}{v2}}-\/>\doxymbox{\hyperlink{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2}{addEdge}}(\doxymbox{\hyperlink{class_graph}{v1}},\ \doxymbox{\hyperlink{class_graph}{w}});}
+\DoxyCodeLine{00657\ \ \ \ \ \doxymbox{\hyperlink{class_graph}{e1}}-\/>setReverse(\doxymbox{\hyperlink{class_graph}{e2}});}
+\DoxyCodeLine{00658\ \ \ \ \ \doxymbox{\hyperlink{class_graph}{e2}}-\/>setReverse(\doxymbox{\hyperlink{class_graph}{e1}});}
+\DoxyCodeLine{00659\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00660\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addEdge@{addEdge}}
+\index{addEdge@{addEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addEdge()}{addEdge()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+add\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{sourc}{, }\item[{const T \&}]{dest}{, }\item[{double}]{w}{}\end{DoxyParamCaption})}
+
+
+
+Adds a directed edge between two vertices. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sourc} & The content of the source vertex. \\
+\hline
+{\em dest} & The content of the destination vertex. \\
+\hline
+{\em w} & The weight (capacity) of the edge. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if either vertex does not exist. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00620}{620}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00620\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00621\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v1}}\ =\ \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\doxymbox{\hyperlink{class_graph}{sourc}});}
+\DoxyCodeLine{00622\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v2}}\ =\ \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\doxymbox{\hyperlink{class_graph}{dest}});}
+\DoxyCodeLine{00623\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_graph}{v1}}\ ==\ \textcolor{keyword}{nullptr}\ ||\ \doxymbox{\hyperlink{class_graph}{v2}}\ ==\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00624\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00625\ \ \ \ \ \doxymbox{\hyperlink{class_graph}{v1}}-\/>\doxymbox{\hyperlink{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2}{addEdge}}(\doxymbox{\hyperlink{class_graph}{v2}},\ \doxymbox{\hyperlink{class_graph}{w}});}
+\DoxyCodeLine{00626\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00627\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_a4fb3c8c3aa4b734955b5052181a7c0b1}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addEdge@{addEdge}}
+\index{addEdge@{addEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addEdge()}{addEdge()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_graph_a4fb3c8c3aa4b734955b5052181a7c0b1} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+add\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{sourc}{, }\item[{const T \&}]{dest}{, }\item[{double}]{w}{, }\item[{int}]{match\+Domain}{}\end{DoxyParamCaption})}
+
+
+
+Adds a directed edge between two vertices with a match domain. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sourc} & The content of the source vertex. \\
+\hline
+{\em dest} & The content of the destination vertex. \\
+\hline
+{\em w} & The weight (capacity) of the edge. \\
+\hline
+{\em match\+Domain} & The domain quality of the reviewer-\/submission match. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if either vertex does not exist. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00630}{630}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00630\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00631\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v1}}\ =\ \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\doxymbox{\hyperlink{class_graph}{sourc}});}
+\DoxyCodeLine{00632\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v2}}\ =\ \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\doxymbox{\hyperlink{class_graph}{dest}});}
+\DoxyCodeLine{00633\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_graph}{v1}}\ ==\ \textcolor{keyword}{nullptr}\ ||\ \doxymbox{\hyperlink{class_graph}{v2}}\ ==\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00634\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00635\ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{e}}\ =\ \doxymbox{\hyperlink{class_graph}{v1}}-\/>\doxymbox{\hyperlink{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2}{addEdge}}(\doxymbox{\hyperlink{class_graph}{v2}},\ \doxymbox{\hyperlink{class_graph}{w}});}
+\DoxyCodeLine{00636\ \ \ \ \ \doxymbox{\hyperlink{class_graph}{e}}-\/>setMatchDomain(\doxymbox{\hyperlink{class_graph}{matchDomain}});}
+\DoxyCodeLine{00637\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00638\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_a00be284ea2be3b3d0f0d2e493b70245b}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addVertex@{addVertex}}
+\index{addVertex@{addVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addVertex()}{addVertex()}}
+{\footnotesize\ttfamily \label{class_graph_a00be284ea2be3b3d0f0d2e493b70245b} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+add\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption})}
+
+
+
+Adds a vertex with the given content to the graph. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The content for the new vertex. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if a vertex with that content already exists. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00595}{595}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00595\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00596\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\doxymbox{\hyperlink{class_graph}{in}})\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00598\ \ \ \ \ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.push\_back(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{class_graph}{Vertex<T>}}(\doxymbox{\hyperlink{class_graph}{in}}));}
+\DoxyCodeLine{00599\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00600\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_a696224426bb2dd11eccb30a0f0494db4}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!clear@{clear}}
+\index{clear@{clear}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{clear()}{clear()}}
+{\footnotesize\ttfamily \label{class_graph_a696224426bb2dd11eccb30a0f0494db4} 
+template$<$class T$>$ \\
+void \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Removes all vertices and edges from the graph, freeing all memory. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00686}{686}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00686\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00687\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v}}\ :\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}})\ \{}
+\DoxyCodeLine{00688\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_graph}{v}}-\/>removeOutgoingEdges();}
+\DoxyCodeLine{00689\ \ \ \ \ \}}
+\DoxyCodeLine{00690\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v}}\ :\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}})\ \{}
+\DoxyCodeLine{00691\ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ \doxymbox{\hyperlink{class_graph}{v}};}
+\DoxyCodeLine{00692\ \ \ \ \ \}}
+\DoxyCodeLine{00693\ \ \ \ \ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.clear();}
+\DoxyCodeLine{00694\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findVertex@{findVertex}}
+\index{findVertex@{findVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findVertex()}{findVertex()}}
+{\footnotesize\ttfamily \label{class_graph_a8b7b7465fbfd562e2a469f90a437ab75} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+find\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption}) const}
+
+
+
+Finds a vertex with the given content. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The content to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the vertex if found, nullptr otherwise. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00579}{579}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00579\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00580\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v}}\ :\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}})}
+\DoxyCodeLine{00581\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_graph}{v}}-\/>getInfo()\ ==\ \doxymbox{\hyperlink{class_graph}{in}})}
+\DoxyCodeLine{00582\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_graph}{v}};}
+\DoxyCodeLine{00583\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00584\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_a676cdfb976eccfa82b631d2094c1cdac}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findVertexIdx@{findVertexIdx}}
+\index{findVertexIdx@{findVertexIdx}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findVertexIdx()}{findVertexIdx()}}
+{\footnotesize\ttfamily \label{class_graph_a676cdfb976eccfa82b631d2094c1cdac} 
+template$<$class T$>$ \\
+int \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+find\+Vertex\+Idx (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Finds the index of a vertex with the given content. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The content to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The index of the vertex, or -\/1 if not found. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00587}{587}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00587\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00588\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{class_graph}{i}}\ =\ 0;\ \doxymbox{\hyperlink{class_graph}{i}}\ <\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.size();\ \doxymbox{\hyperlink{class_graph}{i}}++)}
+\DoxyCodeLine{00589\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}[\doxymbox{\hyperlink{class_graph}{i}}]-\/>\doxymbox{\hyperlink{class_graph}{getInfo}}()\ ==\ \doxymbox{\hyperlink{class_graph}{in}})}
+\DoxyCodeLine{00590\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_graph}{i}};}
+\DoxyCodeLine{00591\ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00592\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getNumVertex@{getNumVertex}}
+\index{getNumVertex@{getNumVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getNumVertex()}{getNumVertex()}}
+{\footnotesize\ttfamily \label{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71} 
+template$<$class T$>$ \\
+int \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+get\+Num\+Vertex (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the number of vertices in the graph. 
+
+\begin{DoxyReturn}{Returns}
+The vertex count. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00569}{569}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00569\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00570\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.size();}
+\DoxyCodeLine{00571\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_a41624b03fcb6bd29e4df574a1ec58541}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getVertexSet@{getVertexSet}}
+\index{getVertexSet@{getVertexSet}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getVertexSet()}{getVertexSet()}}
+{\footnotesize\ttfamily \label{class_graph_a41624b03fcb6bd29e4df574a1ec58541} 
+template$<$class T$>$ \\
+std::\+vector$<$ \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+get\+Vertex\+Set (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets all vertices in the graph. 
+
+\begin{DoxyReturn}{Returns}
+Vector of vertex pointers. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00574}{574}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00574\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00575\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}};}
+\DoxyCodeLine{00576\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_a8949d071d45bf93e171e275462e1007a}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeEdge@{removeEdge}}
+\index{removeEdge@{removeEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeEdge()}{removeEdge()}}
+{\footnotesize\ttfamily \label{class_graph_a8949d071d45bf93e171e275462e1007a} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+remove\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{source}{, }\item[{const T \&}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Removes a directed edge between two vertices. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em source} & The content of the source vertex. \\
+\hline
+{\em dest} & The content of the destination vertex. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if the edge does not exist. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00641}{641}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00641\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00642\ \ \ \ \ \doxymbox{\hyperlink{class_graph}{Vertex<T>}}\ *\ \doxymbox{\hyperlink{class_graph}{srcVertex}}\ =\ \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\doxymbox{\hyperlink{class_graph}{sourc}});}
+\DoxyCodeLine{00643\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{class_graph}{srcVertex}}\ ==\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00644\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00645\ \ \ \ \ \}}
+\DoxyCodeLine{00646\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_graph}{srcVertex}}-\/>\doxymbox{\hyperlink{class_graph_a8949d071d45bf93e171e275462e1007a}{removeEdge}}(\doxymbox{\hyperlink{class_graph}{dest}});}
+\DoxyCodeLine{00647\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_graph_af9c903104ad69a7782979fa9caedf163}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeVertex@{removeVertex}}
+\index{removeVertex@{removeVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeVertex()}{removeVertex()}}
+{\footnotesize\ttfamily \label{class_graph_af9c903104ad69a7782979fa9caedf163} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+remove\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption})}
+
+
+
+Removes the vertex with the given content and all its edges. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The content of the vertex to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if the vertex does not exist. 
+\end{DoxyReturn}
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00603}{603}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00604\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{it}}\ =\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.begin();\ \doxymbox{\hyperlink{class_graph}{it}}\ !=\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.end();\ \doxymbox{\hyperlink{class_graph}{it}}++)\ \{}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((*it)-\/>getInfo()\ ==\ \doxymbox{\hyperlink{class_graph}{in}})\ \{}
+\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{v}}\ =\ *\doxymbox{\hyperlink{class_graph}{it}};}
+\DoxyCodeLine{00607\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_graph}{v}}-\/>removeOutgoingEdges();}
+\DoxyCodeLine{00608\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \doxymbox{\hyperlink{class_graph}{u}}\ :\ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}})\ \{}
+\DoxyCodeLine{00609\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_graph}{u}}-\/>\doxymbox{\hyperlink{class_graph_a8949d071d45bf93e171e275462e1007a}{removeEdge}}(\doxymbox{\hyperlink{class_graph}{v}}-\/>getInfo());}
+\DoxyCodeLine{00610\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00611\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}{vertexSet}}.erase(\doxymbox{\hyperlink{class_graph}{it}});}
+\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ \doxymbox{\hyperlink{class_graph}{v}};}
+\DoxyCodeLine{00613\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00614\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00615\ \ \ \ \ \}}
+\DoxyCodeLine{00616\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00617\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_graph_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_graph_a4517f4351bc7f0348369b25b7c0b44fe}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!distMatrix@{distMatrix}}
+\index{distMatrix@{distMatrix}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{distMatrix}{distMatrix}}
+{\footnotesize\ttfamily \label{class_graph_a4517f4351bc7f0348369b25b7c0b44fe} 
+template$<$class T$>$ \\
+double\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+dist\+Matrix = nullptr\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Distance matrix for Floyd-\/\+Warshall algorithm. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00328}{328}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+\Hypertarget{class_graph_afb9524726f8f3cda3115a0d03e3f6e09}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!pathMatrix@{pathMatrix}}
+\index{pathMatrix@{pathMatrix}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{pathMatrix}{pathMatrix}}
+{\footnotesize\ttfamily \label{class_graph_afb9524726f8f3cda3115a0d03e3f6e09} 
+template$<$class T$>$ \\
+int\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+path\+Matrix = nullptr\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Path matrix for Floyd-\/\+Warshall algorithm. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00329}{329}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+\Hypertarget{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!vertexSet@{vertexSet}}
+\index{vertexSet@{vertexSet}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{vertexSet}{vertexSet}}
+{\footnotesize\ttfamily \label{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953} 
+template$<$class T$>$ \\
+std::\+vector$<$\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$T$>$ \texorpdfstring{$\ast$}{*}$>$ \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+vertex\+Set\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The set of all vertices in the graph. 
+
+
+
+Definition at line \doxymbox{\hyperlink{_graph_8h_source_l00326}{326}} of file \doxymbox{\hyperlink{_graph_8h_source}{Graph.\+h}}.
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Code/\+data\+\_\+structures/\+\doxymbox{\hyperlink{_graph_8h}{Graph.\+h}}\end{DoxyCompactItemize}

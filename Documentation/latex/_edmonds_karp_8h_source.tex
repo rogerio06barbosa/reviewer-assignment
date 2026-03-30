@@ -2,115 +2,115 @@
 \hypertarget{_edmonds_karp_8h_source}{}\label{_edmonds_karp_8h_source}\index{Code/include/EdmondsKarp.h@{Code/include/EdmondsKarp.h}}
 \doxymbox{\hyperlink{_edmonds_karp_8h}{Go to the documentation of this file.}}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{00001\ \textcolor{comment}{//}}
-\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ roger\ on\ 27/03/2026.}}
-\DoxyCodeLine{00003\ \textcolor{comment}{//}}
-\DoxyCodeLine{00004\ }
-\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DA2026\_PRJ1\_T07\_G01\_EDMONDSKARP\_H}}
-\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DA2026\_PRJ1\_T07\_G01\_EDMONDSKARP\_H}}
-\DoxyCodeLine{00007\ }
-\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}../data\_structures/Graph.h"{}}}
-\DoxyCodeLine{00009\ }
-\DoxyCodeLine{00017\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
-\DoxyCodeLine{00018\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{testAndVisit}}(std::queue<\ Vertex<T>*>\ \&q,\ Edge<T>\ *e,\ Vertex<T>\ *w,\ \textcolor{keywordtype}{double}\ residual)\ \{}
-\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\ w-\/>isVisited()\ \&\&\ residual\ >\ 0)\ \{}
-\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ w-\/>setVisited(\textcolor{keyword}{true});}
-\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ w-\/>setPath(e);}
-\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ q.push(w);}
-\DoxyCodeLine{00023\ \ \ \ \ \}}
-\DoxyCodeLine{00024\ \}}
-\DoxyCodeLine{00025\ }
-\DoxyCodeLine{00034\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
-\DoxyCodeLine{00035\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{findAugmentingPath}}(Graph<T>\ *g,\ Vertex<T>\ *s,\ Vertex<T>\ *t)\ \{}
-\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ v\ :\ g-\/>getVertexSet())\ \{}
-\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ v-\/>setVisited(\textcolor{keyword}{false});}
-\DoxyCodeLine{00038\ \ \ \ \ \}}
-\DoxyCodeLine{00039\ }
-\DoxyCodeLine{00040\ \ \ \ \ std::queue<Vertex<T>\ *>\ q;}
-\DoxyCodeLine{00041\ \ \ \ \ q.push(s);}
-\DoxyCodeLine{00042\ \ \ \ \ s-\/>setVisited(\textcolor{keyword}{true});}
-\DoxyCodeLine{00043\ }
-\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordflow}{while}\ (!q.empty())\ \{}
-\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ Vertex<T>\ *v\ =\ q.front();}
-\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ q.pop();}
-\DoxyCodeLine{00047\ }
-\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (v\ ==\ t)}
-\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
-\DoxyCodeLine{00050\ }
-\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>getAdj())\ \{}
-\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ Vertex<T>\ *w\ =\ e-\/>getDest();}
-\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>getWeight()\ -\/\ e-\/>getFlow();}
-\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{testAndVisit}}(q,\ e,\ w,\ residual);}
-\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00056\ }
-\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>getIncoming())\ \{}
-\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ Vertex<T>\ *w\ =\ e-\/>getOrig();}
-\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>getFlow();}
-\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{testAndVisit}}(q,\ e,\ w,\ residual);}
-\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00062\ \ \ \ \ \}}
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{return}\ t-\/>isVisited();}
-\DoxyCodeLine{00065\ \}}
-\DoxyCodeLine{00066\ }
-\DoxyCodeLine{00073\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
-\DoxyCodeLine{00074\ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{findMinResidualAlongPath}}(Vertex<T>\ *s,\ Vertex<T>\ *t)\ \{}
-\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{double}\ f\ =\ INF;}
-\DoxyCodeLine{00076\ }
-\DoxyCodeLine{00077\ \ \ \ \ Vertex<T>\ *v\ =\ t;}
-\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordflow}{while}\ (s\ !=\ v)\ \{}
-\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ Edge<T>\ *e\ =\ v-\/>getPath();}
-\DoxyCodeLine{00080\ }
-\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>getDest()\ ==\ v)\ \{}
-\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>getWeight()\ -\/\ e-\/>getFlow();}
-\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ f\ =\ std::min(f,\ residual);}
-\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>getOrig();}
-\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>getFlow();}
-\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ f\ =\ std::min(f,\ residual);}
-\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>getDest();}
-\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00091\ \ \ \ \ \}}
-\DoxyCodeLine{00092\ }
-\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordflow}{return}\ f;}
-\DoxyCodeLine{00094\ \}}
-\DoxyCodeLine{00095\ }
-\DoxyCodeLine{00102\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
-\DoxyCodeLine{00103\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{augmentFlowAlongPath}}(Vertex<T>\ *s,\ Vertex<T>\ *t,\ \textcolor{keywordtype}{double}\ f)\ \{}
-\DoxyCodeLine{00104\ }
-\DoxyCodeLine{00105\ \ \ \ \ Vertex<T>\ *v\ =\ t;}
-\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordflow}{while}\ (s\ !=\ v)\ \{}
-\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ Edge<T>\ *e\ =\ v-\/>getPath();}
-\DoxyCodeLine{00108\ }
-\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>getDest()\ ==\ v)\ \{}
-\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>setFlow(e-\/>getFlow()\ +\ f);}
-\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>getOrig();}
-\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
-\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>setFlow(e-\/>getFlow()\ -\/\ f);}
-\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>getDest();}
-\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00117\ \ \ \ \ \}}
-\DoxyCodeLine{00118\ \}}
-\DoxyCodeLine{00119\ }
-\DoxyCodeLine{00127\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
-\DoxyCodeLine{00128\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}{edmondsKarp}}(Graph<T>\ *g,\ \textcolor{keywordtype}{int}\ source,\ \textcolor{keywordtype}{int}\ target)\ \{}
-\DoxyCodeLine{00129\ \ \ \ \ Vertex<T>*\ s\ =\ g-\/>findVertex(source);}
-\DoxyCodeLine{00130\ \ \ \ \ Vertex<T>*\ t\ =\ g-\/>findVertex(target);}
-\DoxyCodeLine{00131\ }
-\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ v\ :\ g-\/>getVertexSet())\ \{}
-\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>getAdj())}
-\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>setFlow(0);}
-\DoxyCodeLine{00135\ \ \ \ \ \}}
-\DoxyCodeLine{00136\ }
-\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordflow}{while}\ (\doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{findAugmentingPath}}(g,\ s,\ t))\ \{}
-\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ f\ =\ \doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{findMinResidualAlongPath}}(s,\ t);}
-\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{augmentFlowAlongPath}}(s,\ t,\ f);}
-\DoxyCodeLine{00140\ \ \ \ \ \}}
-\DoxyCodeLine{00141\ \}}
-\DoxyCodeLine{00142\ }
-\DoxyCodeLine{00143\ }
-\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//DA2026\_PRJ1\_T07\_G01\_EDMONDSKARP\_H}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00001}00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00002}00002\ \textcolor{comment}{//\ Created\ by\ roger\ on\ 27/03/2026.}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00003}00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00005}00005\ \textcolor{preprocessor}{\#ifndef\ DA2026\_PRJ1\_T07\_G01\_EDMONDSKARP\_H}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00006}00006\ \textcolor{preprocessor}{\#define\ DA2026\_PRJ1\_T07\_G01\_EDMONDSKARP\_H}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_graph_8h}{../data\_structures/Graph.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00017}00017\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00018}\doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{00018}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{testAndVisit}}(std::queue<\ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}*>\ \&q,\ \doxymbox{\hyperlink{class_edge}{Edge<T>}}\ *e,\ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *w,\ \textcolor{keywordtype}{double}\ residual)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\ w-\/>\doxymbox{\hyperlink{class_vertex_aa2bb17f6ebd98a67f8da1f689b22fadc}{isVisited}}()\ \&\&\ residual\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00020}00020\ \ \ \ \ \ \ \ \ w-\/>\doxymbox{\hyperlink{class_vertex_a95a3f3c55f2ba371fae51d3fe0e76c23}{setVisited}}(\textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00021}00021\ \ \ \ \ \ \ \ \ w-\/>\doxymbox{\hyperlink{class_vertex_a5ebf4b550ec94b89a8f80df1a53cc97d}{setPath}}(e);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00022}00022\ \ \ \ \ \ \ \ \ q.push(w);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00023}00023\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00024}00024\ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00034}00034\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00035}\doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{00035}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{findAugmentingPath}}(\doxymbox{\hyperlink{class_graph}{Graph<T>}}\ *g,\ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *s,\ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *t)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00036}00036\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ v\ :\ g-\/>\doxymbox{\hyperlink{class_graph_a41624b03fcb6bd29e4df574a1ec58541}{getVertexSet}}())\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00037}00037\ \ \ \ \ \ \ \ \ v-\/>setVisited(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00038}00038\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00040}00040\ \ \ \ \ std::queue<Vertex<T>\ *>\ q;}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00041}00041\ \ \ \ \ q.push(s);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00042}00042\ \ \ \ \ s-\/>\doxymbox{\hyperlink{class_vertex_a95a3f3c55f2ba371fae51d3fe0e76c23}{setVisited}}(\textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00044}00044\ \ \ \ \ \textcolor{keywordflow}{while}\ (!q.empty())\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00045}00045\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v\ =\ q.front();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00046}00046\ \ \ \ \ \ \ \ \ q.pop();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00048}00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (v\ ==\ t)}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00049}00049\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>\doxymbox{\hyperlink{class_vertex_a0010a7d0b7db1bb81dd2ebb1ffae650a}{getAdj}}())\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *w\ =\ e-\/>getDest();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00053}00053\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>getWeight()\ -\/\ e-\/>getFlow();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{testAndVisit}}(q,\ e,\ w,\ residual);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00055}00055\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00057}00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>\doxymbox{\hyperlink{class_vertex_a361d7d0459d37aead6401d6af9f81f0a}{getIncoming}}())\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *w\ =\ e-\/>getOrig();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>getFlow();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_acb329d42a9a476d072878ef35a6a343c}{testAndVisit}}(q,\ e,\ w,\ residual);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00061}00061\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00062}00062\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00064}00064\ \ \ \ \ \textcolor{keywordflow}{return}\ t-\/>\doxymbox{\hyperlink{class_vertex_aa2bb17f6ebd98a67f8da1f689b22fadc}{isVisited}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00065}00065\ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00073}00073\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00074}\doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{00074}}\ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{findMinResidualAlongPath}}(\doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *s,\ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *t)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00075}00075\ \ \ \ \ \textcolor{keywordtype}{double}\ f\ =\ \doxymbox{\hyperlink{_graph_8h_a12c2040f25d8e3a7b9e1c2024c618cb6}{INF}};}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00077}00077\ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v\ =\ t;}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00078}00078\ \ \ \ \ \textcolor{keywordflow}{while}\ (s\ !=\ v)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00079}00079\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_edge}{Edge<T>}}\ *e\ =\ v-\/>\doxymbox{\hyperlink{class_vertex_a15e4ff95fba2bb5970a6551137ceb950}{getPath}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00081}00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>\doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}()\ ==\ v)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a3df378e283d6c8be5be4170ac8d7f4e8}{getWeight}}()\ -\/\ e-\/>\doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{getFlow}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ f\ =\ std::min(f,\ residual);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a40fc1470c5339203defca19b67c2535b}{getOrig}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00085}00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00086}00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00087}00087\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ residual\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{getFlow}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00088}00088\ \ \ \ \ \ \ \ \ \ \ \ \ f\ =\ std::min(f,\ residual);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00090}00090\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00091}00091\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{return}\ f;}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00094}00094\ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00102}00102\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00103}\doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{00103}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{augmentFlowAlongPath}}(\doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *s,\ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *t,\ \textcolor{keywordtype}{double}\ f)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00104}00104\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00105}00105\ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v\ =\ t;}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00106}00106\ \ \ \ \ \textcolor{keywordflow}{while}\ (s\ !=\ v)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00107}00107\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_edge}{Edge<T>}}\ *e\ =\ v-\/>\doxymbox{\hyperlink{class_vertex_a15e4ff95fba2bb5970a6551137ceb950}{getPath}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00109}00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (e-\/>\doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}()\ ==\ v)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>\doxymbox{\hyperlink{class_edge_a1819116e2c156733a14bbd94cc27908e}{setFlow}}(e-\/>\doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{getFlow}}()\ +\ f);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a40fc1470c5339203defca19b67c2535b}{getOrig}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00112}00112\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00113}00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>\doxymbox{\hyperlink{class_edge_a1819116e2c156733a14bbd94cc27908e}{setFlow}}(e-\/>\doxymbox{\hyperlink{class_edge_a75458cfc838ca5aee5c34cb9f03b5647}{getFlow}}()\ -\/\ f);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ v\ =\ e-\/>\doxymbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}();}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00116}00116\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00117}00117\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00118}00118\ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00127}00127\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00128}\doxymbox{\hyperlink{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}{00128}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_edmonds_karp_8h_af6e3fec873d9fb347b8f2dc968eab91d}{edmondsKarp}}(\doxymbox{\hyperlink{class_graph}{Graph<T>}}\ *g,\ \textcolor{keywordtype}{int}\ source,\ \textcolor{keywordtype}{int}\ target)\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00129}00129\ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}*\ s\ =\ g-\/>\doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(source);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00130}00130\ \ \ \ \ \doxymbox{\hyperlink{class_vertex}{Vertex<T>}}*\ t\ =\ g-\/>\doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(target);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00132}00132\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ v\ :\ g-\/>\doxymbox{\hyperlink{class_graph_a41624b03fcb6bd29e4df574a1ec58541}{getVertexSet}}())\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00133}00133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ e\ :\ v-\/>getAdj())}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00134}00134\ \ \ \ \ \ \ \ \ \ \ \ \ e-\/>setFlow(0);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00135}00135\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00136}00136\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00137}00137\ \ \ \ \ \textcolor{keywordflow}{while}\ (\doxymbox{\hyperlink{_edmonds_karp_8h_a7ef59ca73ad539b2405ee93bb9e1b8de}{findAugmentingPath}}(g,\ s,\ t))\ \{}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00138}00138\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ f\ =\ \doxymbox{\hyperlink{_edmonds_karp_8h_ab38647bac4738e296aba7b1bc4744835}{findMinResidualAlongPath}}(s,\ t);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00139}00139\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_edmonds_karp_8h_a9813dc412187df7cc322afea1283c22c}{augmentFlowAlongPath}}(s,\ t,\ f);}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00140}00140\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00141}00141\ \}}
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{_edmonds_karp_8h_source_l00144}00144\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//DA2026\_PRJ1\_T07\_G01\_EDMONDSKARP\_H}}
 
 \end{DoxyCode}

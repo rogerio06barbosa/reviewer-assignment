@@ -177,6 +177,39 @@ Functions</h2></td></tr>
 
 <p>Starts the interactive command-line interface. </p>
 
+<p class="definition">Definition at line <a class="el" href="_menu_8cpp_source.html#l00084">84</a> of file <a class="el" href="_menu_8cpp_source.html">Menu.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   84</span>                    {</div>
+<div class="line"><span class="lineno">   85</span>    <span class="keywordtype">int</span> option = -1;</div>
+<div class="line"><span class="lineno">   86</span>    <span class="keywordflow">while</span> (option != 0) {</div>
+<div class="line"><span class="lineno">   87</span>        sleep(1);</div>
+<div class="line"><span class="lineno">   88</span>        cout &lt;&lt; <span class="stringliteral">&quot;\n### ASSIGNMENT TOOL MENU ###&quot;</span> &lt;&lt; endl;</div>
+<div class="line"><span class="lineno">   89</span>        cout &lt;&lt; <span class="stringliteral">&quot;1. Execute program&quot;</span> &lt;&lt; endl;</div>
+<div class="line"><span class="lineno">   90</span>        cout &lt;&lt; <span class="stringliteral">&quot;0. Exit&quot;</span> &lt;&lt; endl;</div>
+<div class="line"><span class="lineno">   91</span>        cout &lt;&lt; <span class="stringliteral">&quot;Choose the option number (1-0): &quot;</span>;</div>
+<div class="line"><span class="lineno">   92</span>        cin &gt;&gt; option;</div>
+<div class="line"><span class="lineno">   93</span>        <span class="keywordflow">if</span> (option == 1) {</div>
+<div class="line"><span class="lineno">   94</span>            <span class="keywordtype">string</span> inputFile;</div>
+<div class="line"><span class="lineno">   95</span>            cout &lt;&lt; <span class="stringliteral">&quot;\n### SELECT INPUT FILE PATH (FORMAT: .csv) ###&quot;</span> &lt;&lt; endl;</div>
+<div class="line"><span class="lineno">   96</span>            cin &gt;&gt; inputFile;</div>
+<div class="line"><span class="lineno">   97</span>            <span class="keywordtype">string</span> originalInputFile = inputFile;</div>
+<div class="line"><span class="lineno">   98</span>            inputFile = <span class="stringliteral">&quot;../../&quot;</span> + inputFile;</div>
+<div class="line"><span class="lineno">   99</span>            <a class="code hl_class" href="class_assignment_network.html">AssignmentNetwork</a> an;</div>
+<div class="line"><span class="lineno">  100</span> </div>
+<div class="line"><span class="lineno">  101</span>            <a class="code hl_function" href="_parser_8h.html#a7c30c86f501876545177d26ad39baeb7">readInputFile</a>(inputFile, an, <span class="stringliteral">&quot;output.csv&quot;</span>);</div>
+<div class="line"><span class="lineno">  102</span> </div>
+<div class="line"><span class="lineno">  103</span>            <span class="keywordflow">if</span> (!an.<a class="code hl_function" href="class_assignment_network.html#aee459b6a6b9320f720f2712c397e830d">getSubmissions</a>().empty() &amp;&amp; !an.<a class="code hl_function" href="class_assignment_network.html#aebe33ab0412e8a84f02b0b6fd80228f8">getReviewers</a>().empty()) {</div>
+<div class="line"><span class="lineno">  104</span>                <a class="code hl_function" href="_menu_8cpp.html#a7aa4cf69dd3bc218c8b15e7b3d330ac7">getData</a>(an, originalInputFile);</div>
+<div class="line"><span class="lineno">  105</span>            }</div>
+<div class="line"><span class="lineno">  106</span>        }</div>
+<div class="line"><span class="lineno">  107</span>        <span class="keywordflow">else</span> <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  108</span>    }</div>
+<div class="line"><span class="lineno">  109</span>}</div>
+<div class="ttc" id="a_menu_8cpp_html_a7aa4cf69dd3bc218c8b15e7b3d330ac7"><div class="ttname"><a href="_menu_8cpp.html#a7aa4cf69dd3bc218c8b15e7b3d330ac7">getData</a></div><div class="ttdeci">void getData(AssignmentNetwork &amp;an, string inputFile)</div><div class="ttdef"><b>Definition</b> <a href="_menu_8cpp_source.html#l00012">Menu.cpp:12</a></div></div>
+<div class="ttc" id="a_parser_8h_html_a7c30c86f501876545177d26ad39baeb7"><div class="ttname"><a href="_parser_8h.html#a7c30c86f501876545177d26ad39baeb7">readInputFile</a></div><div class="ttdeci">void readInputFile(const string &amp;inputFile, AssignmentNetwork &amp;an, const string &amp;outputFile)</div><div class="ttdoc">Reads the input file and extracts Submissions, Reviewers, Parameters, and Control settings.</div><div class="ttdef"><b>Definition</b> <a href="_parser_8cpp_source.html#l00028">Parser.cpp:28</a></div></div>
+<div class="ttc" id="aclass_assignment_network_html"><div class="ttname"><a href="class_assignment_network.html">AssignmentNetwork</a></div><div class="ttdoc">Represents the main network for assigning submissions to reviewers.</div><div class="ttdef"><b>Definition</b> <a href="_assignment_network_8h_source.html#l00016">AssignmentNetwork.h:16</a></div></div>
+<div class="ttc" id="aclass_assignment_network_html_aebe33ab0412e8a84f02b0b6fd80228f8"><div class="ttname"><a href="class_assignment_network.html#aebe33ab0412e8a84f02b0b6fd80228f8">AssignmentNetwork::getReviewers</a></div><div class="ttdeci">vector&lt; Reviewer &gt; getReviewers()</div><div class="ttdoc">Gets the list of reviewers.</div><div class="ttdef"><b>Definition</b> <a href="_assignment_network_8cpp_source.html#l00326">AssignmentNetwork.cpp:326</a></div></div>
+<div class="ttc" id="aclass_assignment_network_html_aee459b6a6b9320f720f2712c397e830d"><div class="ttname"><a href="class_assignment_network.html#aee459b6a6b9320f720f2712c397e830d">AssignmentNetwork::getSubmissions</a></div><div class="ttdeci">vector&lt; Submission &gt; getSubmissions()</div><div class="ttdoc">Gets the list of submissions.</div><div class="ttdef"><b>Definition</b> <a href="_assignment_network_8cpp_source.html#l00322">AssignmentNetwork.cpp:322</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 </div><!-- contents -->

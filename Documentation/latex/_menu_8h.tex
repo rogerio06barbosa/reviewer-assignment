@@ -60,3 +60,37 @@ void run\+Interface (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
 Starts the interactive command-\/line interface. 
 
+
+
+Definition at line \doxymbox{\hyperlink{_menu_8cpp_source_l00084}{84}} of file \doxymbox{\hyperlink{_menu_8cpp_source}{Menu.\+cpp}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{int}\ option\ =\ -\/1;}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{while}\ (option\ !=\ 0)\ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ sleep(1);}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\#\#\#\ ASSIGNMENT\ TOOL\ MENU\ \#\#\#"{}}\ <<\ endl;}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}1.\ Execute\ program"{}}\ <<\ endl;}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}0.\ Exit"{}}\ <<\ endl;}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Choose\ the\ option\ number\ (1-\/0):\ "{}};}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ cin\ >>\ option;}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (option\ ==\ 1)\ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ inputFile;}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\#\#\#\ SELECT\ INPUT\ FILE\ PATH\ (FORMAT:\ .csv)\ \#\#\#"{}}\ <<\ endl;}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ cin\ >>\ inputFile;}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ originalInputFile\ =\ inputFile;}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ inputFile\ =\ \textcolor{stringliteral}{"{}../../"{}}\ +\ inputFile;}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_assignment_network}{AssignmentNetwork}}\ an;}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_parser_8h_a7c30c86f501876545177d26ad39baeb7}{readInputFile}}(inputFile,\ an,\ \textcolor{stringliteral}{"{}output.csv"{}});}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!an.\doxymbox{\hyperlink{class_assignment_network_aee459b6a6b9320f720f2712c397e830d}{getSubmissions}}().empty()\ \&\&\ !an.\doxymbox{\hyperlink{class_assignment_network_aebe33ab0412e8a84f02b0b6fd80228f8}{getReviewers}}().empty())\ \{}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{_menu_8cpp_a7aa4cf69dd3bc218c8b15e7b3d330ac7}{getData}}(an,\ originalInputFile);}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00108\ \ \ \ \ \}}
+\DoxyCodeLine{00109\ \}}
+
+\end{DoxyCode}

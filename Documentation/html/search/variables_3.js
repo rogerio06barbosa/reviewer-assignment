@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['maxreviewsperreviwer_0',['maxReviewsPerReviwer',['../class_assignment_network.html#a171fd24ea1a97250e800115cf246c6c3',1,'AssignmentNetwork']]],
-  ['minreviewspersubmission_1',['minReviewsPerSubmission',['../class_assignment_network.html#a959a399f90639339d5afde8d45e4eb41',1,'AssignmentNetwork']]]
+  ['failedids_0',['failedIds',['../class_assignment_network.html#a72bbacc14e8b31e7f881b65a765b1d84',1,'AssignmentNetwork']]],
+  ['flow_1',['flow',['../class_edge.html#a30808601fa37f509147eabf9cc5f9ed6',1,'Edge']]]
 ];

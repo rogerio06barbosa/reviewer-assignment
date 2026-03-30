@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['name_0',['name',['../struct_reviewer.html#a4f4d39ede0d1981ead7b06210a95c161',1,'Reviewer']]],
-  ['network_1',['network',['../class_assignment_network.html#a921e2afb96e730717f00b984ad44a5ac',1,'AssignmentNetwork']]],
-  ['none_2',['NONE',['../_parser_8cpp.html#a99f78dec5b5884642b44f101ef1d2460ab50339a10e1de285ac99d4c3990b8693',1,'Parser.cpp']]]
+  ['loaddata_0',['loadData',['../class_assignment_network.html#a2b33ee10e86e797d69a3fd0ffe3df584',1,'AssignmentNetwork']]],
+  ['low_1',['low',['../class_vertex.html#a35d937c418952520cfa26b098e86b755',1,'Vertex']]]
 ];
