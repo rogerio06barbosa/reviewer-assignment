@@ -153,11 +153,15 @@ int AssignmentNetwork::solveMaxFlow() {
 bool AssignmentNetwork::runRiskAnalysis(int k) {
     if (k == 0) return true;
 
+    failedIds.clear();
+
     int totalRequiredFlow = (int)submissions.size() * minReviewsPerSubmission;
     vector<Reviewer> fullReviewerList = reviewers;
 
     if (k == 1) {
         cout << "\n--- Risk Analysis (K=" << k << ") ---" << endl;
+
+        bool overallPossible = true;
 
         for (size_t i = 0; i < fullReviewerList.size(); ++i) {
             this->reviewers = fullReviewerList;
@@ -166,6 +170,7 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
             buildNetwork();
             if (solveMaxFlow() < totalRequiredFlow) {
                 failedIds.push_back(failedId);
+                overallPossible = false;
             }
         }
 
@@ -180,9 +185,8 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
 
         cout << endl;
 
-        return true;
+        return overallPossible;
     }
-
     else if (k > 1) {
         cout << "\n--- Risk Analysis (K=" << k << ") ---" << endl;
 
@@ -203,7 +207,9 @@ bool AssignmentNetwork::runRiskAnalysis(int k) {
         vector<int> toRemove;
         for(int i=0; i < k && i < impact.size(); ++i) {
             toRemove.push_back(impact[i].second);
-            criticalGroup.push_back(fullReviewerList[impact[i].second].id);
+            int cId = fullReviewerList[impact[i].second].id;
+            criticalGroup.push_back(cId);
+            failedIds.push_back(cId);
         }
         sort(toRemove.rbegin(), toRemove.rend());
         for(int idx : toRemove) reviewers.erase(reviewers.begin() + idx);
@@ -229,6 +235,10 @@ template<typename T>
 void AssignmentNetwork::createResults(int totalFlow) {
     if (assignmentMode == 0)
         return;
+
+    runRiskAnalysis(riskAnalysis);
+    buildNetwork();
+    solveMaxFlow();
 
     ofstream fs(outputFile);
     if (!fs.is_open()) {
@@ -289,18 +299,16 @@ void AssignmentNetwork::createResults(int totalFlow) {
         idx++;
     }
 
-    if (runRiskAnalysis(riskAnalysis)) {
+    if (riskAnalysis > 0) {
         fs << "#Risk Analysis: " << riskAnalysis << endl;
-
         if (!failedIds.empty()) {
-            fs << failedIds[0];
+            for (size_t i = 0; i < failedIds.size(); ++i) {
+                if (i > 0) fs << ", ";
+                fs << failedIds[i];
+            }
+            fs << endl;
         }
-        for (int i = 1; i < failedIds.size(); i++){
-            fs << ", " << failedIds[i];
-        }
-        fs << endl;
     }
-
 
     fs.close();
 }
